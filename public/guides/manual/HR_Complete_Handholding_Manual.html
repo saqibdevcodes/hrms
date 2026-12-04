@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris HRMS — Complete HR Administrator Hand-Holding Manual</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --slate-bg: #f8fafc;
+      --slate-border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --cyan: #06b6d4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f1f5f9;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Top Sticky Action Bar */
+    header.top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .brand-title h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .brand-title p {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: #334155; }
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      border-color: #6366f1;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+      padding: 50px 60px;
+    }
+
+    h1.doc-title {
+      font-size: 28px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    p.doc-subtitle {
+      font-size: 15px;
+      color: #64748b;
+      margin-bottom: 30px;
+    }
+
+    .welcome-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #3b82f6;
+      border-radius: 8px;
+      padding: 18px 24px;
+      margin-bottom: 35px;
+      font-size: 14px;
+      color: #1e3a8a;
+    }
+
+    /* TOC */
+    .toc-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 45px;
+    }
+    .toc-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #334155;
+      margin-bottom: 15px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+      font-size: 13.5px;
+    }
+    .toc-grid a {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .toc-grid a:hover { text-decoration: underline; }
+
+    /* Content Headings */
+    h2.section-heading {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 45px;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3.sub-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 13px;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    table.data-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+    }
+    table.data-table tr:nth-child(even) { background: #fcfdfe; }
+
+    /* Where to click pill */
+    .where-box {
+      background: #f0fdf4;
+      border: 1px dashed #22c55e;
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin: 15px 0 20px 0;
+      font-size: 13px;
+      color: #15803d;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .where-box strong {
+      background: #16a34a;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11.5px;
+    }
+
+    .alert-box {
+      background: #fffbeb;
+      border: 1px solid #fef08a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #854d0e;
+      margin: 18px 0;
+    }
+
+    .code-tag {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      border: 1px solid #cbd5e1;
+    }
+
+    @media print {
+      header.top-bar { display: none; }
+      body { background: #fff; }
+      .container { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+      h2.section-heading { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Action Bar -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="badge">IRIS HRMS</div>
+      <div class="brand-title">
+        <h1>HR Administrator Hand-Holding Manual</h1>
+        <p>Step-by-Step Practical Handbook for Every Module</p>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <a href="../presentations/HR_Master_Training_Presentation.html" class="btn">📽️ Slide Presentation</a>
+      <a href="../flowcharts/HR_Interactive_Flowcharts_Hub.html" class="btn">🗺️ Visual Flowcharts</a>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Print to PDF</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1 class="doc-title">📘 Iris HRMS — Complete HR Administrator Hand-Holding Manual</h1>
+    <p class="doc-subtitle">A friendly, reassuring guide designed specifically for HR personnel. Step-by-step guidance for every single task.</p>
+
+    <div class="welcome-box">
+      <strong>Welcome to your new HR companion!</strong><br>
+      If you are nervous about using dashboards or clicking the wrong button, relax! Every task in Iris HRMS follows simple, logical steps. Keep this guide open whenever you're adding employees, approving leaves, or setting up company policies.
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc-card">
+      <div class="toc-title">📑 Quick Jump Table of Contents</div>
+      <div class="toc-grid">
+        <a href="#sec1">1. The Golden Rule: Setup Order</a>
+        <a href="#sec2">2. Task 1: Adding a New Company</a>
+        <a href="#sec3">3. Task 2: Adding a New Department</a>
+        <a href="#sec4">4. Task 3: Adding a Designation</a>
+        <a href="#sec5">5. Task 4: Creating Work Shifts</a>
+        <a href="#sec6">6. Task 5: Onboarding New Employee</a>
+        <a href="#sec7">7. Task 6: Daily Attendance &amp; Missing Punches</a>
+        <a href="#sec8">8. Task 7: Late Reason Submissions</a>
+        <a href="#sec9">9. Task 8: Leaves &amp; Annual Reset</a>
+        <a href="#sec10">10. Task 9: Advance Salary vs Loans</a>
+        <a href="#sec11">11. Task 10: Performance PDR Cycle</a>
+        <a href="#sec12">12. Task 11: Saturdays &amp; Off Days</a>
+      </div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <h2 class="section-heading" id="sec1">1. The Golden Rule: Order of Operations</h2>
+    <p>
+      Before you can add an employee, you <strong>must</strong> build the organizational foundation. Think of it like a building: you need a Company, a Department, a Job Title, and a Work Shift before an employee can take their seat.
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Sequence</th>
+          <th>What to create</th>
+          <th>Where to go in Sidebar</th>
+          <th>Why it matters</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Step 1</strong></td>
+          <td>Company</td>
+          <td>Company Management</td>
+          <td>The legal organization employing the team.</td>
+        </tr>
+        <tr>
+          <td><strong>Step 2</strong></td>
+          <td>Department</td>
+          <td>Department Management</td>
+          <td>The team unit linked to the Company.</td>
+        </tr>
+        <tr>
+          <td><strong>Step 3</strong></td>
+          <td>Designation</td>
+          <td>Designation Management</td>
+          <td>The job title linked to the Department.</td>
+        </tr>
+        <tr>
+          <td><strong>Step 4</strong></td>
+          <td>Work Shift</td>
+          <td>Shift Management</td>
+          <td>Working hours (9:30–6:00) needed for biometric punctuality.</td>
+        </tr>
+        <tr>
+          <td><strong>Step 5</strong></td>
+          <td>Contract &amp; Leaves</td>
+          <td>Leave Policy Management</td>
+          <td>Annual, casual, and sick leave quotas.</td>
+        </tr>
+        <tr>
+          <td><strong>Step 6 🚀</strong></td>
+          <td><strong>Add Employee</strong></td>
+          <td><strong>Employees &gt; + Add Employee</strong></td>
+          <td>Now all dropdowns are loaded and ready!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SECTION 2 -->
+    <h2 class="section-heading" id="sec2">2. Task 1: Adding a New Company</h2>
+    <div class="where-box">
+      <span>WHERE TO CLICK:</span>
+      <strong>Left Sidebar &gt; Company Management</strong>
+      <span>then blue button:</span>
+      <strong>+ Add Company</strong>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Required?</th>
+          <th>What to type</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Company Name</td>
+          <td><strong>YES</strong></td>
+          <td>Official legal registered name</td>
+          <td><code>Iris Communications Pvt Ltd</code></td>
+        </tr>
+        <tr>
+          <td>Contact Email</td>
+          <td>Optional</td>
+          <td>Official HR contact email</td>
+          <td><code>hr@iris.com.pk</code></td>
+        </tr>
+        <tr>
+          <td>Address</td>
+          <td>Optional</td>
+          <td>Office physical address</td>
+          <td><code>Gulberg III, Lahore</code></td>
+        </tr>
+        <tr>
+          <td>Is Default Company?</td>
+          <td>Optional</td>
+          <td>Tick if this is your main entity</td>
+          <td>☑ Tick checkbox</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SECTION 3 -->
+    <h2 class="section-heading" id="sec3">3. Task 2: Adding a New Department</h2>
+    <div class="where-box">
+      <span>WHERE TO CLICK:</span>
+      <strong>Left Sidebar &gt; Department Management</strong>
+      <span>then:</span>
+      <strong>+ Add Department</strong>
+    </div>
+    <p>
+      Enter the <strong>Department Name</strong> (e.g. <em>Software Engineering</em>, <em>Human Resources</em>) and check the box of the company it belongs to. You can also assign an optional <strong>Department Manager Name</strong>.
+    </p>
+
+    <!-- SECTION 4 -->
+    <h2 class="section-heading" id="sec4">4. Task 3: Adding a New Designation</h2>
+    <div class="where-box">
+      <span>WHERE TO CLICK:</span>
+      <strong>Left Sidebar &gt; Designation Management</strong>
+      <span>then:</span>
+      <strong>+ Add Designation</strong>
+    </div>
+    <p>
+      Type the <strong>Designation Title</strong> (e.g. <em>Senior Graphic Designer</em>) and select the <strong>Department</strong> it belongs to. Standardizing job titles here prevents typos in official contracts and employee badges.
+    </p>
+
+    <!-- SECTION 5 -->
+    <h2 class="section-heading" id="sec5">5. Task 4: Creating Work Shifts &amp; Punctuality Cutoffs</h2>
+    <div class="where-box">
+      <span>WHERE TO CLICK:</span>
+      <strong>Left Sidebar &gt; Shift Management</strong>
+      <span>then:</span>
+      <strong>+ Add Shift</strong>
+    </div>
+    <p>
+      Iris HRMS automatically checks thumb punches against the Shift schedule:
+    </p>
+    <ul>
+      <li><strong>Start Time (09:30 AM):</strong> Arrival before this time is on-time. A 15-minute grace period allows punch-in up to <strong>09:45 AM</strong> with no penalty.</li>
+      <li><strong>Late Arrival (09:46 AM to 10:45 AM):</strong> Employees submit an "Add Reason" request for manager review. Unapproved late arrivals deduct <strong>0.5-Day directly from the actual leave quota</strong> (not summed for month-end).</li>
+      <li><strong>Half-Day Cutoff (10:45 AM):</strong> Punching in after 10:45 AM triggers a 0.5-Day Leave deduction directly from actual leave quota.</li>
+      <li><strong>Early Out (05:00 PM):</strong> Leaving before 5:00 PM without excuse triggers a 0.5-Day Leave deduction directly from actual leave quota.</li>
+    </ul>
+
+    <!-- SECTION 6 -->
+    <h2 class="section-heading" id="sec6">6. Task 5: Onboarding a New Employee (4-Step Wizard)</h2>
+    <div class="where-box">
+      <span>WHERE TO CLICK:</span>
+      <strong>Left Sidebar &gt; Employees</strong>
+      <span>then:</span>
+      <strong>+ Add Employee</strong>
+    </div>
+
+    <h3 class="sub-heading">Step 1: Personal Information</h3>
+    <p>
+      Enter Full Name, Work Email (this is their login email!), Password, CNIC (format <span class="code-tag">35201-1234567-1</span>), Date of Birth, Gender, Blood Group, and upload their profile picture.
+    </p>
+
+    <h3 class="sub-heading">Step 2: Contact &amp; Emergency Information</h3>
+    <p>
+      Personal mobile phone, residential address, emergency contact name, emergency phone, and education details.
+    </p>
+
+    <h3 class="sub-heading">Step 3: Role, Shift &amp; Biometric Pin</h3>
+    <p>
+      Select Company, Department, Designation, Work Shift, and Line Manager.
+    </p>
+    <div class="alert-box">
+      <strong>🔑 Crucial: Machine User ID (Biometric Pin)</strong><br>
+      When the employee enrolls their finger on the physical biometric sensor, the machine gives them a numeric pin (e.g. <code>104</code>). You <strong>must</strong> enter that exact number in the Machine User ID field. This is how the system recognizes their finger scans!
+    </div>
+
+    <h3 class="sub-heading">Step 4: Documents &amp; Activation</h3>
+    <p>
+      Upload front &amp; back scans of CNIC, attach their Resume, and click <strong>"Complete Onboarding"</strong>. The account is active immediately!
+    </p>
+
+    <!-- SECTION 7 -->
+    <h2 class="section-heading" id="sec7">7. Task 6: Daily Attendance &amp; Missing Punches</h2>
+    <p>
+      The Attendance table displays morning Time IN, evening Time OUT, working hours, and status badges (Present, Late, Half Day, Absent).
+    </p>
+    <p>
+      <strong>Missing Punches &amp; Regularisation:</strong> If an employee forgot to punch or sensor failed, the system flags the punch as Incomplete. The employee submits an attendance regularisation justification, which the Line Manager and HR verify to restore full attendance.
+    </p>
+
+    <!-- SECTION 8 -->
+    <h2 class="section-heading" id="sec8">8. Task 7: Late Reason Submissions (Add Reason)</h2>
+    <p>
+      When an employee is late, they click <strong>"Add Reason"</strong> in their attendance table. They enter their justification:
+    </p>
+    <p>
+      They provide at least 10 characters explaining their circumstances (e.g. traffic congestion, client meeting, emergency, doctor appointment). Their Line Manager reviews the reason from their dashboard. If endorsed, the penalty is waived. If unapproved, 0.5-day is deducted directly from their actual leave quota.
+    </p>
+
+    <!-- SECTION 9 -->
+    <h2 class="section-heading" id="sec9">9. Task 8: Leave Management &amp; Annual Resets</h2>
+    <p>
+      Staff members request leaves under <strong>Leave Management &gt; + Request Leave</strong>. Line Managers approve or reject with 1 click.
+    </p>
+    <p>
+      <strong>Annual Leave Reset:</strong> Click the pink button: <strong>"🔄 Reset Leaves"</strong>. You can reset leave balances for:
+    </p>
+    <ol>
+      <li><strong>Overall Company:</strong> Everyone at once (on January 1st).</li>
+      <li><strong>By Department:</strong> Selected teams only.</li>
+      <li><strong>Per Employee:</strong> Specific individuals (e.g. after probation confirmation).</li>
+    </ol>
+
+    <!-- SECTION 10 -->
+    <h2 class="section-heading" id="sec10">10. Task 9: Advance Salary vs Company Loans</h2>
+    <ul>
+      <li><strong>Advance Salary:</strong> Short-term emergency cash deducted in full from the upcoming month's salary disbursement.</li>
+      <li><strong>Company Loan:</strong> Larger financial assistance repaid over multiple months through agreed monthly payroll installments.</li>
+    </ul>
+
+    <!-- SECTION 11 -->
+    <h2 class="section-heading" id="sec11">11. Task 10: Performance Reviews &amp; PDR Cycle</h2>
+    <p>
+      Under <strong>Performance / PDR</strong>, HR launches the cycle (e.g. <em>Annual Appraisal 2026</em>). Employees enter self-accomplishments, Line Managers provide evaluations and constructive feedback, and HR conducts moderation and locks the final scores.
+    </p>
+
+    <!-- SECTION 12 -->
+    <h2 class="section-heading" id="sec12">12. Task 11: Saturdays, Public Holidays &amp; Broadcasting</h2>
+    <p>
+      Under <strong>Off Days</strong>, you can add single-day public holidays or date ranges (e.g. Eid Holidays). Click <strong>"Broadcast Chart"</strong> to send an official announcement email to all employees.
+    </p>
+    <p>
+      <strong>Saturday Generator:</strong> Click <strong>"Generate Off Saturdays"</strong>, select Jan 1 to Dec 31, and whether the first Saturday is OFF or Working. All 26 alternating Saturdays are created in 2 seconds!
+    </p>
+
+    <div style="margin-top: 50px; padding: 25px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; text-align: center;">
+      <h4 style="font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">You are fully equipped to succeed!</h4>
+      <p style="font-size: 13px; color: #64748b;">
+        Whenever you need visual guidance, open the <strong>Slide Presentation</strong> or the <strong>Interactive Flowcharts</strong> from the top bar.
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

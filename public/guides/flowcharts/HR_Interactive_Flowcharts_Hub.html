@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris HRMS — Interactive Flowchart Hub & Process Visualizer</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --slate-border: #334155;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --cyan: #06b6d4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Sticky Action Bar */
+    header.top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .brand-title h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .brand-title p {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: #334155; }
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      border-color: #6366f1;
+    }
+
+    /* Workspace Layout */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: calc(100vh - 65px);
+    }
+
+    /* Sidebar Navigation */
+    aside.flowchart-nav {
+      background: #111827;
+      border-right: 1px solid #1f2937;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #6b7280;
+      margin-bottom: 8px;
+      padding-left: 8px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #1f2937;
+      color: #e5e7eb;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-item:hover {
+      background: #374151;
+      color: #fff;
+    }
+    .nav-item.active {
+      background: rgba(79, 70, 229, 0.2);
+      border-color: #6366f1;
+      color: #818cf8;
+    }
+    .nav-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #374151;
+      color: #9ca3af;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-item.active .nav-num {
+      background: #4f46e5;
+      color: #fff;
+    }
+
+    /* Main Viewer */
+    main.flowchart-viewer {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: #0b1120;
+      overflow-y: auto;
+    }
+
+    .viewer-header {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .viewer-title h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .viewer-title p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    .svg-stage {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 580px;
+    }
+    .svg-stage img, .svg-stage object {
+      width: 100%;
+      max-width: 1000px;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    /* Step checklist assistant */
+    .checklist-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .checklist-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #facc15;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .checklist-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .checklist-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .checklist-box strong {
+      color: #fff;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .checklist-items { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Action Bar -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="badge">FLOWCHARTS</div>
+      <div class="brand-title">
+        <h1>Iris HRMS Interactive Flowchart Suite</h1>
+        <p>Visual Diagrams for Every Core Administrative Process</p>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <a href="../presentations/HR_Master_Training_Presentation.html" class="btn">📽️ Open Slide Presentation</a>
+      <a href="../manual/HR_Complete_Handholding_Manual.html" class="btn">📖 Read Handholding Manual</a>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Print Flowchart</button>
+    </div>
+  </header>
+
+  <!-- Workspace -->
+  <div class="workspace">
+    <!-- Sidebar -->
+    <aside class="flowchart-nav">
+      <div>
+        <div class="nav-section-title">1. Organization Foundation</div>
+        <ul class="nav-list">
+          <li class="nav-item active" onclick="loadFlowchart(1)">
+            <span class="nav-num">1</span>
+            <span>Master Setup Order</span>
+          </li>
+          <li class="nav-item" onclick="loadFlowchart(2)">
+            <span class="nav-num">2</span>
+            <span>Adding New Company</span>
+          </li>
+          <li class="nav-item" onclick="loadFlowchart(3)">
+            <span class="nav-num">3</span>
+            <span>Adding New Department</span>
+          </li>
+          <li class="nav-item" onclick="loadFlowchart(4)">
+            <span class="nav-num">4</span>
+            <span>Adding New Designation</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-section-title">2. Staffing &amp; Shifts</div>
+        <ul class="nav-list">
+          <li class="nav-item" onclick="loadFlowchart(5)">
+            <span class="nav-num">5</span>
+            <span>Work Shifts &amp; Cutoffs</span>
+          </li>
+          <li class="nav-item" onclick="loadFlowchart(6)">
+            <span class="nav-num">6</span>
+            <span>Employee Onboarding Wizard</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-section-title">3. Attendance &amp; Leaves</div>
+        <ul class="nav-list">
+          <li class="nav-item" onclick="loadFlowchart(7)">
+            <span class="nav-num">7</span>
+            <span>Attendance Punch Lifecycle</span>
+          </li>
+          <li class="nav-item" onclick="loadFlowchart(8)">
+            <span class="nav-num">8</span>
+            <span>Late Reason Workflow</span>
+          </li>
+          <li class="nav-item" onclick="loadFlowchart(9)">
+            <span class="nav-num">9</span>
+            <span>Leave Requests &amp; Resets</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-section-title">4. Payroll, PDR &amp; Holidays</div>
+        <ul class="nav-list">
+          <li class="nav-item" onclick="loadFlowchart(10)">
+            <span class="nav-num">10</span>
+            <span>Advance Salary &amp; Loans</span>
+          </li>
+          <li class="nav-item" onclick="loadFlowchart(11)">
+            <span class="nav-num">11</span>
+            <span>PDR Appraisal Cycle</span>
+          </li>
+          <li class="nav-item" onclick="loadFlowchart(12)">
+            <span class="nav-num">12</span>
+            <span>Saturdays &amp; Off Days</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Flowchart Canvas -->
+    <main class="flowchart-viewer">
+      <div class="viewer-header">
+        <div class="viewer-title">
+          <h2 id="chartTitle">Master System Setup Order of Operations</h2>
+          <p id="chartDesc">The mandatory sequence: Company &gt; Department &gt; Designation &gt; Shift &gt; Employee</p>
+        </div>
+        <div class="btn-group">
+          <a id="downloadSvgBtn" href="01-master-system-setup-order.svg" download class="btn">⬇️ Download SVG</a>
+        </div>
+      </div>
+
+      <!-- SVG Rendering Canvas -->
+      <div class="svg-stage">
+        <img id="chartImg" src="01-master-system-setup-order.svg" alt="HR Flowchart" />
+      </div>
+
+      <!-- Handholding Checklist Card -->
+      <div class="checklist-card">
+        <div class="checklist-title">
+          <span>🤝 HR Hand-Holding Checklist for This Task</span>
+        </div>
+        <div class="checklist-items" id="checklistItems">
+          <div class="checklist-box">
+            <strong>Where to click:</strong>
+            <span id="checkWhere">Company Management, Department Management, Designation Management</span>
+          </div>
+          <div class="checklist-box">
+            <strong>Prerequisites needed:</strong>
+            <span id="checkPrereq">None for Step 1. Steps 2 and 3 depend on Company.</span>
+          </div>
+          <div class="checklist-box">
+            <strong>Common Pitfall to Avoid:</strong>
+            <span id="checkPitfall">Do NOT attempt to add an employee before completing Steps 1 through 5!</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const flowchartData = {
+      1: {
+        title: "Master System Setup Order of Operations",
+        desc: "The mandatory sequence: Company > Department > Designation > Shift > Employee",
+        file: "01-master-system-setup-order.svg",
+        where: "Sidebar > Companies, Departments, Designations, Shifts",
+        prereq: "None. This is the root blueprint for your organization.",
+        pitfall: "Do NOT attempt to add an employee before completing Steps 1 through 5!"
+      },
+      2: {
+        title: "Task 1: Adding a New Company",
+        desc: "Registering legal organizations and sister entities",
+        file: "02-adding-new-company.svg",
+        where: "Sidebar > Company Management > + Add Company",
+        prereq: "Company legal name, contact email, and official address.",
+        pitfall: "Make sure to tick 'Is Default Company' for your primary headquarters."
+      },
+      3: {
+        title: "Task 2: Adding a New Department",
+        desc: "Creating team units and assigning company ownership",
+        file: "03-adding-new-department.svg",
+        where: "Sidebar > Department Management > + Add Department",
+        prereq: "Company must be created first.",
+        pitfall: "Remember to tick the company checkbox(es) in the modal."
+      },
+      4: {
+        title: "Task 3: Adding a New Designation (Job Title)",
+        desc: "Defining job titles and linking them to departments",
+        file: "04-adding-new-designation.svg",
+        where: "Sidebar > Designation Management > + Add Designation",
+        prereq: "Department must be created first so it shows in the dropdown.",
+        pitfall: "Keep job titles standardized so they print properly on employee cards."
+      },
+      5: {
+        title: "Task 4: Creating Work Shifts & Punctuality Cutoffs",
+        desc: "Configuring check-in times, grace periods, half-days, and checkouts",
+        file: "05-creating-work-shift.svg",
+        where: "Sidebar > Shift Management > + Add Shift",
+        prereq: "Agreed office hours (e.g. 9:30 AM to 6:00 PM).",
+        pitfall: "Check-in after start time + 15m grace is marked late. Arrival >60m late is Half-Day."
+      },
+      6: {
+        title: "Task 5: Onboarding New Employee (4-Step Wizard)",
+        desc: "Personal Info > Contact & Emergency > Employment & Biometrics > Documents",
+        file: "06-onboarding-new-employee.svg",
+        where: "Sidebar > Employees > + Add Employee",
+        prereq: "Company, Department, Designation, Shift and ZKTeco Machine User ID pin.",
+        pitfall: "Machine User ID must match the employee's finger enrollment pin on the biometric machine!"
+      },
+      7: {
+        title: "Task 6: Daily Attendance & Biometric Punch Lifecycle",
+        desc: "How thumb scans sync and daily punch status is tracked",
+        file: "07-attendance-biometric-lifecycle.svg",
+        where: "Sidebar > Attendance Table",
+        prereq: "ZKTeco device connected and syncing punches.",
+        pitfall: "Ensure employee has both morning Time IN and evening Time OUT punches recorded."
+      },
+      8: {
+        title: "Task 7: Late Reason Submissions & Approval",
+        desc: "Submitting [Official Work] vs [Personal Work] and Line Manager review",
+        file: "08-late-reason-and-regularisation.svg",
+        where: "Attendance table > Click 'Add Reason' or 'Edit' on Late row",
+        prereq: "Reason explanation must be at least 10 characters long.",
+        pitfall: "Regularisation must be submitted by the NEXT WORKING DAY."
+      },
+      9: {
+        title: "Task 8: Leave Requests, Approvals & Annual Resets",
+        desc: "Applying for casual/annual leaves and resetting quotas",
+        file: "09-leave-request-and-approval.svg",
+        where: "Sidebar > Leave Management > + Request Leave or 🔄 Reset Leaves",
+        prereq: "Leave policy assigned to employee contract.",
+        pitfall: "Resetting leaves can be done Overall Company, By Department, or Per Employee."
+      },
+      10: {
+        title: "Task 9: Advance Salary vs Company Loans",
+        desc: "One-time salary advances vs multi-month payroll loans",
+        file: "10-advance-salary-and-loans.svg",
+        where: "Sidebar > Advance Salary (One-time) OR Loan (Multi-month)",
+        prereq: "Employee basic salary verification.",
+        pitfall: "Advance Salary is deducted in full this month; Loans deduct monthly installments."
+      },
+      11: {
+        title: "Task 10: Performance PDR Review Cycle",
+        desc: "Cycle Launch > Employee Goals > Manager Rating > HR Final Lock",
+        file: "11-pdr-performance-review-cycle.svg",
+        where: "Sidebar > Performance / PDR",
+        prereq: "Active review cycle created with deadlines.",
+        pitfall: "Deadlines can be extended by HR if staff was on approved leave."
+      },
+      12: {
+        title: "Task 11: Saturdays, Off Days & Email Broadcasts",
+        desc: "Managing gazetted holidays and generating alternating Saturdays",
+        file: "12-saturday-and-offdays-planner.svg",
+        where: "Sidebar > Off Days > Generate Off Saturdays / Broadcast",
+        prereq: "Annual holiday gazette calendar.",
+        pitfall: "Use 'Generate Off Saturdays' to auto-create alternating working/off Saturdays in 2 seconds."
+      }
+    };
+
+    function loadFlowchart(id) {
+      const data = flowchartData[id];
+      if (!data) return;
+
+      document.querySelectorAll('.nav-item').forEach((el, idx) => {
+        if (idx === id - 1) el.classList.add('active');
+        else el.classList.remove('active');
+      });
+
+      document.getElementById('chartTitle').innerText = data.title;
+      document.getElementById('chartDesc').innerText = data.desc;
+      document.getElementById('chartImg').src = data.file;
+      document.getElementById('downloadSvgBtn').href = data.file;
+
+      document.getElementById('checkWhere').innerText = data.where;
+      document.getElementById('checkPrereq').innerText = data.prereq;
+      document.getElementById('checkPitfall').innerText = data.pitfall;
+    }
+  </script>
+</body>
+</html>

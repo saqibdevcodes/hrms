@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris HRMS — Master Training Presentation & Holding-Hands Guide</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #818cf8;
+      --primary-dark: #3730a3;
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --slate-bg: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --cyan: #06b6d4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Control Bar */
+    header.control-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .brand-title h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .brand-title p {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: #334155; border-color: #64748b; }
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      border-color: #6366f1;
+    }
+    .btn-primary:hover { background: #4338ca; }
+    .slide-select {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    /* Progress bar */
+    .progress-bar-container {
+      width: 100%;
+      height: 4px;
+      background: #1e293b;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #06b6d4);
+      width: 6.25%;
+      transition: width 0.3s ease;
+    }
+
+    /* Main Stage */
+    main.presentation-stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 20px;
+    }
+
+    /* Slide Card */
+    .slide-container {
+      width: 100%;
+      max-width: 1150px;
+      min-height: 640px;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      padding: 40px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    .slide-container.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-header {
+      border-bottom: 1px solid #334155;
+      padding-bottom: 20px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .slide-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #818cf8;
+      margin-bottom: 6px;
+    }
+    .slide-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .slide-subtitle {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+    .slide-number {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      background: #0f172a;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid #334155;
+    }
+
+    .slide-body {
+      flex: 1;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    /* Visual Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    /* Cards inside slides */
+    .info-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .info-card.primary { border-color: #6366f1; background: rgba(99, 102, 241, 0.08); }
+    .info-card.success { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+    .info-card.warning { border-color: #f59e0b; background: rgba(245, 158, 11, 0.08); }
+    .info-card.danger { border-color: #f43f5e; background: rgba(244, 63, 94, 0.08); }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #6366f1;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      shrink-0: 0;
+      flex-shrink: 0;
+    }
+    .step-badge.green { background: #10b981; }
+    .step-badge.amber { background: #f59e0b; }
+    .step-badge.pink { background: #ec4899; }
+    .step-badge.cyan { background: #06b6d4; }
+
+    .step-text strong { color: #fff; display: block; font-size: 13px; }
+    .step-text span { color: #94a3b8; font-size: 12px; display: block; margin-top: 2px; }
+
+    /* Where to click box */
+    .click-target {
+      background: #090d16;
+      border: 1px dashed #6366f1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #c7d2fe;
+    }
+    .click-target strong {
+      color: #fff;
+      background: #4f46e5;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    /* Handholding Coach Callout */
+    .coach-box {
+      margin-top: 24px;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.95));
+      border: 1px solid #eab308;
+      border-left: 5px solid #eab308;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 12.5px;
+      color: #fef08a;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .coach-icon { font-size: 20px; flex-shrink: 0; }
+    .coach-text strong { color: #fff; display: block; margin-bottom: 2px; font-size: 13px; }
+
+    /* Slide Navigation Footer */
+    .slide-footer {
+      border-top: 1px solid #334155;
+      padding-top: 18px;
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-btn-group { display: flex; gap: 10px; }
+    .key-tip { font-size: 11px; color: #64748b; }
+    .key-tip kbd {
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #94a3b8;
+    }
+
+    /* Print styles */
+    @media print {
+      body { background: #fff; color: #000; }
+      header.control-bar, .slide-footer, .progress-bar-container { display: none !important; }
+      .slide-container {
+        display: flex !important;
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        margin-bottom: 40px;
+        min-height: auto;
+      }
+      .slide-title, .card-title, .step-text strong { color: #000 !important; }
+      .slide-subtitle, .step-text span { color: #444 !important; }
+      .info-card { background: #f8fafc !important; border-color: #ddd !important; }
+      .coach-box { background: #fffbeb !important; color: #854d0e !important; border-color: #f59e0b !important; }
+      .click-target { background: #f1f5f9 !important; color: #334155 !important; }
+      .click-target strong { background: #3b82f6 !important; color: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Action Bar -->
+  <header class="control-bar">
+    <div class="brand">
+      <div class="badge">IRIS HRMS</div>
+      <div class="brand-title">
+        <h1>HR Administrator Master Training Deck</h1>
+        <p>A Friendly "Holding-Hands" Guide for Every Task in the Portal</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <select id="slideSelect" class="slide-select" onchange="goToSlide(parseInt(this.value))">
+        <option value="1">Slide 1: Welcome & Overview</option>
+        <option value="2">Slide 2: Golden Rule — Setup Order</option>
+        <option value="3">Slide 3: Task 1: Adding a Company</option>
+        <option value="4">Slide 4: Task 2: Adding a Department</option>
+        <option value="5">Slide 5: Task 3: Adding a Designation</option>
+        <option value="6">Slide 6: Task 4: Creating Work Shifts</option>
+        <option value="7">Slide 7: Task 5: Onboarding Employee (Step 1)</option>
+        <option value="8">Slide 8: Task 5: Onboarding Employee (Step 2)</option>
+        <option value="9">Slide 9: Task 5: Onboarding Employee (Step 3)</option>
+        <option value="10">Slide 10: Task 5: Onboarding Employee (Step 4)</option>
+        <option value="11">Slide 11: Task 6: Daily Attendance & Biometrics</option>
+        <option value="12">Slide 12: Task 7: Late Reason Submissions</option>
+        <option value="13">Slide 13: Task 8: Leave Management & Reset</option>
+        <option value="14">Slide 14: Task 9: Advance Salary vs Loans</option>
+        <option value="15">Slide 15: Task 10: Performance PDR Cycle</option>
+        <option value="16">Slide 16: Task 11: Saturdays & Off Days</option>
+      </select>
+
+      <button class="btn" onclick="prevSlide()">◀ Previous</button>
+      <button class="btn btn-primary" onclick="nextSlide()">Next ▶</button>
+      <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </header>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar-container">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+
+  <!-- Main Slide Area -->
+  <main class="presentation-stage">
+
+    <!-- SLIDE 1: WELCOME & OVERVIEW -->
+    <div class="slide-container active" data-slide="1">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">ORIENTATION &amp; WELCOME</span>
+          <h2 class="slide-title">Welcome to Iris HRMS Administrator Portal</h2>
+          <p class="slide-subtitle">Relax! You don't need any technical background. We will walk step-by-step through every single action.</p>
+        </div>
+        <div class="slide-number">Slide 1 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="info-card primary">
+            <h3 class="card-title">🌟 What This Presentation Does For You</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge">1</div>
+                <div class="step-text">
+                  <strong>Tells you EXACTLY where to click</strong>
+                  <span>Every slide shows the sidebar button name and what color button to look for.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">2</div>
+                <div class="step-text">
+                  <strong>Explains what each form field means</strong>
+                  <span>No confusing jargon. Plain English explanations with real-world examples.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">3</div>
+                <div class="step-text">
+                  <strong>Prevents common mistakes</strong>
+                  <span>Clear warnings on what order to do things so you never get stuck.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card success">
+            <h3 class="card-title">📋 The 6 Core Tasks You Will Master</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge green">✓</div>
+                <div class="step-text">
+                  <strong>1. Setting up Companies, Departments &amp; Designations</strong>
+                  <span>Structuring the organization from the ground up.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">✓</div>
+                <div class="step-text">
+                  <strong>2. Onboarding New Employees &amp; Machine Pin Linking</strong>
+                  <span>Completing the 4-step wizard with biometric thumb mapping.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">✓</div>
+                <div class="step-text">
+                  <strong>3. Managing Daily Attendance, Late Penalties &amp; Reasons</strong>
+                  <span>Approving late reasons ("Add Reason") and editing punches.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">✓</div>
+                <div class="step-text">
+                  <strong>4. Leave Approvals, Quotas &amp; Annual Resets</strong>
+                  <span>Handling casual, annual, and sick leaves smoothly.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">✓</div>
+                <div class="step-text">
+                  <strong>5. Advance Salary, Loans &amp; Payroll Alignment</strong>
+                  <span>Deducting advances vs multi-month installment loans.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">✓</div>
+                <div class="step-text">
+                  <strong>6. Saturday Planning &amp; Public Holiday Email Broadcasts</strong>
+                  <span>Generating alternating Saturdays and sending notices in 1 click.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">🤝</div>
+          <div class="coach-text">
+            <strong>Friendly HR Coach Note:</strong>
+            Keep this presentation open in one tab while working in the portal. Whenever you need to perform a task, flip to that slide and follow the exact steps!
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="key-tip">Press <kbd>→</kbd> or click <strong>Next</strong> to begin</span>
+        <div class="nav-btn-group">
+          <button class="btn btn-primary" onclick="nextSlide()">Let's Start! ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: GOLDEN RULE - SETUP ORDER -->
+    <div class="slide-container" data-slide="2">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">FOUNDATIONAL ARCHITECTURE</span>
+          <h2 class="slide-title">The Golden Rule: System Setup Order of Operations</h2>
+          <p class="slide-subtitle">Why can't I add an employee right now? Because an employee needs a Company, Department, Designation and Shift first!</p>
+        </div>
+        <div class="slide-number">Slide 2 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="info-card primary">
+            <h3 class="card-title">🏢 Steps 1 to 3: The Structure</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge">1</div>
+                <div class="step-text">
+                  <strong>Step 1: Add Company</strong>
+                  <span>The legal entity (e.g. Iris Communications).</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">2</div>
+                <div class="step-text">
+                  <strong>Step 2: Add Department</strong>
+                  <span>Link to the company (e.g. HR, Engineering, Creative).</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">3</div>
+                <div class="step-text">
+                  <strong>Step 3: Add Designation</strong>
+                  <span>Link to the department (e.g. Graphic Designer).</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card warning">
+            <h3 class="card-title">⏰ Steps 4 &amp; 5: The Rules</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge amber">4</div>
+                <div class="step-text">
+                  <strong>Step 4: Create Shift</strong>
+                  <span>Working hours (9:30 AM – 6:00 PM), grace period, and half-day cutoff.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge amber">5</div>
+                <div class="step-text">
+                  <strong>Step 5: Contract &amp; Leave Policy</strong>
+                  <span>Permanent / Probation types, plus annual leave quotas.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card success">
+            <h3 class="card-title">🚀 Step 6: The Destination</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge green">6</div>
+                <div class="step-text">
+                  <strong>Step 6: Add New Employee!</strong>
+                  <span>Now when you open the employee form, ALL dropdowns will be populated!</span>
+                </div>
+              </li>
+            </ul>
+            <div style="margin-top: 15px; font-size: 11.5px; color: #a7f3d0; background: rgba(16, 185, 129, 0.15); padding: 10px; border-radius: 6px;">
+              ✓ Department dropdown: Ready!<br>
+              ✓ Designation dropdown: Ready!<br>
+              ✓ Shift dropdown: Ready!
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">💡</div>
+          <div class="coach-text">
+            <strong>Remember This Rule:</strong>
+            Think of it like building a house. You build the foundation (Company &amp; Dept) before you place the furniture (Employees). If a dropdown is ever empty, you simply need to create that item first!
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Task 1: Adding a Company ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: TASK 1 - ADDING A COMPANY -->
+    <div class="slide-container" data-slide="3">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 1 OF 11</span>
+          <h2 class="slide-title">Task 1: Adding a New Company</h2>
+          <p class="slide-subtitle">How to register your main company or sister entities in Iris HRMS.</p>
+        </div>
+        <div class="slide-number">Slide 3 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="click-target">
+          <span>WHERE TO CLICK:</span>
+          <strong>Left Sidebar &gt; Company Management</strong>
+          <span>then click blue button:</span>
+          <strong>+ Add Company</strong> (top right)
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3 class="card-title">📝 Fields to Fill Out in the Modal</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge">1</div>
+                <div class="step-text">
+                  <strong>Company Name * (Required)</strong>
+                  <span>Type the legal name, e.g. "Iris Communications (Pvt) Ltd".</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">2</div>
+                <div class="step-text">
+                  <strong>Contact Email &amp; Phone (Optional)</strong>
+                  <span>Official HR or info email (e.g. hr@iris.com.pk) and landline.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">3</div>
+                <div class="step-text">
+                  <strong>Office Address &amp; Description (Optional)</strong>
+                  <span>Physical office premises location.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">4</div>
+                <div class="step-text">
+                  <strong>☑ Is Default Company?</strong>
+                  <span>Check this box if this is your primary organization!</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card success">
+            <h3 class="card-title">🎯 What to do after saving?</h3>
+            <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 15px;">
+              Click <strong>"Save Company"</strong>. A green notification appears and the company shows in the table.
+            </p>
+            <div style="background: #0f172a; padding: 15px; border-radius: 8px; border: 1px solid #334155;">
+              <strong style="color: #67e8f9; font-size: 13px; display: block; margin-bottom: 6px;">👥 Assigning Existing Employees:</strong>
+              <p style="font-size: 11.5px; color: #94a3b8;">
+                In the table row, there is an <strong>"Employees"</strong> button. If you already have employees who also work under this company, you can click it to multi-assign them with checkmarks!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">🤝</div>
+          <div class="coach-text">
+            <strong>Holding Your Hand:</strong>
+            Don't worry about getting everything perfect on day one. You can click the yellow <strong>✏️ Edit</strong> icon anytime to update phone numbers or addresses.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Task 2: Adding a Department ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: TASK 2 - ADDING A DEPARTMENT -->
+    <div class="slide-container" data-slide="4">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 2 OF 11</span>
+          <h2 class="slide-title">Task 2: Adding a New Department</h2>
+          <p class="slide-subtitle">Organizing company teams and linking them to their parent company.</p>
+        </div>
+        <div class="slide-number">Slide 4 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="click-target">
+          <span>WHERE TO CLICK:</span>
+          <strong>Left Sidebar &gt; Department Management</strong>
+          <span>then click:</span>
+          <strong>+ Add Department</strong> (top right)
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3 class="card-title">📝 Form Inputs</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge purple">1</div>
+                <div class="step-text">
+                  <strong>Department Name * (Required)</strong>
+                  <span>e.g. "Software Engineering", "Human Resources", "Creative &amp; Design".</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge purple">2</div>
+                <div class="step-text">
+                  <strong>Select Company * (Required)</strong>
+                  <span>Tick the checkbox of the company that owns this department. If multiple sister companies share this department, check both!</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge purple">3</div>
+                <div class="step-text">
+                  <strong>Department Manager Name (Optional)</strong>
+                  <span>The HOD or supervisor leading this department.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge purple">4</div>
+                <div class="step-text">
+                  <strong>Description (Optional)</strong>
+                  <span>Short description of what the department does.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card primary">
+            <h3 class="card-title">⚡ Immediate Next Action</h3>
+            <div style="background: #0f172a; padding: 15px; border-radius: 8px; border: 1px solid #4f46e5; margin-bottom: 12px;">
+              <strong style="color: #818cf8; font-size: 13px;">Don't stop here!</strong>
+              <p style="font-size: 12px; color: #cbd5e1; margin-top: 4px;">
+                A department is just the container. Now you must add the <strong>Designations</strong> (Job Titles) that sit inside this department.
+              </p>
+            </div>
+            <p style="font-size: 12px; color: #94a3b8;">
+              For example, after creating <strong>"Creative &amp; Design"</strong>, head over to Designation Management and create: <em>Art Director</em>, <em>UI Designer</em>, and <em>Animator</em>.
+            </p>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">💡</div>
+          <div class="coach-text">
+            <strong>Common Question:</strong>
+            "Can I delete a department later?" Yes, but only if no active employees are currently assigned to it. If employees are assigned, reassign them first!
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Task 3: Adding a Designation ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: TASK 3 - ADDING A DESIGNATION -->
+    <div class="slide-container" data-slide="5">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 3 OF 11</span>
+          <h2 class="slide-title">Task 3: Adding a New Designation (Job Title)</h2>
+          <p class="slide-subtitle">Defining specific roles and connecting them to their parent department.</p>
+        </div>
+        <div class="slide-number">Slide 5 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="click-target">
+          <span>WHERE TO CLICK:</span>
+          <strong>Left Sidebar &gt; Designation Management</strong>
+          <span>then click:</span>
+          <strong>+ Add Designation</strong> (top right)
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3 class="card-title">📝 Simple 2-Step Form</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge pink">1</div>
+                <div class="step-text">
+                  <strong>Designation Title * (Required)</strong>
+                  <span>The official job title that will print on employment letters and employee cards (e.g. "Senior Frontend Engineer").</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge pink">2</div>
+                <div class="step-text">
+                  <strong>Department * (Required)</strong>
+                  <span>Click the dropdown and select the department you created in Task 2.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge pink">3</div>
+                <div class="step-text">
+                  <strong>Description (Optional)</strong>
+                  <span>Brief bullet points of role scope.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card success">
+            <h3 class="card-title">🏆 Why This Makes HR Life Easy</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge green">✓</div>
+                <div class="step-text">
+                  <strong>No Typos in Employee Profiles</strong>
+                  <span>Because designations are chosen from a clean dropdown, you'll never have "Graphic Desginer" spelled wrong again.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">✓</div>
+                <div class="step-text">
+                  <strong>One-Click PDR Appraisals</strong>
+                  <span>During annual performance reviews, review templates automatically align with their exact designation.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">⚠️</div>
+          <div class="coach-text">
+            <strong>What if my department doesn't appear in the dropdown?</strong>
+            Don't worry! That just means you haven't saved that department yet. Go back to Task 2, create the department, and it will immediately show up in this dropdown.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Task 4: Work Shifts &amp; Timings ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: TASK 4 - CREATING WORK SHIFTS -->
+    <div class="slide-container" data-slide="6">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 4 OF 11</span>
+          <h2 class="slide-title">Task 4: Creating Work Shifts &amp; Punctuality Cutoffs</h2>
+          <p class="slide-subtitle">The heart of biometric calculations: Telling Iris HRMS what is On-Time, Late, Half-Day and Early-Out.</p>
+        </div>
+        <div class="slide-number">Slide 6 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="click-target">
+          <span>WHERE TO CLICK:</span>
+          <strong>Left Sidebar &gt; Shift Management</strong>
+          <span>then click:</span>
+          <strong>+ Add Shift</strong> (top right)
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card warning">
+            <h3 class="card-title">⏱️ How to Set the Critical Times</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge amber">1</div>
+                <div class="step-text">
+                  <strong>Shift Name &amp; Start Time (e.g. 09:30 AM)</strong>
+                  <span>Arrival before this time is on-time. A 15-minute grace period (up to 09:45 AM) is applied automatically!</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge amber">2</div>
+                <div class="step-text">
+                  <strong>End Time (e.g. 06:00 PM)</strong>
+                  <span>Official checkout threshold.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge amber">3</div>
+                <div class="step-text">
+                  <strong>Half-Day Start (e.g. 10:45 AM)</strong>
+                  <span>Checking in after this time (&gt;60 mins late) triggers a <strong>Half-Day Leave penalty</strong>.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge amber">4</div>
+                <div class="step-text">
+                  <strong>Early Out Time (e.g. 05:00 PM)</strong>
+                  <span>Leaving more than 60 mins before shift end counts as a <strong>Half-Day Leave penalty</strong>.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card primary">
+            <h3 class="card-title">📊 Punctuality Windows at a Glance</h3>
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 11.5px;">
+              <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; padding: 8px 12px; border-radius: 6px;">
+                <strong style="color: #34d399;">🟢 09:30 AM to 09:45 AM:</strong> On-Time / Present. No monthly quota used.
+              </div>
+              <div style="background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; padding: 8px 12px; border-radius: 6px;">
+                <strong style="color: #fbbf24;">🟡 09:46 AM to 10:45 AM:</strong> Late Arrival. Submit an "Add Reason" request for manager review. Unapproved late arrivals deduct 0.5 Day directly from the actual leave quota!
+              </div>
+              <div style="background: rgba(244, 63, 94, 0.15); border: 1px solid #f43f5e; padding: 8px 12px; border-radius: 6px;">
+                <strong style="color: #f87171;">🔴 10:46 AM &amp; Beyond:</strong> Half-Day Leave penalty deducted directly from actual leave quota.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">🤝</div>
+          <div class="coach-text">
+            <strong>Holding Your Hand:</strong>
+            Standard Iris office timing is <strong>9:30 AM to 6:00 PM</strong>. Research Wing operates on <strong>8:30 AM to 6:00 PM</strong>. You can create both shifts and assign employees accordingly!
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Task 5: Onboarding Employee (Step 1) ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: ONBOARDING STEP 1 -->
+    <div class="slide-container" data-slide="7">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 5 (PART 1 OF 4)</span>
+          <h2 class="slide-title">Task 5: Onboarding New Employee — Step 1: Personal Info</h2>
+          <p class="slide-subtitle">Setting up the login credentials, CNIC, and personal background.</p>
+        </div>
+        <div class="slide-number">Slide 7 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="click-target">
+          <span>WHERE TO CLICK:</span>
+          <strong>Left Sidebar &gt; Employees</strong>
+          <span>then click:</span>
+          <strong>+ Add Employee</strong> (top right)
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card primary">
+            <h3 class="card-title">📝 Step 1 Fields to Complete</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge">1</div>
+                <div class="step-text">
+                  <strong>Full Name *</strong>
+                  <span>First and Last Name as shown on their official CNIC.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">2</div>
+                <div class="step-text">
+                  <strong>Work Email * (This is their Login Username!)</strong>
+                  <span>e.g. "ahmed.khan@iris.com.pk". They will log in using this email.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">3</div>
+                <div class="step-text">
+                  <strong>Password &amp; Confirm Password *</strong>
+                  <span>Minimum 8 characters. Share this password with the employee on day 1.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">4</div>
+                <div class="step-text">
+                  <strong>CNIC Number * (13 digits with dashes)</strong>
+                  <span>Format: <code>35201-1234567-1</code>. Validates government ID.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">5</div>
+                <div class="step-text">
+                  <strong>Date of Birth, Gender &amp; Blood Group</strong>
+                  <span>Required for medical records and age tracking.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3 class="card-title">📸 Profile Photo Upload</h3>
+            <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 15px;">
+              Upload a clear passport-size headshot. This photo will appear on their dashboard, company directory, and printable employee badge.
+            </p>
+            <div style="background: #0f172a; padding: 15px; border-radius: 8px; border: 1px dashed #64748b; text-align: center;">
+              <span style="font-size: 28px; display: block; margin-bottom: 6px;">👤</span>
+              <span style="font-size: 11px; color: #94a3b8;">Supported formats: JPG, PNG, WEBP (under 5MB)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">👉</div>
+          <div class="coach-text">
+            <strong>Ready for Step 2?</strong>
+            Once all required fields are filled, click the blue <strong>"Next: Contact &amp; Education &gt;"</strong> button at the bottom of the page.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Step 2: Contact &amp; Education ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: ONBOARDING STEP 2 -->
+    <div class="slide-container" data-slide="8">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 5 (PART 2 OF 4)</span>
+          <h2 class="slide-title">Task 5: Onboarding New Employee — Step 2: Contact &amp; Emergency</h2>
+          <p class="slide-subtitle">Recording contact numbers, home address, emergency contacts, and education.</p>
+        </div>
+        <div class="slide-number">Slide 8 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="info-card primary">
+            <h3 class="card-title">📞 Contact &amp; Emergency Information</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge purple">1</div>
+                <div class="step-text">
+                  <strong>Personal Mobile Number *</strong>
+                  <span>e.g. 0300-1234567. Used for official SMS/WhatsApp alerts.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge purple">2</div>
+                <div class="step-text">
+                  <strong>Residential Address *</strong>
+                  <span>Current residential address for correspondence.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge purple">3</div>
+                <div class="step-text">
+                  <strong>Emergency Contact Name &amp; Phone * (CRITICAL)</strong>
+                  <span>Next of kin (e.g. Father, Mother, Spouse) and their reachable phone number.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge purple">4</div>
+                <div class="step-text">
+                  <strong>Relationship with Emergency Contact</strong>
+                  <span>e.g. "Father", "Spouse", "Brother".</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3 class="card-title">🎓 Education History</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge cyan">1</div>
+                <div class="step-text">
+                  <strong>Highest Qualification</strong>
+                  <span>e.g. Bachelors in Computer Science, BBA, Masters, etc.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge cyan">2</div>
+                <div class="step-text">
+                  <strong>Institute / University</strong>
+                  <span>Name of university or degree awarding college.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge cyan">3</div>
+                <div class="step-text">
+                  <strong>Year of Graduation</strong>
+                  <span>Passing year (e.g. 2023).</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">🛡️</div>
+          <div class="coach-text">
+            <strong>HR Compliance Tip:</strong>
+            Never leave the Emergency Contact blank. In case of any office health emergency or urgent travel requirement, this is the first number HR dials.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Step 3: Role, Shift &amp; Biometric Pin ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: ONBOARDING STEP 3 -->
+    <div class="slide-container" data-slide="9">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 5 (PART 3 OF 4)</span>
+          <h2 class="slide-title">Task 5: Onboarding New Employee — Step 3: Role &amp; Biometrics</h2>
+          <p class="slide-subtitle">Connecting Department, Shift, Line Manager, and the crucial Machine User ID!</p>
+        </div>
+        <div class="slide-number">Slide 9 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="info-card warning">
+            <h3 class="card-title">🏢 Company, Department &amp; Shift Assignment</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge amber">1</div>
+                <div class="step-text">
+                  <strong>Company, Department &amp; Designation *</strong>
+                  <span>Select from the dropdowns we created in Tasks 1, 2, and 3.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge amber">2</div>
+                <div class="step-text">
+                  <strong>Work Shift *</strong>
+                  <span>Select their timing schedule (e.g. Standard 9:30 AM – 6:00 PM).</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge amber">3</div>
+                <div class="step-text">
+                  <strong>Line Manager (Reporting Head) *</strong>
+                  <span>Select their direct supervisor! This person will approve their leave requests and late reasons.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge amber">4</div>
+                <div class="step-text">
+                  <strong>Contract Type (Permanent, Probation, Internee)</strong>
+                  <span>Determines their probationary leave entitlement.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card danger">
+            <h3 class="card-title">🔑 CRITICAL: Machine User ID (Biometric Pin)</h3>
+            <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 12px;">
+              When the employee enrolls their finger on the physical ZKTeco device, the machine gives them an <strong>ID number</strong> (e.g. <code>104</code>).
+            </p>
+            <div style="background: rgba(244, 63, 94, 0.15); border: 1px solid #f43f5e; padding: 12px; border-radius: 8px;">
+              <strong style="color: #fb7185; font-size: 13px;">⚠️ You MUST type that exact ID into "Machine User ID"!</strong>
+              <p style="font-size: 11.5px; color: #fecdd3; margin-top: 4px;">
+                This single number is how the system matches thumb punches on the physical biometric machine to Ahmed Khan's portal attendance record!
+              </p>
+            </div>
+            <div style="margin-top: 15px;">
+              <strong style="color: #fff; font-size: 12px;">Portal Access Role:</strong>
+              <p style="font-size: 11.5px; color: #94a3b8; margin-top: 2px;">
+                • <strong>Employee:</strong> Standard access to personal dashboard &amp; attendance.<br>
+                • <strong>Line Manager:</strong> Has team approval controls.<br>
+                • <strong>HR:</strong> Full HR administrative authority.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">🎯</div>
+          <div class="coach-text">
+            <strong>Don't Know the Biometric Pin Yet?</strong>
+            You can enter a placeholder (or leave it blank), and update it as soon as the IT manager enrolls their fingerprint on the machine.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Step 4: Documents &amp; Activation ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: ONBOARDING STEP 4 -->
+    <div class="slide-container" data-slide="10">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 5 (PART 4 OF 4)</span>
+          <h2 class="slide-title">Task 5: Onboarding New Employee — Step 4: Documents &amp; Activation</h2>
+          <p class="slide-subtitle">Uploading scanned CNIC cards, degrees, resume, and completing onboarding!</p>
+        </div>
+        <div class="slide-number">Slide 10 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="info-card success">
+            <h3 class="card-title">📁 Document Upload Checklist</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge green">1</div>
+                <div class="step-text">
+                  <strong>CNIC Front Image Upload</strong>
+                  <span>Clear photo or scan of front of National ID card.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">2</div>
+                <div class="step-text">
+                  <strong>CNIC Back Image Upload</strong>
+                  <span>Clear photo or scan of back of National ID card.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">3</div>
+                <div class="step-text">
+                  <strong>Resume / CV File</strong>
+                  <span>PDF format attachment.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">4</div>
+                <div class="step-text">
+                  <strong>Insurance Card / Policy (Optional)</strong>
+                  <span>If company health insurance is provided.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card primary">
+            <h3 class="card-title">🎉 The Final Click: Complete Onboarding</h3>
+            <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 15px;">
+              Review all information. When satisfied, click the green button:
+            </p>
+            <div style="text-align: center; margin: 15px 0;">
+              <div style="display: inline-block; background: #10b981; color: #fff; font-weight: 800; padding: 12px 24px; border-radius: 8px; font-size: 14px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);">
+                ✓ Complete Onboarding
+              </div>
+            </div>
+            <div style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155; font-size: 11.5px; color: #a7f3d0;">
+              <strong>What Happens Instantly:</strong><br>
+              1. Account is activated immediately.<br>
+              2. Annual/Casual leave balance is automatically loaded.<br>
+              3. They appear in the company directory and can log in!
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">🏆</div>
+          <div class="coach-text">
+            <strong>Congratulations!</strong>
+            You have successfully onboarded a new employee. Give them their login email and password, and they can start using Iris HRMS immediately!
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Task 6: Daily Attendance &amp; Biometrics ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 11: TASK 6 - DAILY ATTENDANCE & BIOMETRICS -->
+    <div class="slide-container" data-slide="11">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 6 OF 11</span>
+          <h2 class="slide-title">Task 6: Daily Attendance, Punches &amp; Working Hours</h2>
+          <p class="slide-subtitle">How punches sync automatically from biometric devices and how working hours are tracked.</p>
+        </div>
+        <div class="slide-number">Slide 11 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="click-target">
+          <span>WHERE TO CLICK:</span>
+          <strong>Left Sidebar &gt; Attendance</strong>
+          <span>(or Top Bar for Line Managers / Employees)</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3 class="card-title">🔍 Reading the Attendance Table</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge green">IN</div>
+                <div class="step-text">
+                  <strong>Time IN (First Punch)</strong>
+                  <span>Morning arrival timestamp synced from biometric device.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">OUT</div>
+                <div class="step-text">
+                  <strong>Time OUT (Last Punch)</strong>
+                  <span>Evening departure timestamp.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge amber">HRS</div>
+                <div class="step-text">
+                  <strong>Total Working Hours</strong>
+                  <span>Calculated automatically between Time IN and Time OUT.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge purple">TAG</div>
+                <div class="step-text">
+                  <strong>Status Pills</strong>
+                  <span>PRESENT (Green), LATE (Yellow), HALF DAY (Pink), ABSENT (Red).</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card primary">
+            <h3 class="card-title">📋 Missing Punches &amp; Regularisation</h3>
+            <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 12px;">
+              What happens if an employee forgot to punch or sensor failed?
+            </p>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge cyan">1</div>
+                <div class="step-text">
+                  <strong>System Flags Missing Punch</strong>
+                  <span>If check-in or checkout punch is missing, record is flagged as Unmarked / Incomplete.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge cyan">2</div>
+                <div class="step-text">
+                  <strong>Employee Submits Regularisation</strong>
+                  <span>The employee submits an attendance justification modal with details.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge cyan">3</div>
+                <div class="step-text">
+                  <strong>Line Manager &amp; HR Verification</strong>
+                  <span>Line Manager endorses the request and HR approves regularisation to restore full attendance.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">🛡️</div>
+          <div class="coach-text">
+            <strong>Automated Calculation:</strong>
+            The biometric engine refreshes every 5 minutes and recalculates present days, late arrivals, and working hours automatically.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Task 7: Late Reason Submissions ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 12: TASK 7 - LATE REASON SUBMISSIONS -->
+    <div class="slide-container" data-slide="12">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 7 OF 11</span>
+          <h2 class="slide-title">Task 7: Late Reason Submissions (Add Reason)</h2>
+          <p class="slide-subtitle">How employees submit attendance reasons and how Line Managers review and approve them.</p>
+        </div>
+        <div class="slide-number">Slide 12 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="info-card primary">
+            <h3 class="card-title">👤 Employee Experience: Submitting Late Reason</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge">1</div>
+                <div class="step-text">
+                  <strong>Click "Add Reason" on the Late row</strong>
+                  <span>The Late Reason modal pops up with a clean reason text area.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">2</div>
+                <div class="step-text">
+                  <strong>Enter Reason / Justification:</strong>
+                  <span>Provide clear details explaining the late arrival (e.g. traffic jam, client meeting, emergency, doctor visit).</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">3</div>
+                <div class="step-text">
+                  <strong>Submit for Manager Review</strong>
+                  <span>Your direct Line Manager receives the request on their dashboard to review and endorse.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card success">
+            <h3 class="card-title">👥 Line Manager &amp; HR Approval</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge green">1</div>
+                <div class="step-text">
+                  <strong>Visible on Line Manager Dashboard</strong>
+                  <span>Line Managers toggle "My Team Attendance" to view their direct subordinates' reasons.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">2</div>
+                <div class="step-text">
+                  <strong>Review Submitted Reason</strong>
+                  <span>The table displays a <strong>📝 Reason Added</strong> badge with a "View Reason" button to read the employee's justification.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">3</div>
+                <div class="step-text">
+                  <strong>Waiver vs Direct Leave Quota Deduction</strong>
+                  <span>If approved, the late penalty is waived! If unapproved, 0.5-day is deducted directly from the actual leave quota (not summed for month-end).</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">⏱️</div>
+          <div class="coach-text">
+            <strong>Direct Quota Deduction &amp; Strict Next-Day Deadline:</strong>
+            Unapproved late deductions apply directly to the actual leave quota immediately. All punch regularisation and late reasons must be submitted by the <strong>NEXT WORKING DAY</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Task 8: Leave Management &amp; Reset ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 13: TASK 8 - LEAVE MANAGEMENT & RESET -->
+    <div class="slide-container" data-slide="13">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 8 OF 11</span>
+          <h2 class="slide-title">Task 8: Leave Management, Approvals &amp; Annual Reset</h2>
+          <p class="slide-subtitle">Applying, approving, and resetting employee leave quotas.</p>
+        </div>
+        <div class="slide-number">Slide 13 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="info-card">
+            <h3 class="card-title">📝 Applying &amp; Approving Leaves</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge">1</div>
+                <div class="step-text">
+                  <strong>How Staff Applies:</strong>
+                  <span>Leave Management &gt; "+ Request Leave". Selects Type (Casual / Annual / Sick), From Date, To Date &amp; Reason. Total Days auto-calculates.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">2</div>
+                <div class="step-text">
+                  <strong>How HR / Manager Approves:</strong>
+                  <span>Open Leave Management. Pending requests appear in table. Click green <strong>✓ Approve</strong> or red <strong>✕ Reject</strong>.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">3</div>
+                <div class="step-text">
+                  <strong>Live Balance Deduction:</strong>
+                  <span>Approved days deduct immediately from the employee's available leave balance.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card primary">
+            <h3 class="card-title">🔄 The "Reset Leaves" Modal</h3>
+            <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 12px;">
+              Click the pink button: <strong>"🔄 Reset Leaves"</strong>. You have 3 flexible options:
+            </p>
+            <div style="background: #0f172a; padding: 12px; border-radius: 8px; border: 1px solid #334155; font-size: 11.5px; display: flex; flex-direction: column; gap: 8px;">
+              <div><strong style="color: #38bdf8;">1. Overall Company:</strong> Resets all active employees at once (ideal on January 1st).</div>
+              <div><strong style="color: #c084fc;">2. By Department:</strong> Multi-select specific departments only.</div>
+              <div><strong style="color: #34d399;">3. Per Employee:</strong> Multi-select specific individual staff members (e.g. after probation confirmation).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">💡</div>
+          <div class="coach-text">
+            <strong>Dashboard Transparency:</strong>
+            Every employee's dashboard displays a clear card breakdown: Total Allocated, Used, Late Deductions, and Remaining Balance.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Task 9: Advance Salary vs Loans ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 14: TASK 9 - ADVANCE SALARY VS LOANS -->
+    <div class="slide-container" data-slide="14">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 9 OF 11</span>
+          <h2 class="slide-title">Task 9: Advance Salary vs Company Loans</h2>
+          <p class="slide-subtitle">Knowing when to use one-time salary advances vs multi-month loan installments.</p>
+        </div>
+        <div class="slide-number">Slide 14 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="info-card primary">
+            <h3 class="card-title">💵 Module 1: Advance Salary (One-Time)</h3>
+            <p style="font-size: 12px; color: #93c5fd; margin-bottom: 10px;">
+              <strong>Sidebar &gt; Advance Salary &gt; + Request Advance Salary</strong>
+            </p>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge">1</div>
+                <div class="step-text">
+                  <strong>What is it?</strong>
+                  <span>A short-term emergency advance deducted in full from the upcoming month's salary disbursement.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">2</div>
+                <div class="step-text">
+                  <strong>Required Fields:</strong>
+                  <span>Amount (PKR), Month of Deduction (e.g. November 2026), and Justification Reason.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">3</div>
+                <div class="step-text">
+                  <strong>Payroll Effect:</strong>
+                  <span>When monthly payroll runs, this amount is deducted automatically in one installment.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card success">
+            <h3 class="card-title">🏦 Module 2: Company Loan (Multi-Month)</h3>
+            <p style="font-size: 12px; color: #a7f3d0; margin-bottom: 10px;">
+              <strong>Sidebar &gt; Loan &gt; + Apply for Loan</strong>
+            </p>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge green">1</div>
+                <div class="step-text">
+                  <strong>What is it?</strong>
+                  <span>A larger financial assistance repaid over multiple months via monthly payroll installments.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">2</div>
+                <div class="step-text">
+                  <strong>Required Fields:</strong>
+                  <span>Total Loan (e.g. 150,000 PKR), Number of Installments (e.g. 10 months). Monthly installment auto-calculates to 15,000/mo.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">3</div>
+                <div class="step-text">
+                  <strong>Real-Time Tracking:</strong>
+                  <span>Table tracks Total Paid, Remaining Balance, and remaining months.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">🎯</div>
+          <div class="coach-text">
+            <strong>Rule of Thumb for HR:</strong>
+            If deducted from <strong>THIS MONTH'S salary only</strong> &rarr; use <em>Advance Salary</em>.<br>
+            If deducted across <strong>MULTIPLE MONTHS</strong> &rarr; use <em>Loan</em>.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Task 10: Performance PDR Cycle ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 15: TASK 10 - PERFORMANCE PDR CYCLE -->
+    <div class="slide-container" data-slide="15">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 10 OF 11</span>
+          <h2 class="slide-title">Task 10: Performance Appraisals &amp; PDR Review Cycle</h2>
+          <p class="slide-subtitle">The 4-stage journey: Launching cycles, staff self-evaluations, manager ratings &amp; HR lock.</p>
+        </div>
+        <div class="slide-number">Slide 15 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="click-target">
+          <span>WHERE TO CLICK:</span>
+          <strong>Left Sidebar &gt; Performance / PDR</strong>
+        </div>
+
+        <div class="grid-4">
+          <div class="info-card">
+            <h3 class="card-title" style="color: #60a5fa;">Stage 1: Launch</h3>
+            <p style="font-size: 11.5px; color: #cbd5e1;">
+              HR creates cycle (e.g. "Annual Review 2026"). Sets employee submission deadline and manager evaluation deadline.
+            </p>
+          </div>
+          <div class="info-card">
+            <h3 class="card-title" style="color: #c084fc;">Stage 2: Self-Goals</h3>
+            <p style="font-size: 11.5px; color: #cbd5e1;">
+              Employee logs in, writes their completed projects, key accomplishments, self-rating, and submits to manager.
+            </p>
+          </div>
+          <div class="info-card">
+            <h3 class="card-title" style="color: #fbbf24;">Stage 3: Manager</h3>
+            <p style="font-size: 11.5px; color: #cbd5e1;">
+              Line Manager reviews self-scores, rates work quality and leadership, writes constructive feedback, and submits to HR.
+            </p>
+          </div>
+          <div class="info-card success">
+            <h3 class="card-title" style="color: #34d399;">Stage 4: HR Lock</h3>
+            <p style="font-size: 11.5px; color: #cbd5e1;">
+              HR reviews bell curve calibration, confirms salary increments/bonuses, locks the cycle, and exports PDF summary.
+            </p>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">💡</div>
+          <div class="coach-text">
+            <strong>Need to Extend a Deadline?</strong>
+            If an employee was on medical leave during the review window, HR can edit the cycle and extend the submission deadline for that specific person.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Task 11: Saturdays &amp; Off Days ▶</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 16: TASK 11 - SATURDAYS & OFF DAYS -->
+    <div class="slide-container" data-slide="16">
+      <div class="slide-header">
+        <div>
+          <span class="slide-tag">TASK GUIDE 11 OF 11</span>
+          <h2 class="slide-title">Task 11: Saturdays, Public Holidays &amp; Email Broadcasts</h2>
+          <p class="slide-subtitle">Setting up gazetted holidays, generating alternating Saturdays, and notifying all staff in 1 click.</p>
+        </div>
+        <div class="slide-number">Slide 16 / 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="click-target">
+          <span>WHERE TO CLICK:</span>
+          <strong>Left Sidebar &gt; Off Days</strong>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card primary">
+            <h3 class="card-title">📅 Public Holidays &amp; Date Ranges</h3>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge">1</div>
+                <div class="step-text">
+                  <strong>Click "+ Add Off Day"</strong>
+                  <span>For single day holidays (e.g. Pakistan Day, March 23rd).</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge">2</div>
+                <div class="step-text">
+                  <strong>Date Range Option (e.g. Eid Holidays)</strong>
+                  <span>Tick "Use Date Range" and pick Start Date &amp; End Date.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">3</div>
+                <div class="step-text">
+                  <strong>Broadcast to All Employees</strong>
+                  <span>Click "Broadcast Chart" to send a formatted announcement email to all staff with one click!</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card warning">
+            <h3 class="card-title">⚡ Saturday Planning Generator (2-Second Magic!)</h3>
+            <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 12px;">
+              Don't manually enter 26 alternating Saturdays every year!
+            </p>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-badge amber">1</div>
+                <div class="step-text">
+                  <strong>Click "Generate Off Saturdays"</strong>
+                  <span>Located at top of the page.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge amber">2</div>
+                <div class="step-text">
+                  <strong>Pick Date Range &amp; Rule</strong>
+                  <span>Select Jan 1 to Dec 31, and whether the first Saturday is OFF or Working.</span>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-badge green">3</div>
+                <div class="step-text">
+                  <strong>Confirm Generation</strong>
+                  <span>The system generates the alternating schedule for the entire year automatically!</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="coach-box">
+          <div class="coach-icon">🎉</div>
+          <div class="coach-text">
+            <strong>You Are Now a Certified Iris HRMS Power User!</strong>
+            Remember: This presentation, the interactive flowcharts, and the step-by-step handbook are always available in this folder whenever you need help holding your hands.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <button class="btn" onclick="prevSlide()">◀ Previous</button>
+        <button class="btn btn-primary" onclick="goToSlide(1)">Restart Presentation ↺</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 16;
+
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > totalSlides) n = totalSlides;
+      currentSlide = n;
+
+      document.querySelectorAll('.slide-container').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      const activeEl = document.querySelector(`.slide-container[data-slide="${currentSlide}"]`);
+      if (activeEl) activeEl.classList.add('active');
+
+      document.getElementById('slideSelect').value = currentSlide;
+
+      const progress = (currentSlide / totalSlides) * 100;
+      document.getElementById('progressFill').style.width = progress + '%';
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) showSlide(currentSlide - 1);
+    }
+
+    function goToSlide(n) {
+      showSlide(n);
+    }
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(totalSlides);
+      }
+    });
+  </script>
+</body>
+</html>

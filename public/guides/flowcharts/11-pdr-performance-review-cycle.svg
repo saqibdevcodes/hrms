@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <filter id="shadow11" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+    <marker id="arr11" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="620" fill="url(#bg11)" rx="16" />
+
+  <!-- Header -->
+  <g transform="translate(40, 25)">
+    <rect width="880" height="60" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <circle cx="35" cy="30" r="16" fill="#6366f1" />
+    <text x="35" y="35" font-family="-apple-system, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">11</text>
+    <text x="65" y="27" font-family="-apple-system, sans-serif" font-size="15" font-weight="800" fill="#ffffff">PDR PERFORMANCE REVIEW &amp; APPRAISAL LIFECYCLE</text>
+    <text x="65" y="46" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">The 4-stage journey from Cycle Creation to Employee Goals, Manager Evaluation &amp; HR Lock</text>
+  </g>
+
+  <!-- Stage 1: HR Cycle Setup -->
+  <g transform="translate(60, 110)" filter="url(#shadow11)">
+    <rect width="185" height="240" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <rect width="185" height="26" rx="10" fill="#2563eb" />
+    <text x="10" y="18" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff">STAGE 1: HR LAUNCH</text>
+    
+    <g transform="translate(10, 40)">
+      <text x="0" y="14" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#93c5fd">• Create Cycle</text>
+      <text x="5" y="28" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8">e.g. Annual Review 2026</text>
+      
+      <text x="0" y="50" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#93c5fd">• Set Deadlines</text>
+      <text x="5" y="64" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8">Staff Submission Deadline</text>
+      <text x="5" y="78" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8">Manager Review Deadline</text>
+      
+      <text x="0" y="100" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#93c5fd">• Select Target Teams</text>
+      <text x="5" y="114" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8">All staff or specific depts</text>
+      
+      <text x="0" y="140" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#38bdf8">✓ PDR Forms generated</text>
+      <text x="0" y="155" font-family="-apple-system, sans-serif" font-size="9" fill="#cbd5e1">Automatically for staff</text>
+    </g>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 245 220 L 275 220" stroke="#818cf8" stroke-width="2.5" fill="none" marker-end="url(#arr11)" />
+
+  <!-- Stage 2: Employee Self Review -->
+  <g transform="translate(280, 110)" filter="url(#shadow11)">
+    <rect width="185" height="240" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5" />
+    <rect width="185" height="26" rx="10" fill="#7c3aed" />
+    <text x="10" y="18" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff">STAGE 2: SELF-REVIEW</text>
+    
+    <g transform="translate(10, 40)">
+      <text x="0" y="14" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#c084fc">• Employee Logs In</text>
+      <text x="5" y="28" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8">Views active PDR alert</text>
+      
+      <text x="0" y="50" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#c084fc">• Enters Key Goals</text>
+      <text x="5" y="64" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8">Projects completed &amp; KPIs</text>
+      
+      <text x="0" y="86" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#c084fc">• Self-Rating &amp; Notes</text>
+      <text x="5" y="100" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8">Rate strengths &amp; areas</text>
+      
+      <text x="0" y="130" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#a78bfa">✓ Submits to Manager</text>
+      <text x="0" y="145" font-family="-apple-system, sans-serif" font-size="9" fill="#cbd5e1">Locks employee edits</text>
+    </g>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 465 220 L 495 220" stroke="#818cf8" stroke-width="2.5" fill="none" marker-end="url(#arr11)" />
+
+  <!-- Stage 3: Manager Evaluation -->
+  <g transform="translate(500, 110)" filter="url(#shadow11)">
+    <rect width="185" height="240" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+    <rect width="185" height="26" rx="10" fill="#d97706" />
+    <text x="10" y="18" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff">STAGE 3: MANAGER</text>
+    
+    <g transform="translate(10, 40)">
+      <text x="0" y="14" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#fbbf24">• Reviews Self-Scores</text>
+      <text x="5" y="28" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8">Reads employee's notes</text>
+      
+      <text x="0" y="50" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#fbbf24">• Manager Ratings</text>
+      <text x="5" y="64" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8">Rates quality, speed &amp; teamwork</text>
+      
+      <text x="0" y="86" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#fbbf24">• Feedback &amp; Goals</text>
+      <text x="5" y="100" font-family="-apple-system, sans-serif" font-size="9.5" fill="#94a3b8">Growth objectives for next term</text>
+      
+      <text x="0" y="130" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#facc15">✓ Submits to HR</text>
+      <text x="0" y="145" font-family="-apple-system, sans-serif" font-size="9" fill="#cbd5e1">Ready for moderation</text>
+    </g>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M 685 220 L 715 220" stroke="#818cf8" stroke-width="2.5" fill="none" marker-end="url(#arr11)" />
+
+  <!-- Stage 4: HR Final Lock -->
+  <g transform="translate(720, 110)" filter="url(#shadow11)">
+    <rect width="180" height="240" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="2" />
+    <rect width="180" height="26" rx="10" fill="#10b981" />
+    <text x="10" y="18" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff">STAGE 4: HR LOCK</text>
+    
+    <g transform="translate(10, 40)">
+      <text x="0" y="14" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#34d399">• Review Overall Score</text>
+      <text x="5" y="28" font-family="-apple-system, sans-serif" font-size="9.5" fill="#a7f3d0">Bell curve calibration</text>
+      
+      <text x="0" y="50" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#34d399">• Compensation Decisions</text>
+      <text x="5" y="64" font-family="-apple-system, sans-serif" font-size="9.5" fill="#a7f3d0">Increments &amp; bonuses</text>
+      
+      <text x="0" y="86" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#34d399">• Lock &amp; Archive</text>
+      <text x="5" y="100" font-family="-apple-system, sans-serif" font-size="9.5" fill="#a7f3d0">Export PDF summary</text>
+      
+      <text x="0" y="130" font-family="-apple-system, sans-serif" font-size="10" font-weight="900" fill="#6ee7b7">🎉 CYCLE COMPLETE!</text>
+    </g>
+  </g>
+
+  <!-- Bottom Detailed Guide -->
+  <g transform="translate(60, 380)" filter="url(#shadow11)">
+    <rect width="840" height="205" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <rect width="840" height="30" rx="12" fill="#334155" />
+    <text x="15" y="20" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#38bdf8">HR HANDHOLDING TIPS FOR PDR SESSIONS:</text>
+    
+    <g transform="translate(20, 45)">
+      <text x="0" y="15" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#facc15">1. What if an employee misses the submission deadline?</text>
+      <text x="0" y="32" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">As HR, you can go to <tspan font-weight="700" fill="#ffffff">PDR Management</tspan>, click on the active cycle, and extend the deadline date for individual staff or the entire organization.</text>
+      
+      <text x="0" y="60" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#facc15">2. Can an employee see what their Line Manager rated them?</text>
+      <text x="0" y="77" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Yes, once the Line Manager completes the evaluation, the scores and constructive growth feedback become visible on the employee's PDR view so they can conduct an aligned 1-on-1 meeting.</text>
+      
+      <text x="0" y="105" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#facc15">3. How to export PDR records for management meetings?</text>
+      <text x="0" y="122" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">From the PDR table, click <tspan font-weight="700" fill="#34d399">"Export to Excel / PDF"</tspan> to generate an executive spreadsheet summarizing employee ratings across all departments.</text>
+    </g>
+  </g>
+</svg>

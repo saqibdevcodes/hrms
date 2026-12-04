@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <filter id="shadow8" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+    <marker id="arr8" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="620" fill="url(#bg8)" rx="16" />
+
+  <!-- Header -->
+  <g transform="translate(40, 25)">
+    <rect width="880" height="60" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <circle cx="35" cy="30" r="16" fill="#f59e0b" />
+    <text x="35" y="35" font-family="-apple-system, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">8</text>
+    <text x="65" y="27" font-family="-apple-system, sans-serif" font-size="15" font-weight="800" fill="#ffffff">LATE REASON &amp; PUNCH REGULARISATION WORKFLOW</text>
+    <text x="65" y="46" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">The step-by-step path for submitting reasons, selecting Official vs Personal work, and Line Manager approval</text>
+  </g>
+
+  <!-- Step 1: Employee Triggers Reason -->
+  <g transform="translate(60, 110)" filter="url(#shadow8)">
+    <rect width="250" height="150" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <rect width="250" height="28" rx="10" fill="#2563eb" />
+    <text x="12" y="19" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">1. EMPLOYEE SUBMISSION</text>
+    <text x="12" y="52" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Attendance Tab &gt; Reason Column</text>
+    <text x="12" y="70" font-family="-apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">1. Click "Add Reason" or "Edit"</text>
+    <text x="12" y="90" font-family="-apple-system, sans-serif" font-size="10.5" fill="#cbd5e1">2. Modal opens cleanly in front</text>
+    <text x="12" y="110" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#38bdf8">3. Choose Work Category:</text>
+    <text x="20" y="128" font-family="-apple-system, sans-serif" font-size="10" fill="#93c5fd">• Official Work  OR  • Personal Work</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 310 185 L 350 185" stroke="#38bdf8" stroke-width="2.5" fill="none" marker-end="url(#arr8)" />
+
+  <!-- Step 2: Explanation & Validation -->
+  <g transform="translate(355, 110)" filter="url(#shadow8)">
+    <rect width="260" height="150" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5" />
+    <rect width="260" height="28" rx="10" fill="#7c3aed" />
+    <text x="12" y="19" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">2. DETAILS &amp; VALIDATION</text>
+    <text x="12" y="50" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Type Detailed Reason:</text>
+    <text x="12" y="68" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">• Min. 10 characters required</text>
+    <text x="12" y="86" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">• Example Official: "Client visit at Gulberg office"</text>
+    <text x="12" y="104" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">• Example Personal: "Family emergency / tyre burst"</text>
+    <text x="12" y="126" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#c084fc">Formatted as: [Category] Details</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 615 185 L 655 185" stroke="#38bdf8" stroke-width="2.5" fill="none" marker-end="url(#arr8)" />
+
+  <!-- Step 3: Line Manager Review -->
+  <g transform="translate(660, 110)" filter="url(#shadow8)">
+    <rect width="240" height="150" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5" />
+    <rect width="240" height="28" rx="10" fill="#10b981" />
+    <text x="12" y="19" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">3. MANAGER APPROVAL</text>
+    <text x="12" y="50" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Line Manager Dashboard</text>
+    <text x="12" y="68" font-family="-apple-system, sans-serif" font-size="10" fill="#cbd5e1">• Views team attendance from Top Bar</text>
+    <text x="12" y="88" font-family="-apple-system, sans-serif" font-size="10" fill="#cbd5e1">• Sees visual badge:</text>
+    <text x="20" y="106" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#38bdf8">🏢 Official  OR  👤 Personal</text>
+    <text x="12" y="128" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#34d399">Approves / Regularises punch</text>
+  </g>
+
+  <!-- Bottom Detailed Guide for HR -->
+  <g transform="translate(60, 290)" filter="url(#shadow8)">
+    <rect width="840" height="300" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <rect width="840" height="30" rx="12" fill="#334155" />
+    <text x="15" y="20" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#38bdf8">HR HANDHOLDING SUMMARY: HOW TO HANDLE DISPUTES</text>
+    
+    <g transform="translate(20, 50)">
+      <text x="0" y="15" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#facc15">Scenario A: Employee was outside at an official client meeting in the morning:</text>
+      <text x="0" y="34" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">The employee selects <tspan font-weight="700" fill="#38bdf8">[Official Work]</tspan> and provides the meeting agenda/location. Once the Line Manager confirms, HR can waive the late penalty so their monthly allowance is not consumed.</text>
+      
+      <text x="0" y="68" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#facc15">Scenario B: Employee has 4 late arrivals in the month:</text>
+      <text x="0" y="87" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">The 1st, 2nd, and 3rd late arrivals show as covered by the free monthly quota. When the 4th late occurs, the system automatically marks it for a 0.5 Day Leave deduction on their leave ledger.</text>
+      
+      <text x="0" y="121" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#facc15">Scenario C: The biometric device was offline due to office internet failure:</text>
+      <text x="0" y="140" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">The employee submits an attendance regularisation request with note "Device offline - confirmed by reception". Line Manager and HR approve it to mark them as <tspan font-weight="700" fill="#34d399">PRESENT</tspan> without penalty.</text>
+      
+      <text x="0" y="174" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#facc15">Scenario D: Where does the HR Admin view all these policies?</text>
+      <text x="0" y="193" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Go to <tspan font-weight="700" fill="#ffffff">Attendance Policy Settings</tspan> from the sidebar (or dashboard banner). Here you can configure grace periods, shift schedules, and view complete policy guidelines.</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="blue-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <filter id="shadow2" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+    <marker id="arr2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="620" fill="url(#bg2)" rx="16" />
+
+  <!-- Header -->
+  <g transform="translate(40, 25)">
+    <rect width="880" height="60" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <circle cx="35" cy="30" r="16" fill="#3b82f6" />
+    <text x="35" y="35" font-family="-apple-system, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="65" y="27" font-family="-apple-system, sans-serif" font-size="15" font-weight="800" fill="#ffffff">HOW TO ADD A NEW COMPANY</text>
+    <text x="65" y="46" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">Step-by-step handholding guide to registering legal entities &amp; sister companies</text>
+  </g>
+
+  <!-- Step 1: Navigation -->
+  <g transform="translate(60, 110)" filter="url(#shadow2)">
+    <rect width="250" height="130" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <rect width="250" height="28" rx="10" fill="url(#blue-grad)" />
+    <text x="12" y="19" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">STEP 1: WHERE TO CLICK</text>
+    <text x="12" y="52" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">1. Look at Left Sidebar</text>
+    <text x="12" y="70" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Click "Company Management"</text>
+    <text x="12" y="94" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">2. Click "+ Add Company"</text>
+    <text x="12" y="112" font-family="-apple-system, sans-serif" font-size="11" fill="#93c5fd">Located at top right (blue button)</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 310 175 L 350 175" stroke="#60a5fa" stroke-width="2.5" fill="none" marker-end="url(#arr2)" />
+
+  <!-- Step 2: Form Fields -->
+  <g transform="translate(355, 110)" filter="url(#shadow2)">
+    <rect width="270" height="195" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+    <rect width="270" height="28" rx="10" fill="url(#blue-grad)" />
+    <text x="12" y="19" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">STEP 2: FILL COMPANY FORM</text>
+    <text x="12" y="48" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">• Company Name * <tspan fill="#f87171">(Required)</tspan></text>
+    <text x="24" y="64" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">e.g. Iris Communications Pvt Ltd</text>
+    <text x="12" y="84" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">• Contact Email &amp; Phone</text>
+    <text x="24" y="100" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">Official contact information</text>
+    <text x="12" y="120" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">• Address &amp; Description</text>
+    <text x="24" y="136" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">Physical office location &amp; info</text>
+    <text x="12" y="156" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#38bdf8">☑ Is Default Company?</text>
+    <text x="24" y="172" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">Tick if this is your main headquarters</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 625 175 L 665 175" stroke="#60a5fa" stroke-width="2.5" fill="none" marker-end="url(#arr2)" />
+
+  <!-- Step 3: Save & Verify -->
+  <g transform="translate(670, 110)" filter="url(#shadow2)">
+    <rect width="230" height="130" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5" />
+    <rect width="230" height="28" rx="10" fill="#10b981" />
+    <text x="12" y="19" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">STEP 3: SAVE &amp; CONFIRM</text>
+    <text x="12" y="52" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">1. Click "Save Company"</text>
+    <text x="12" y="70" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Modal closes automatically</text>
+    <text x="12" y="94" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#34d399">2. Green Toast Appears</text>
+    <text x="12" y="112" font-family="-apple-system, sans-serif" font-size="11" fill="#a7f3d0">Company is now in table</text>
+  </g>
+
+  <!-- Downward Arrow from Step 3 to Next Action -->
+  <path d="M 785 240 L 785 340 L 670 340" stroke="#34d399" stroke-width="2.5" fill="none" marker-end="url(#arr2)" />
+
+  <!-- Step 4: Follow-up actions -->
+  <g transform="translate(60, 330)" filter="url(#shadow2)">
+    <rect width="580" height="145" rx="12" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+    <rect width="580" height="30" rx="12" fill="#4f46e5" />
+    <text x="15" y="20" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#ffffff">POST-CREATION ACTIONS: WHAT TO DO NEXT</text>
+    <g transform="translate(15, 45)">
+      <text x="0" y="15" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#818cf8">Action A: Link Departments</text>
+      <text x="0" y="32" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Go to Department Management and create departments assigned to this new company.</text>
+      
+      <text x="0" y="55" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#38bdf8">Action B: Assign Existing Employees (Optional)</text>
+      <text x="0" y="72" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Click the "👥 Employees" button on the company row to multi-assign team members.</text>
+    </g>
+  </g>
+
+  <!-- Step 5: Important Advice -->
+  <g transform="translate(60, 500)">
+    <rect width="840" height="90" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="1" />
+    <text x="20" y="26" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#facc15">💡 HAND-HOLDING CHEAT SHEET FOR HR:</text>
+    <text x="20" y="48" font-family="-apple-system, sans-serif" font-size="11" fill="#e2e8f0">• Can an employee belong to 2 companies? <tspan font-weight="700" fill="#38bdf8">YES!</tspan> Iris HRMS supports multi-company assignment.</text>
+    <text x="20" y="68" font-family="-apple-system, sans-serif" font-size="11" fill="#e2e8f0">• Made a spelling mistake in name? Click the yellow <tspan font-weight="700" fill="#fbbf24">Edit icon</tspan> on the table row anytime to rename it.</text>
+  </g>
+</svg>

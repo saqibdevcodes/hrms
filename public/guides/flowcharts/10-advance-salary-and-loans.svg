@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <filter id="shadow10" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <rect width="960" height="620" fill="url(#bg10)" rx="16" />
+
+  <!-- Header -->
+  <g transform="translate(40, 25)">
+    <rect width="880" height="60" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <circle cx="35" cy="30" r="16" fill="#10b981" />
+    <text x="35" y="35" font-family="-apple-system, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">10</text>
+    <text x="65" y="27" font-family="-apple-system, sans-serif" font-size="15" font-weight="800" fill="#ffffff">ADVANCE SALARY &amp; COMPANY LOANS MANAGEMENT</text>
+    <text x="65" y="46" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">Understanding emergency advance salary vs multi-installment company loans</text>
+  </g>
+
+  <!-- Left Card: Advance Salary -->
+  <g transform="translate(60, 110)" filter="url(#shadow10)">
+    <rect width="400" height="350" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="2" />
+    <rect width="400" height="32" rx="12" fill="#2563eb" />
+    <text x="15" y="21" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#ffffff">MODULE 1: ADVANCE SALARY (ONE-TIME DEDUCTION)</text>
+    
+    <g transform="translate(18, 50)">
+      <text x="0" y="15" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#93c5fd">1. Where is it located?</text>
+      <text x="0" y="32" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Sidebar &gt; <tspan font-weight="700" fill="#ffffff">Advance Salary</tspan> &gt; "+ Request Advance Salary"</text>
+      
+      <text x="0" y="62" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#93c5fd">2. What is Advance Salary?</text>
+      <text x="0" y="79" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">A short-term emergency advance. The entire amount is deducted in full from the upcoming month's payroll disbursement.</text>
+      
+      <text x="0" y="110" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#93c5fd">3. Required Information:</text>
+      <text x="0" y="127" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">• Amount (PKR) (e.g. 25,000)</text>
+      <text x="0" y="145" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">• Month of Deduction (e.g. November 2026)</text>
+      <text x="0" y="163" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">• Reason / Justification</text>
+      
+      <text x="0" y="195" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#34d399">4. Approval Workflow:</text>
+      <text x="0" y="212" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">HR / Finance reviews employee salary cap and approves. Marks status as APPROVED or REJECTED.</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Loans -->
+  <g transform="translate(500, 110)" filter="url(#shadow10)">
+    <rect width="400" height="350" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+    <rect width="400" height="32" rx="12" fill="#059669" />
+    <text x="15" y="21" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#ffffff">MODULE 2: COMPANY LOAN (MULTI-MONTH INSTALLMENTS)</text>
+    
+    <g transform="translate(18, 50)">
+      <text x="0" y="15" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#a7f3d0">1. Where is it located?</text>
+      <text x="0" y="32" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Sidebar &gt; <tspan font-weight="700" fill="#ffffff">Loan</tspan> &gt; "+ Apply for Loan"</text>
+      
+      <text x="0" y="62" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#a7f3d0">2. What is a Company Loan?</text>
+      <text x="0" y="79" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">A larger financial assistance repaid gradually across multiple months via agreed monthly installments.</text>
+      
+      <text x="0" y="110" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#a7f3d0">3. Required Information:</text>
+      <text x="0" y="127" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">• Total Loan Amount (e.g. 150,000)</text>
+      <text x="0" y="145" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">• Number of Installments (e.g. 10 months)</text>
+      <text x="0" y="163" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">• Monthly Installment (auto-calculated: 15,000/mo)</text>
+      
+      <text x="0" y="195" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#34d399">4. Repayment Tracking:</text>
+      <text x="0" y="212" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">The Loan table displays Paid Amount, Remaining Balance, and remaining installments in real time.</text>
+    </g>
+  </g>
+
+  <!-- Bottom Helper Note -->
+  <g transform="translate(60, 490)">
+    <rect width="840" height="95" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="1" />
+    <text x="20" y="26" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#facc15">💡 QUICK RULE OF THUMB FOR HR:</text>
+    <text x="20" y="48" font-family="-apple-system, sans-serif" font-size="11" fill="#e2e8f0">• If employee wants deduction from <tspan font-weight="700" fill="#38bdf8">THIS MONTH'S salary only</tspan> &rarr; Use <tspan font-weight="700" fill="#38bdf8">Advance Salary</tspan>.</text>
+    <text x="20" y="68" font-family="-apple-system, sans-serif" font-size="11" fill="#e2e8f0">• If employee wants deduction spread across <tspan font-weight="700" fill="#34d399">MULTIPLE MONTHS</tspan> &rarr; Use <tspan font-weight="700" fill="#34d399">Loan</tspan>.</text>
+  </g>
+</svg>

@@ -1,0 +1,127 @@
+name: Deploy Frontend to Hostinger VPS
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-deploy.yml'
+  workflow_dispatch:  # Allows manual trigger
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: './frontend/package-lock.json'
+      
+      - name: Install dependencies
+        working-directory: ./frontend
+        run: npm ci
+      
+      - name: Run type check
+        working-directory: ./frontend
+        run: npm run type-check
+        continue-on-error: true
+      
+      - name: Build project
+        working-directory: ./frontend
+        run: npm run build
+        env:
+          NODE_ENV: production
+      
+      - name: Create deployment package
+        run: |
+          cd frontend/dist
+          tar -czf ../../frontend-build.tar.gz .
+      
+      - name: Deploy to Hostinger VPS via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          password: ${{ secrets.VPS_PASSWORD }}
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            # Navigate to your web directory
+            cd ${{ secrets.WEB_DIRECTORY }}
+            
+            # Create backup of current deployment
+            if [ -d "current" ]; then
+              timestamp=$(date +%Y%m%d_%H%M%S)
+              mv current "backup_$timestamp"
+              echo "Backup created: backup_$timestamp"
+            fi
+            
+            # Create new directory for deployment
+            mkdir -p current
+            cd current
+            
+            echo "Deployment directory ready"
+      
+      - name: Transfer build files to VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          password: ${{ secrets.VPS_PASSWORD }}
+          port: ${{ secrets.VPS_PORT }}
+          source: "frontend-build.tar.gz"
+          target: "${{ secrets.WEB_DIRECTORY }}/temp/"
+      
+      - name: Extract and finalize deployment
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          password: ${{ secrets.VPS_PASSWORD }}
+          port: ${{ secrets.VPS_PORT }}
+          script: |
+            # Extract files
+            cd ${{ secrets.WEB_DIRECTORY }}/current
+            tar -xzf ../temp/frontend-build.tar.gz
+            
+            # Clean up
+            rm -rf ../temp/frontend-build.tar.gz
+            
+            # Set proper permissions
+            find . -type f -exec chmod 644 {} \;
+            find . -type d -exec chmod 755 {} \;
+            
+            # Create/update .htaccess for Vue Router (if not exists)
+            if [ ! -f .htaccess ]; then
+              cat > .htaccess << 'EOF'
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+EOF
+            fi
+            
+            echo "✅ Deployment completed successfully!"
+            echo "Deployed at: $(date)"
+      
+      - name: Deployment notification
+        if: success()
+        run: |
+          echo "🚀 Frontend deployed successfully to Hostinger VPS!"
+          echo "Deployment time: $(date)"
+      
+      - name: Deployment failed notification
+        if: failure()
+        run: |
+          echo "❌ Deployment failed. Check the logs above for details."

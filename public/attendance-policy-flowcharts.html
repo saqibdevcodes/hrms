@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris Communications - Attendance Policy Flowcharts & Visual Guide</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --navy: #0f172a;
+      --slate-bg: #f8fafc;
+      --slate-border: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--slate-bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    /* Top Sticky Action Bar */
+    .top-action-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-badge {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: white;
+      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4338ca, #4f46e5);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      border-radius: 16px;
+      padding: 32px;
+      color: white;
+      margin-bottom: 30px;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-banner h2 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-banner p {
+      font-size: 14px;
+      color: #cbd5e1;
+      max-width: 800px;
+      line-height: 1.6;
+    }
+
+    .policy-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    /* Diagram Section Cards */
+    .diagram-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--slate-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      margin-bottom: 40px;
+      overflow: hidden;
+      page-break-after: always;
+    }
+
+    .diagram-header {
+      padding: 20px 24px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--slate-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .diagram-title h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .diagram-title p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .diagram-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .diagram-content {
+      padding: 24px;
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .diagram-content img, .diagram-content svg {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .diagram-notes {
+      padding: 18px 24px;
+      background: #fdfdfd;
+      border-top: 1px solid var(--slate-border);
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .diagram-notes ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .diagram-notes li {
+      margin-bottom: 4px;
+    }
+
+    /* Policy Rules Cheat Sheet */
+    .cheat-sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+
+    .cheat-sheet-table th, .cheat-sheet-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border: 1px solid var(--slate-border);
+    }
+
+    .cheat-sheet-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-red { background: #ffe4e6; color: #9f1239; }
+    .badge-blue { background: #e0e7ff; color: #3730a3; }
+
+    /* Print Specific Styles */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .top-action-bar {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .hero-banner {
+        background: #1e293b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        border-radius: 0;
+        margin-bottom: 20px;
+      }
+
+      .diagram-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 20px;
+      }
+
+      .diagram-actions {
+        display: none !important;
+      }
+
+      .diagram-content {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Action Bar -->
+  <div class="top-action-bar">
+    <div class="brand-title">
+      <div class="brand-logo-badge">IRIS HRMS</div>
+      <div class="brand-text">
+        <h1>Attendance Policy &amp; Work Timings Flowcharts</h1>
+        <p>Official Iris Communications Standard Operating Procedure (SOP)</p>
+      </div>
+    </div>
+    <div class="action-buttons">
+      <button onclick="window.print()" class="btn btn-primary">
+        🖨️ Print / Save as PDF
+      </button>
+      <a href="#rules-summary" class="btn btn-outline">
+        📋 Policy Cheat Sheet
+      </a>
+      <a href="/attendance-policy-settings" class="btn btn-outline">
+        ⚙️ Open Portal Settings
+      </a>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+      <h2>Iris Communications Attendance Policy Visual Architecture</h2>
+      <p>
+        Comprehensive workflow diagrams explaining the biometric punch verification, 15-minute grace period mechanism, 
+        monthly allowances (3 late arrivals &amp; 1 early departure), half-day deduction rules, 24-hour technical regularisation, 
+        and department-wise shift timings. Send this document to HR and management for alignment.
+      </p>
+
+      <div class="policy-stats-grid">
+        <div class="stat-card">
+          <div class="stat-val">15 Mins</div>
+          <div class="stat-label">Grace Period Window (No Penalty)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">3 / Month</div>
+          <div class="stat-label">Free Late Arrivals Allowed (&le; 60 mins)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">1 / Month</div>
+          <div class="stat-label">Free Early Departure Allowed (&le; 60 mins)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">Half-Day</div>
+          <div class="stat-label">Deduction on 4th Late / 2nd Early Out</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">24 Hours</div>
+          <div class="stat-label">Technical Regularisation Deadline</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flowchart 1: Daily Biometric Punch & Grace Period Lifecycle -->
+    <div class="diagram-card" id="flowchart-1">
+      <div class="diagram-header">
+        <div class="diagram-title">
+          <h3>Flowchart 1: Daily Biometric Punch &amp; Grace Period Lifecycle</h3>
+          <p>Office arrival scanning, grace calculation, punctuality marking, and departure verification.</p>
+        </div>
+        <div class="diagram-actions">
+          <a href="/flowcharts/flowchart-1-daily-lifecycle.svg" download="Iris_Flowchart_1_Daily_Lifecycle.svg" class="btn btn-primary btn-sm">
+            📥 Download SVG
+          </a>
+        </div>
+      </div>
+      <div class="diagram-content">
+        <img src="/flowcharts/flowchart-1-daily-lifecycle.svg" alt="Flowchart 1 - Daily Biometric Punch Lifecycle">
+      </div>
+      <div class="diagram-notes">
+        <strong>Key Implementation Rules:</strong>
+        <ul>
+          <li><strong>Biometric Scan:</strong> Mandatory thumb impression or facial recognition at Head Office &amp; Regional Offices for both Time IN and Time OUT.</li>
+          <li><strong>On-Time Arrival:</strong> Punches at or before scheduled shift start (9:30 AM / 8:30 AM) are marked <em>On-Time Present</em>.</li>
+          <li><strong>Grace Period Window:</strong> Punches within 15 minutes after start (9:31 - 9:45 AM / 8:31 - 8:45 AM) are marked <em>Present with Grace Applied</em> (0 deduction, does not consume monthly late allowances).</li>
+          <li><strong>Late Arrival:</strong> Punches after 9:45 AM / 8:45 AM are marked <em>Late Arrival</em> and evaluated by Flowchart 2.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Flowchart 2: Monthly Allowances & Deduction Engine -->
+    <div class="diagram-card" id="flowchart-2">
+      <div class="diagram-header">
+        <div class="diagram-title">
+          <h3>Flowchart 2: Monthly Late Comings &amp; Early Out Allowances (Deduction Engine)</h3>
+          <p>Automated threshold evaluation: 3 late arrivals and 1 early out per calendar month before deductions.</p>
+        </div>
+        <div class="diagram-actions">
+          <a href="/flowcharts/flowchart-2-allowances-deductions.svg" download="Iris_Flowchart_2_Allowances_Deductions.svg" class="btn btn-primary btn-sm">
+            📥 Download SVG
+          </a>
+        </div>
+      </div>
+      <div class="diagram-content">
+        <img src="/flowcharts/flowchart-2-allowances-deductions.svg" alt="Flowchart 2 - Monthly Allowances and Deductions">
+      </div>
+      <div class="diagram-notes">
+        <strong>Key Implementation Rules:</strong>
+        <ul>
+          <li><strong>Late Arrivals Quota:</strong> 3 late arrivals (&le; 60 minutes after grace period) are permitted per calendar month without financial deduction.</li>
+          <li><strong>Exceeded Late Arrivals:</strong> The 4th late arrival onward in the same month triggers an automated <strong>Half-Day Leave Deduction</strong>.</li>
+          <li><strong>Severe Delay:</strong> Any single arrival delayed by more than 60 minutes automatically triggers a Half-Day Leave Deduction regardless of remaining quota.</li>
+          <li><strong>Early Departure Quota:</strong> Exactly 1 early departure (&le; 60 minutes before shift closing) is permitted per month. The 2nd early departure triggers a Half-Day Leave Deduction.</li>
+          <li><strong>Missing Punches:</strong> Missing both punches without regularisation is classified as Unjustified Absence (1 full day salary deduction).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Flowchart 3: Technical Issue Regularisation Workflow -->
+    <div class="diagram-card" id="flowchart-3">
+      <div class="diagram-header">
+        <div class="diagram-title">
+          <h3>Flowchart 3: Biometric Technical Issue Regularisation Workflow</h3>
+          <p>Automated 4-party notification to HR, IT Executive, HOD, and Line Manager with dual verification.</p>
+        </div>
+        <div class="diagram-actions">
+          <a href="/flowcharts/flowchart-3-regularisation.svg" download="Iris_Flowchart_3_Regularisation_Workflow.svg" class="btn btn-primary btn-sm">
+            📥 Download SVG
+          </a>
+        </div>
+      </div>
+      <div class="diagram-content">
+        <img src="/flowcharts/flowchart-3-regularisation.svg" alt="Flowchart 3 - Technical Regularisation Workflow">
+      </div>
+      <div class="diagram-notes">
+        <strong>Key Implementation Rules:</strong>
+        <ul>
+          <li><strong>24-Hour Submission Window:</strong> In case of technical fault, power cut, scanner misread, or official fieldwork, employees must submit regularisation within 24 hours via portal.</li>
+          <li><strong>Multi-Party Notification:</strong> Dispatched immediately to <code>hr@iriscommunications.com.pk</code>, <code>it@iriscommunications.com.pk</code>, HOD, and Direct Line Manager.</li>
+          <li><strong>IT &amp; Manager Review:</strong> IT verifies biometric device connection &amp; power logs; Line Manager confirms employee was on duty.</li>
+          <li><strong>Resolution:</strong> Upon approval, record is adjusted to <em>Present (Regularised)</em> with complete immunity from deductions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Flowchart 4: Department-Wise Shift Schedules -->
+    <div class="diagram-card" id="flowchart-4">
+      <div class="diagram-header">
+        <div class="diagram-title">
+          <h3>Flowchart 4: Department-Wise Shift Schedules &amp; Alternate Saturdays</h3>
+          <p>Working hours comparison between General Departments and Administrative Staff (Research Wing).</p>
+        </div>
+        <div class="diagram-actions">
+          <a href="/flowcharts/flowchart-4-department-shifts.svg" download="Iris_Flowchart_4_Department_Shift_Schedules.svg" class="btn btn-primary btn-sm">
+            📥 Download SVG
+          </a>
+        </div>
+      </div>
+      <div class="diagram-content">
+        <img src="/flowcharts/flowchart-4-department-shifts.svg" alt="Flowchart 4 - Department Shift Schedules">
+      </div>
+      <div class="diagram-notes">
+        <strong>Key Implementation Rules:</strong>
+        <ul>
+          <li><strong>General Departments:</strong> Monday–Thursday (9:30 AM – 6:00 PM), Friday (9:30 AM – 6:00 PM with Jummah break), Alternate Saturdays (9:30 AM – 6:00 PM). Grace to 9:45 AM.</li>
+          <li><strong>Administrative Staff (Research Wing):</strong> Monday–Thursday (8:30 AM – 6:00 PM), Friday (8:30 AM – 6:00 PM), Alternate Saturdays (8:30 AM – 6:00 PM). Grace to 8:45 AM.</li>
+          <li><strong>Dynamic Editability:</strong> Shift schedules can be reconfigured or newly created for any department dynamically via <code>/attendance-policy-settings</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Summary Cheat Sheet Table -->
+    <div class="diagram-card" id="rules-summary">
+      <div class="diagram-header">
+        <div class="diagram-title">
+          <h3>Official Iris Communications Attendance Rules Cheat Sheet</h3>
+          <p>Quick reference matrix for HR executives, department managers, and payroll auditing.</p>
+        </div>
+        <div class="diagram-actions">
+          <button onclick="window.print()" class="btn btn-primary btn-sm">
+            🖨️ Print Cheat Sheet
+          </button>
+        </div>
+      </div>
+      <div style="padding: 24px; background: white;">
+        <table class="cheat-sheet-table">
+          <thead>
+            <tr>
+              <th>Policy Rule</th>
+              <th>Standard Timing / Quota</th>
+              <th>Grace Window</th>
+              <th>Action When Exceeded</th>
+              <th>System Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>General Dept Hours</strong></td>
+              <td>09:30 AM – 06:00 PM</td>
+              <td>15 mins (up to 09:45 AM)</td>
+              <td>Marked Late Arrival</td>
+              <td><span class="badge-pill badge-green">Active SOP</span></td>
+            </tr>
+            <tr>
+              <td><strong>Research Wing Hours</strong></td>
+              <td>08:30 AM – 06:00 PM</td>
+              <td>15 mins (up to 08:45 AM)</td>
+              <td>Marked Late Arrival</td>
+              <td><span class="badge-pill badge-green">Active SOP</span></td>
+            </tr>
+            <tr>
+              <td><strong>Alternate Saturdays</strong></td>
+              <td>9:30 AM (Gen) / 8:30 AM (Res) – 6:00 PM</td>
+              <td>15 mins</td>
+              <td>Alternate Saturdays are official Off-days</td>
+              <td><span class="badge-pill badge-blue">Bi-weekly</span></td>
+            </tr>
+            <tr>
+              <td><strong>Monthly Late Arrivals</strong></td>
+              <td>3 free late arrivals / month</td>
+              <td>Within 60 mins delay</td>
+              <td>4th late = Half-Day Leave Deduction</td>
+              <td><span class="badge-pill badge-amber">3 Max</span></td>
+            </tr>
+            <tr>
+              <td><strong>Monthly Early Departures</strong></td>
+              <td>1 free early out / month</td>
+              <td>Within 60 mins early</td>
+              <td>2nd early out = Half-Day Leave Deduction</td>
+              <td><span class="badge-pill badge-amber">1 Max</span></td>
+            </tr>
+            <tr>
+              <td><strong>Missing Both Punches</strong></td>
+              <td>0 allowance</td>
+              <td>None</td>
+              <td>Unjustified Absent = Full Day Salary Deduction</td>
+              <td><span class="badge-pill badge-red">Strict Penalty</span></td>
+            </tr>
+            <tr>
+              <td><strong>Technical Regularisation</strong></td>
+              <td>Submit within 24 hours</td>
+              <td>24-hr Portal Form</td>
+              <td>Automated email to HR, IT, HOD, &amp; Line Manager</td>
+              <td><span class="badge-pill badge-blue">Multi-Party</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Automatically trigger print if requested in URL parameter ?print=true
+    if (new URLSearchParams(window.location.search).get('print') === 'true') {
+      window.onload = function() {
+        setTimeout(function() {
+          window.print();
+        }, 500);
+      };
+    }
+  </script>
+</body>
+</html>

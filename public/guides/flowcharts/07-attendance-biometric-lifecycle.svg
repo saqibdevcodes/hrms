@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 680" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <filter id="shadow7" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+    <marker id="arr7" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+    <marker id="arr7-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+    </marker>
+    <marker id="arr7-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+    </marker>
+  </defs>
+
+  <rect width="1020" height="680" fill="url(#bg7)" rx="16" />
+
+  <!-- Header -->
+  <g transform="translate(40, 25)">
+    <rect width="940" height="65" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <circle cx="35" cy="32.5" r="16" fill="#6366f1" />
+    <text x="35" y="38" font-family="-apple-system, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">7</text>
+    <text x="65" y="28" font-family="-apple-system, sans-serif" font-size="15" font-weight="800" fill="#ffffff">DAILY ATTENDANCE &amp; BIOMETRIC PUNCH LIFECYCLE</text>
+    <text x="65" y="48" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">How punches flow from biometric sensor to monthly leave/salary deductions</text>
+  </g>
+
+  <!-- Node 1: Physical Thumb Punch -->
+  <g transform="translate(40, 110)" filter="url(#shadow7)">
+    <rect width="260" height="95" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="2" />
+    <rect width="260" height="24" rx="10" fill="#2563eb" />
+    <text x="12" y="16" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">1. EMPLOYEE FINGER PUNCH</text>
+    <text x="12" y="45" font-family="-apple-system, sans-serif" font-size="11" fill="#f8fafc">Employee scans thumb on ZKTeco device</text>
+    <text x="12" y="65" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">Machine records: Machine User ID + Exact Timestamp</text>
+    <text x="12" y="82" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#60a5fa">Syncs immediately or in 5-min heartbeat</text>
+  </g>
+
+  <path d="M 300 157 L 360 157" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#arr7)" />
+
+  <!-- Node 2: System Evaluation -->
+  <g transform="translate(365, 110)" filter="url(#shadow7)">
+    <rect width="290" height="95" rx="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="2" />
+    <rect width="290" height="24" rx="10" fill="#7c3aed" />
+    <text x="12" y="16" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">2. IRIS HRMS EVALUATION ENGINE</text>
+    <text x="12" y="45" font-family="-apple-system, sans-serif" font-size="11" fill="#f8fafc">Compares punch time against Shift schedule:</text>
+    <text x="12" y="65" font-family="-apple-system, sans-serif" font-size="10" fill="#cbd5e1">• Grace Period: 15 mins</text>
+    <text x="12" y="82" font-family="-apple-system, sans-serif" font-size="10" fill="#cbd5e1">• Monthly Allowance: 3 Late + 1 Early Out</text>
+  </g>
+
+  <!-- 3 Outgoing branches from Node 2 -->
+  <path d="M 655 130 L 730 130" stroke="#10b981" stroke-width="2.5" fill="none" marker-end="url(#arr7-green)" />
+  <path d="M 655 160 L 730 220" stroke="#f59e0b" stroke-width="2.5" fill="none" marker-end="url(#arr7)" />
+  <path d="M 655 185 L 730 330" stroke="#f43f5e" stroke-width="2.5" fill="none" marker-end="url(#arr7-red)" />
+
+  <!-- Branch A: Present -->
+  <g transform="translate(735, 100)" filter="url(#shadow7)">
+    <rect width="245" height="70" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="2" />
+    <text x="12" y="22" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#34d399">🟢 PRESENT (On-Time)</text>
+    <text x="12" y="40" font-family="-apple-system, sans-serif" font-size="10.5" fill="#a7f3d0">Arrived before 9:45 AM (Grace period)</text>
+    <text x="12" y="58" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#ecfdf5">✓ Full day attendance credited</text>
+  </g>
+
+  <!-- Branch B: Late Arrival -->
+  <g transform="translate(735, 190)" filter="url(#shadow7)">
+    <rect width="245" height="110" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+    <text x="12" y="22" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#fbbf24">🟡 LATE ARRIVAL (9:46–10:45 AM)</text>
+    <text x="12" y="42" font-family="-apple-system, sans-serif" font-size="10.5" fill="#fde68a">• 1st, 2nd, 3rd Late: Covered by policy</text>
+    <text x="12" y="60" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#f87171">• 4th Late &amp; onwards: Automatic 0.5 Day Leave deduction!</text>
+    <text x="12" y="80" font-family="-apple-system, sans-serif" font-size="10" fill="#cbd5e1">Employee submits Late Reason modal</text>
+    <text x="12" y="98" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#67e8f9">Category: [Official Work] or [Personal Work]</text>
+  </g>
+
+  <!-- Branch C: Half-Day Penalty -->
+  <g transform="translate(735, 320)" filter="url(#shadow7)">
+    <rect width="245" height="95" rx="8" fill="#4c0519" stroke="#f43f5e" stroke-width="2" />
+    <text x="12" y="22" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#fb7185">🔴 HALF-DAY LEAVE PENALTY</text>
+    <text x="12" y="42" font-family="-apple-system, sans-serif" font-size="10.5" fill="#fecdd3">• Arrived after 10:45 AM (&gt;60m after grace)</text>
+    <text x="12" y="60" font-family="-apple-system, sans-serif" font-size="10.5" fill="#fecdd3">• Left before 5:00 PM (&gt;60m early out)</text>
+    <text x="12" y="80" font-family="-apple-system, sans-serif" font-size="10" font-weight="700" fill="#ffe4e6">Automatic 0.5 Day Leave deducted</text>
+  </g>
+
+  <!-- Attendance Regularisation Workflow Card -->
+  <g transform="translate(40, 240)" filter="url(#shadow7)">
+    <rect width="615" height="175" rx="12" fill="#1e293b" stroke="#0ea5e9" stroke-width="2" />
+    <rect width="615" height="28" rx="12" fill="#0369a1" />
+    <text x="15" y="19" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">MISSING PUNCHES &amp; ATTENDANCE REGULARISATION</text>
+    
+    <g transform="translate(15, 42)">
+      <text x="0" y="15" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#38bdf8">What if an employee forgot to punch or sensor had a glitch?</text>
+      <text x="0" y="32" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">1. The employee sees an incomplete punch status on their portal.</text>
+      <text x="0" y="50" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">2. Employee clicks <tspan font-weight="700" fill="#facc15">"Add Reason / Regularise"</tspan> on that day's record.</text>
+      <text x="0" y="68" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">3. Select category: <tspan font-weight="700" fill="#38bdf8">Official Work</tspan> or <tspan font-weight="700" fill="#e879f9">Personal Work</tspan> + explanation note.</text>
+      <text x="0" y="86" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">4. Line Manager reviews &amp; approves on their dashboard within policy deadline.</text>
+      <text x="0" y="106" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#34d399">✓ Approved requests regularise the attendance and protect leave balance!</text>
+    </g>
+  </g>
+
+  <!-- Bottom Detailed Guide -->
+  <g transform="translate(40, 440)" filter="url(#shadow7)">
+    <rect width="940" height="210" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <rect width="940" height="30" rx="12" fill="#334155" />
+    <text x="15" y="20" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#38bdf8">HR PRACTICAL HANDHOLDING: REGULARISATION &amp; DEADLINES</text>
+    
+    <g transform="translate(20, 45)">
+      <text x="0" y="15" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#facc15">Next Working Day Regularisation Rule:</text>
+      <text x="0" y="32" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">If an employee missed a punch due to a power outage or sensor failure, regularisation must be submitted by the <tspan font-weight="700" fill="#ffffff">NEXT WORKING DAY</tspan>. Submissions beyond this deadline are rejected by policy.</text>
+      
+      <text x="0" y="60" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#facc15">How Line Managers approve attendance reasons:</text>
+      <text x="0" y="77" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Line Managers see their team's attendance from their dedicated Top Bar / Dashboard. They review the reason badge (🏢 Official or 👤 Personal) and endorse legitimate official excuses.</text>
+      
+      <text x="0" y="105" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#facc15">What happens if an employee has zero leave balance left?</text>
+      <text x="0" y="122" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">If an employee has exhausted all Casual and Annual leaves, subsequent half-day deductions convert directly to unpaid leave (salary deduction) on monthly payroll calculation.</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="amber-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="shadow5" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+    <marker id="arr5" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="620" fill="url(#bg5)" rx="16" />
+
+  <!-- Header -->
+  <g transform="translate(40, 25)">
+    <rect width="880" height="60" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <circle cx="35" cy="30" r="16" fill="#f59e0b" />
+    <text x="35" y="35" font-family="-apple-system, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">5</text>
+    <text x="65" y="27" font-family="-apple-system, sans-serif" font-size="15" font-weight="800" fill="#ffffff">HOW TO CREATE A WORK SHIFT &amp; ATTENDANCE TIMINGS</text>
+    <text x="65" y="46" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">Crucial for Biometric Calculations: Defines check-in, late arrival, half-day cutoffs &amp; checkout</text>
+  </g>
+
+  <!-- Step 1: Navigation -->
+  <g transform="translate(60, 105)" filter="url(#shadow5)">
+    <rect width="250" height="130" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+    <rect width="250" height="28" rx="10" fill="url(#amber-grad)" />
+    <text x="12" y="19" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">STEP 1: WHERE TO CLICK</text>
+    <text x="12" y="52" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">1. Open Sidebar</text>
+    <text x="12" y="70" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Click "Shift Management"</text>
+    <text x="12" y="94" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">2. Click "+ Add Shift"</text>
+    <text x="12" y="112" font-family="-apple-system, sans-serif" font-size="11" fill="#fbbf24">Top-right blue button</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 310 170 L 345 170" stroke="#fbbf24" stroke-width="2.5" fill="none" marker-end="url(#arr5)" />
+
+  <!-- Step 2: Critical Timing Inputs -->
+  <g transform="translate(350, 105)" filter="url(#shadow5)">
+    <rect width="280" height="235" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+    <rect width="280" height="28" rx="10" fill="url(#amber-grad)" />
+    <text x="12" y="19" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">STEP 2: TIMING RULES &amp; CUTOFFS</text>
+    
+    <text x="12" y="48" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">• Shift Name * <tspan fill="#f87171">(e.g. Standard 9:30–6:00)</tspan></text>
+    
+    <text x="12" y="72" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#38bdf8">• Start Time (e.g. 09:30 AM)</text>
+    <text x="24" y="88" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">Latest arrival punch before being marked late</text>
+    
+    <text x="12" y="110" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#38bdf8">• End Time (e.g. 06:00 PM)</text>
+    <text x="24" y="126" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">Official punch-out threshold</text>
+    
+    <text x="12" y="148" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#f87171">• Half-Day Start (e.g. 10:45 AM)</text>
+    <text x="24" y="164" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">Arriving after this time = Half-day leave penalty</text>
+    
+    <text x="12" y="186" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#fb923c">• Early Out Time (e.g. 05:00 PM)</text>
+    <text x="24" y="202" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">Leaving before this time = Half-day deduction</text>
+    
+    <text x="12" y="222" font-family="-apple-system, sans-serif" font-size="10" font-weight="600" fill="#facc15">⏱️ 15-min grace period is applied automatically</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 630 170 L 665 170" stroke="#fbbf24" stroke-width="2.5" fill="none" marker-end="url(#arr5)" />
+
+  <!-- Step 3: Save & Outcome -->
+  <g transform="translate(670, 105)" filter="url(#shadow5)">
+    <rect width="230" height="135" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5" />
+    <rect width="230" height="28" rx="10" fill="#10b981" />
+    <text x="12" y="19" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">STEP 3: SAVE SHIFT</text>
+    <text x="12" y="52" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">1. Click "Save Shift"</text>
+    <text x="12" y="70" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Validates cutoff logic</text>
+    <text x="12" y="94" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#34d399">2. Ready to Assign</text>
+    <text x="12" y="112" font-family="-apple-system, sans-serif" font-size="11" fill="#a7f3d0">Appears in Add Employee step 3</text>
+  </g>
+
+  <!-- Explanation Box Below -->
+  <g transform="translate(60, 360)" filter="url(#shadow5)">
+    <rect width="840" height="135" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+    <rect width="840" height="30" rx="12" fill="#b45309" />
+    <text x="15" y="20" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#ffffff">PUNCTUALITY LOGIC EXPLAINED FOR HR (HOLDING HANDS GUIDE)</text>
+    
+    <g transform="translate(20, 48)">
+      <text x="0" y="15" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#34d399">🟢 09:30 AM to 09:45 AM (Grace Window):</text>
+      <text x="0" y="32" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Marked as On-Time / Present. No penalty and no monthly allowance consumed.</text>
+      
+      <text x="0" y="55" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#facc15">🟡 09:46 AM to 10:45 AM (Late Arrival):</text>
+      <text x="0" y="72" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Marked Late. First 3 lates in a calendar month are FREE (covered by monthly policy).</text>
+      
+      <text x="440" y="15" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#f87171">🔴 10:46 AM &amp; Beyond (Half-Day Arrival):</text>
+      <text x="440" y="32" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Arrival &gt;60 mins late = Automatic 0.5 Day Leave deduction!</text>
+      
+      <text x="440" y="55" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#f87171">🔴 Leaving Before Early-Out Time (05:00 PM):</text>
+      <text x="440" y="72" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Departure &gt;60 mins early = Automatic 0.5 Day Leave deduction!</text>
+    </g>
+  </g>
+
+  <!-- Bottom Tip -->
+  <g transform="translate(60, 510)">
+    <rect width="840" height="80" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+    <text x="20" y="25" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#38bdf8">📌 Why is Shift Management essential before adding staff?</text>
+    <text x="20" y="45" font-family="-apple-system, sans-serif" font-size="10.5" fill="#94a3b8">Every employee must be tied to a shift. Without a shift, the biometric machine will record raw thumb punches but cannot calculate if they were Late, Half-Day, or On-Time!</text>
+  </g>
+</svg>

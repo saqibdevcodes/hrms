@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris HRMS — HR Administrator Guidance, Flowcharts & Presentation Hub</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --navy: #0f172a;
+      --navy-card: #1e293b;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --cyan: #06b6d4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Top Hero Header */
+    header.hero {
+      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.25), transparent 50%),
+                  radial-gradient(circle at top left, rgba(6, 182, 212, 0.2), transparent 50%),
+                  #0f172a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 50px 24px 40px 24px;
+      text-align: center;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid #6366f1;
+      color: #c7d2fe;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .hero-desc {
+      font-size: 16px;
+      color: #94a3b8;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Main Container */
+    main.container {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      width: 100%;
+    }
+
+    /* 3 Primary Resource Cards */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 45px;
+    }
+    .resource-card {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .resource-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      border-color: #6366f1;
+    }
+    .resource-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+    .card-presentation::before { background: linear-gradient(90deg, #6366f1, #a855f7); }
+    .card-flowcharts::before { background: linear-gradient(90deg, #10b981, #06b6d4); }
+    .card-manual::before { background: linear-gradient(90deg, #f59e0b, #f97316); }
+
+    .card-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+    .card-heading {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .card-body-text {
+      font-size: 13.5px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .btn-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+    .btn-presentation { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+    .btn-presentation:hover { background: #4338ca; }
+    .btn-flowcharts { background: linear-gradient(135deg, #059669, #10b981); }
+    .btn-flowcharts:hover { background: #047857; }
+    .btn-manual { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .btn-manual:hover { background: #b45309; }
+
+    /* Quick Jump Section */
+    .quickjump-section {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 30px;
+    }
+    .quickjump-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quickjump-sub {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 24px;
+    }
+
+    .quickjump-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .task-chip {
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #e5e7eb;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .task-chip:hover {
+      background: #374151;
+      border-color: #6366f1;
+      color: #fff;
+      transform: translateX(3px);
+    }
+    .task-chip-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .chip-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #111827;
+      color: #818cf8;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chip-arrow {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer.page-footer {
+      border-top: 1px solid #1e293b;
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    @media (max-width: 900px) {
+      .resource-grid { grid-template-columns: 1fr; }
+      .quickjump-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Banner -->
+  <header class="hero">
+    <div class="badge-pill">
+      <span>🤝 IRIS COMMUNICATIONS HR ONBOARDING &amp; TRAINING SUITE</span>
+    </div>
+    <h1 class="hero-title">Step-by-Step HR Portal Guidance &amp; Presentations</h1>
+    <p class="hero-desc">
+      A friendly, holding-hands interactive suite designed specifically for HR personnel. Master adding companies, departments, designations, employees, attendance, and leaves with confidence.
+    </p>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- 3 Core Resources -->
+    <div class="resource-grid">
+      <!-- 1. Master Slide Presentation -->
+      <div class="resource-card card-presentation">
+        <div>
+          <div class="card-icon">📽️</div>
+          <h2 class="card-heading">Master Slide Presentation</h2>
+          <p class="card-body-text">
+            16-slide interactive executive training presentation. Walk slide-by-slide through every button, every form field, and every approval rule with large visual cards.
+          </p>
+        </div>
+        <a href="presentations/HR_Master_Training_Presentation.html" class="btn-card btn-presentation">
+          Launch Slide Deck ▶
+        </a>
+      </div>
+
+      <!-- 2. Visual Flowcharts Suite -->
+      <div class="resource-card card-flowcharts">
+        <div>
+          <div class="card-icon">🗺️</div>
+          <h2 class="card-heading">Interactive Flowchart Suite</h2>
+          <p class="card-body-text">
+            12 clean vector flowcharts illustrating the exact sequence of events for Company setup, Employee onboarding, Biometrics, Leave deductions, and PDR cycles.
+          </p>
+        </div>
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="btn-card btn-flowcharts">
+          Explore Flowcharts ▶
+        </a>
+      </div>
+
+      <!-- 3. Complete Handholding Manual -->
+      <div class="resource-card card-manual">
+        <div>
+          <div class="card-icon">📖</div>
+          <h2 class="card-heading">Hand-Holding Manual</h2>
+          <p class="card-body-text">
+            Comprehensive printable handbook with form input tables, cheat sheets, troubleshooting FAQs, and clear explanations for why each step is required.
+          </p>
+        </div>
+        <a href="manual/HR_Complete_Handholding_Manual.html" class="btn-card btn-manual">
+          Open Handbook (PDF Ready) ▶
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Task Jump Launcher -->
+    <div class="quickjump-section">
+      <div class="quickjump-title">
+        <span>🚀 "What do you want to do right now?" — Instant Task Jump</span>
+      </div>
+      <p class="quickjump-sub">
+        Click any task below to open its visual flowchart and step-by-step instructions immediately:
+      </p>
+
+      <div class="quickjump-grid">
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="task-chip">
+          <div class="task-chip-left">
+            <span class="chip-badge">1</span>
+            <span>Master Setup: The Golden Rule (Order of Operations)</span>
+          </div>
+          <span class="chip-arrow">&rarr;</span>
+        </a>
+
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="task-chip">
+          <div class="task-chip-left">
+            <span class="chip-badge">2</span>
+            <span>How to Add a New Company &amp; Sister Organizations</span>
+          </div>
+          <span class="chip-arrow">&rarr;</span>
+        </a>
+
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="task-chip">
+          <div class="task-chip-left">
+            <span class="chip-badge">3</span>
+            <span>How to Add a New Department &amp; Link to Company</span>
+          </div>
+          <span class="chip-arrow">&rarr;</span>
+        </a>
+
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="task-chip">
+          <div class="task-chip-left">
+            <span class="chip-badge">4</span>
+            <span>How to Add a New Designation (Job Title)</span>
+          </div>
+          <span class="chip-arrow">&rarr;</span>
+        </a>
+
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="task-chip">
+          <div class="task-chip-left">
+            <span class="chip-badge">5</span>
+            <span>How to Create a Work Shift &amp; Attendance Cutoffs</span>
+          </div>
+          <span class="chip-arrow">&rarr;</span>
+        </a>
+
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="task-chip">
+          <div class="task-chip-left">
+            <span class="chip-badge">6</span>
+            <span>Onboard a New Employee (4-Step Wizard &amp; Thumb Pin)</span>
+          </div>
+          <span class="chip-arrow">&rarr;</span>
+        </a>
+
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="task-chip">
+          <div class="task-chip-left">
+            <span class="chip-badge">7</span>
+            <span>Daily Attendance, Punches &amp; Working Hours Tracking</span>
+          </div>
+          <span class="chip-arrow">&rarr;</span>
+        </a>
+
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="task-chip">
+          <div class="task-chip-left">
+            <span class="chip-badge">8</span>
+            <span>Late Reason Submissions (Add Reason)</span>
+          </div>
+          <span class="chip-arrow">&rarr;</span>
+        </a>
+
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="task-chip">
+          <div class="task-chip-left">
+            <span class="chip-badge">9</span>
+            <span>Leave Requests, Approvals &amp; Annual Leave Reset</span>
+          </div>
+          <span class="chip-arrow">&rarr;</span>
+        </a>
+
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="task-chip">
+          <div class="task-chip-left">
+            <span class="chip-badge">10</span>
+            <span>Advance Salary (One-Time) vs Company Loans (Multi-Month)</span>
+          </div>
+          <span class="chip-arrow">&rarr;</span>
+        </a>
+
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="task-chip">
+          <div class="task-chip-left">
+            <span class="chip-badge">11</span>
+            <span>Performance Reviews (PDR Annual Appraisal Cycle)</span>
+          </div>
+          <span class="chip-arrow">&rarr;</span>
+        </a>
+
+        <a href="flowcharts/HR_Interactive_Flowcharts_Hub.html" class="task-chip">
+          <div class="task-chip-left">
+            <span class="chip-badge">12</span>
+            <span>Saturday Planning Generator &amp; Holiday Email Broadcast</span>
+          </div>
+          <span class="chip-arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    Iris Communications — Human Resources Management System (HRMS) Guidance Suite. Version 2.0.1.
+  </footer>
+
+</body>
+</html>

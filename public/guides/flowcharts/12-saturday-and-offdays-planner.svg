@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg12" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <filter id="shadow12" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <rect width="960" height="620" fill="url(#bg12)" rx="16" />
+
+  <!-- Header -->
+  <g transform="translate(40, 25)">
+    <rect width="880" height="60" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <circle cx="35" cy="30" r="16" fill="#f59e0b" />
+    <text x="35" y="35" font-family="-apple-system, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">12</text>
+    <text x="65" y="27" font-family="-apple-system, sans-serif" font-size="15" font-weight="800" fill="#ffffff">OFF DAYS, SATURDAY PLANNING &amp; HOLIDAY BROADCASTING</text>
+    <text x="65" y="46" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">How to manage public holidays, alternate Saturdays, and broadcast email notifications</text>
+  </g>
+
+  <!-- Left Card: Adding Off Days -->
+  <g transform="translate(60, 110)" filter="url(#shadow12)">
+    <rect width="400" height="340" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="2" />
+    <rect width="400" height="32" rx="12" fill="#2563eb" />
+    <text x="15" y="21" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#ffffff">FEATURE 1: PUBLIC HOLIDAYS &amp; DATE RANGES</text>
+    
+    <g transform="translate(18, 50)">
+      <text x="0" y="15" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#93c5fd">1. Where to click?</text>
+      <text x="0" y="32" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Sidebar &gt; <tspan font-weight="700" fill="#ffffff">Off Days</tspan> &gt; "+ Add Off Day"</text>
+      
+      <text x="0" y="60" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#93c5fd">2. Single Day vs Date Range:</text>
+      <text x="0" y="78" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">• Single Day: Select Date &amp; enter Reason (e.g. Labour Day)</text>
+      <text x="0" y="96" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">• Date Range: Tick "Use Date Range" (e.g. Eid Holidays: 3 days)</text>
+      
+      <text x="0" y="125" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#93c5fd">3. Why this matters for Attendance:</text>
+      <text x="0" y="142" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">When a date is marked as an Off Day, the attendance engine will NOT mark employees as Absent on that day.</text>
+      
+      <text x="0" y="172" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#34d399">4. Broadcast to Staff:</text>
+      <text x="0" y="190" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Click "Broadcast Chart" to send a formatted holiday announcement email to all employees with CC/BCC support.</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Saturday Planning Generator -->
+  <g transform="translate(500, 110)" filter="url(#shadow12)">
+    <rect width="400" height="340" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+    <rect width="400" height="32" rx="12" fill="#d97706" />
+    <text x="15" y="21" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#ffffff">FEATURE 2: SATURDAY PLANNING GENERATOR</text>
+    
+    <g transform="translate(18, 50)">
+      <text x="0" y="15" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#fbbf24">1. What is the Saturday Generator?</text>
+      <text x="0" y="32" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Iris operates on Alternate Saturdays working. Manually adding 26 Saturdays every year is exhausting!</text>
+      
+      <text x="0" y="60" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#fbbf24">2. How to use it in 3 clicks:</text>
+      <text x="0" y="78" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">1. Click orange button: <tspan font-weight="700" fill="#facc15">"Generate Off Saturdays"</tspan>.</text>
+      <text x="0" y="96" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">2. Pick Start Date (Jan 1) and End Date (Dec 31).</text>
+      <text x="0" y="114" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">3. Select whether the 1st Saturday is OFF or Working.</text>
+      
+      <text x="0" y="142" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#34d399">3. Automatic Generation:</text>
+      <text x="0" y="160" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">The system previews the alternating schedule and creates all off Saturdays for the entire year in under 2 seconds!</text>
+    </g>
+  </g>
+
+  <!-- Bottom Helper Note -->
+  <g transform="translate(60, 480)">
+    <rect width="840" height="105" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="1" />
+    <text x="20" y="26" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#facc15">💡 HAND-HOLDING CHEAT SHEET FOR HR:</text>
+    <text x="20" y="48" font-family="-apple-system, sans-serif" font-size="11" fill="#e2e8f0">• What if an employee comes to office on an Off Saturday? <tspan font-weight="700" fill="#38bdf8">Their punches still record</tspan> as Weekend Work / Overtime.</text>
+    <text x="20" y="68" font-family="-apple-system, sans-serif" font-size="11" fill="#e2e8f0">• What if an unexpected government holiday is declared? <tspan font-weight="700" fill="#34d399">Just click "+ Add Off Day"</tspan> anytime; past records update immediately.</text>
+  </g>
+</svg>

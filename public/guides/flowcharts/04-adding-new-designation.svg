@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="pink-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#db2777" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <filter id="shadow4" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+    <marker id="arr4" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f472b6" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="620" fill="url(#bg4)" rx="16" />
+
+  <!-- Header -->
+  <g transform="translate(40, 25)">
+    <rect width="880" height="60" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+    <circle cx="35" cy="30" r="16" fill="#ec4899" />
+    <text x="35" y="35" font-family="-apple-system, sans-serif" font-size="14" font-weight="900" fill="#ffffff" text-anchor="middle">4</text>
+    <text x="65" y="27" font-family="-apple-system, sans-serif" font-size="15" font-weight="800" fill="#ffffff">HOW TO ADD A NEW DESIGNATION (JOB TITLE)</text>
+    <text x="65" y="46" font-family="-apple-system, sans-serif" font-size="11" fill="#94a3b8">Step-by-step handholding guide to defining job titles and linking them to departments</text>
+  </g>
+
+  <!-- Step 1: Navigation -->
+  <g transform="translate(60, 110)" filter="url(#shadow4)">
+    <rect width="250" height="135" rx="10" fill="#1e293b" stroke="#ec4899" stroke-width="1.5" />
+    <rect width="250" height="28" rx="10" fill="url(#pink-grad)" />
+    <text x="12" y="19" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">STEP 1: WHERE TO CLICK</text>
+    <text x="12" y="52" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">1. Open Sidebar</text>
+    <text x="12" y="70" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Click "Designation Management"</text>
+    <text x="12" y="94" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">2. Click "+ Add Designation"</text>
+    <text x="12" y="112" font-family="-apple-system, sans-serif" font-size="11" fill="#f472b6">Top-right corner button</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 310 175 L 350 175" stroke="#f472b6" stroke-width="2.5" fill="none" marker-end="url(#arr4)" />
+
+  <!-- Step 2: Form Fields -->
+  <g transform="translate(355, 110)" filter="url(#shadow4)">
+    <rect width="270" height="195" rx="10" fill="#1e293b" stroke="#ec4899" stroke-width="1.5" />
+    <rect width="270" height="28" rx="10" fill="url(#pink-grad)" />
+    <text x="12" y="19" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">STEP 2: FILL DESIGNATION FORM</text>
+    <text x="12" y="48" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">• Designation Title * <tspan fill="#f87171">(Required)</tspan></text>
+    <text x="24" y="64" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">e.g. Graphic Designer, Account Lead</text>
+    <text x="12" y="86" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">• Department * <tspan fill="#f87171">(Required)</tspan></text>
+    <text x="24" y="102" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">Select from dropdown of created depts</text>
+    <text x="12" y="124" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#e2e8f0">• Description (Optional)</text>
+    <text x="24" y="140" font-family="-apple-system, sans-serif" font-size="10" fill="#94a3b8">Brief summary of responsibilities</text>
+    <text x="12" y="162" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#f472b6">💡 Keep titles standardized across teams</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 625 175 L 665 175" stroke="#f472b6" stroke-width="2.5" fill="none" marker-end="url(#arr4)" />
+
+  <!-- Step 3: Save & Verify -->
+  <g transform="translate(670, 110)" filter="url(#shadow4)">
+    <rect width="230" height="135" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5" />
+    <rect width="230" height="28" rx="10" fill="#10b981" />
+    <text x="12" y="19" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#ffffff">STEP 3: SAVE &amp; CONFIRM</text>
+    <text x="12" y="52" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">1. Click "Save Designation"</text>
+    <text x="12" y="70" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Modal closes instantly</text>
+    <text x="12" y="94" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#34d399">2. Ready in Employee Form!</text>
+    <text x="12" y="112" font-family="-apple-system, sans-serif" font-size="11" fill="#a7f3d0">Dropdown is now populated</text>
+  </g>
+
+  <!-- Connector Downwards -->
+  <path d="M 785 245 L 785 340 L 670 340" stroke="#34d399" stroke-width="2.5" fill="none" marker-end="url(#arr4)" />
+
+  <!-- Why this matters -->
+  <g transform="translate(60, 330)" filter="url(#shadow4)">
+    <rect width="580" height="140" rx="12" fill="#1e293b" stroke="#ec4899" stroke-width="1.5" />
+    <rect width="580" height="30" rx="12" fill="#be185d" />
+    <text x="15" y="20" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#ffffff">ROLE HIERARCHY &amp; WHY THIS MATTERS FOR HR</text>
+    <g transform="translate(15, 45)">
+      <text x="0" y="15" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f472b6">1. Salary &amp; Payroll Alignment:</text>
+      <text x="0" y="32" font-family="-apple-system="sans-serif" font-size="11" fill="#cbd5e1">Designations help generate accurate organizational charts and payroll reports.</text>
+      <text x="0" y="55" font-family="-apple-system, sans-serif" font-size="12" font-weight="700" fill="#f472b6">2. Performance Appraisals (PDR):</text>
+      <text x="0" y="72" font-family="-apple-system, sans-serif" font-size="11" fill="#cbd5e1">Job expectations and review forms are categorized directly by Designation.</text>
+    </g>
+  </g>
+
+  <!-- Bottom Helper Note -->
+  <g transform="translate(60, 495)">
+    <rect width="840" height="95" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1" />
+    <text x="20" y="26" font-family="-apple-system, sans-serif" font-size="12" font-weight="800" fill="#38bdf8">💡 HAND-HOLDING TIP: WHAT IF MY DEPARTMENT ISN'T IN THE DROPDOWN?</text>
+    <text x="20" y="48" font-family="-apple-system, sans-serif" font-size="11" fill="#e2e8f0">• If you open the dropdown and don't see your department, <tspan font-weight="700" fill="#f87171">do NOT panic!</tspan></text>
+    <text x="20" y="68" font-family="-apple-system, sans-serif" font-size="11" fill="#e2e8f0">• It simply means you haven't created that department yet. Go to <tspan font-weight="700" fill="#ffffff">Department Management</tspan>, add it, then come back here.</text>
+  </g>
+</svg>

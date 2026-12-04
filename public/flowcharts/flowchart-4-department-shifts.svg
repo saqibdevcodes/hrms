@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" width="100%" height="100%" style="background:#0f172a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <linearGradient id="headerGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="50%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <linearGradient id="cardGradGen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="cardGradRes" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14532d" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <filter id="shadow4" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <!-- Canvas Border -->
+  <rect x="15" y="15" width="970" height="750" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#shadow4)" />
+
+  <!-- Title Header -->
+  <rect x="15" y="15" width="970" height="70" rx="16" fill="url(#headerGrad4)" />
+  <rect x="15" y="65" width="970" height="20" fill="#1e293b" />
+  <text x="45" y="52" fill="#ffffff" font-size="20" font-weight="700" letter-spacing="0.5">IRIS COMMUNICATIONS - ATTENDANCE POLICY ENGINE</text>
+  <text x="730" y="52" fill="#ede9fe" font-size="13" font-weight="600">FLOWCHART 4 OF 4</text>
+  <text x="45" y="78" fill="#94a3b8" font-size="13" font-weight="600">Department-Wise Shift Timings, Grace Windows &amp; Alternate Saturdays</text>
+
+  <!-- Left Card: General Departments -->
+  <g transform="translate(45, 110)">
+    <rect x="0" y="0" width="435" height="460" rx="12" fill="url(#cardGradGen)" stroke="#6366f1" stroke-width="2" filter="url(#shadow4)" />
+
+    <!-- Card Header -->
+    <rect x="0" y="0" width="435" height="55" rx="12" fill="#312e81" />
+    <rect x="0" y="45" width="435" height="10" fill="#312e81" />
+    <text x="20" y="32" fill="#ffffff" font-size="15" font-weight="700">1. GENERAL DEPARTMENTS</text>
+    <text x="20" y="48" fill="#c7d2fe" font-size="10.5">Marketing, BD, Accounts, HR, Creative, Operations</text>
+
+    <!-- Schedule Item 1: Mon-Thu -->
+    <g transform="translate(20, 75)">
+      <rect x="0" y="0" width="395" height="70" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <text x="15" y="24" fill="#a5b4fc" font-size="13" font-weight="700">&#128197; Monday – Thursday</text>
+      <text x="15" y="44" fill="#f8fafc" font-size="14" font-weight="700">09:30 AM – 06:00 PM</text>
+      <rect x="235" y="20" width="145" height="30" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1" />
+      <text x="245" y="40" fill="#c7d2fe" font-size="11" font-weight="600">Grace: up to 9:45 AM</text>
+    </g>
+
+    <!-- Schedule Item 2: Friday -->
+    <g transform="translate(20, 160)">
+      <rect x="0" y="0" width="395" height="70" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <text x="15" y="24" fill="#a5b4fc" font-size="13" font-weight="700">&#128197; Friday</text>
+      <text x="15" y="44" fill="#f8fafc" font-size="14" font-weight="700">09:30 AM – 06:00 PM</text>
+      <rect x="235" y="20" width="145" height="30" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1" />
+      <text x="245" y="40" fill="#c7d2fe" font-size="11" font-weight="600">Jummah Break Incl.</text>
+    </g>
+
+    <!-- Schedule Item 3: Alternate Saturdays -->
+    <g transform="translate(20, 245)">
+      <rect x="0" y="0" width="395" height="85" rx="8" fill="#1e293b" stroke="#d97706" stroke-width="1.2" />
+      <text x="15" y="24" fill="#fbbf24" font-size="13" font-weight="700">&#128197; Alternate Saturdays</text>
+      <text x="15" y="44" fill="#f8fafc" font-size="14" font-weight="700">09:30 AM – 06:00 PM</text>
+      <text x="15" y="65" fill="#fde68a" font-size="11">&#8226; Alternate Working Saturdays (Week 1 &amp; 3 or 2 &amp; 4)</text>
+      <text x="15" y="78" fill="#fde68a" font-size="11">&#8226; Alternate Saturdays scheduled as official OFF days</text>
+    </g>
+
+    <!-- Daily Hours -->
+    <g transform="translate(20, 345)">
+      <rect x="0" y="0" width="395" height="95" rx="8" fill="#0f172a" stroke="#4f46e5" stroke-width="1" />
+      <text x="15" y="25" fill="#818cf8" font-size="12" font-weight="700">WORKING HOURS BREAKDOWN</text>
+      <text x="15" y="46" fill="#cbd5e1" font-size="11">&#8226; Gross Duration: 8 hours 30 mins / day</text>
+      <text x="15" y="64" fill="#cbd5e1" font-size="11">&#8226; Standard 1-Hour Lunch &amp; Prayer Break</text>
+      <text x="15" y="82" fill="#cbd5e1" font-size="11">&#8226; Net Productive Working Hours: 7.5 hours / day</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Administrative Staff (Research Wing) -->
+  <g transform="translate(520, 110)">
+    <rect x="0" y="0" width="435" height="460" rx="12" fill="url(#cardGradRes)" stroke="#10b981" stroke-width="2" filter="url(#shadow4)" />
+
+    <!-- Card Header -->
+    <rect x="0" y="0" width="435" height="55" rx="12" fill="#065f46" />
+    <rect x="0" y="45" width="435" height="10" fill="#065f46" />
+    <text x="20" y="32" fill="#ffffff" font-size="15" font-weight="700">2. ADMINISTRATIVE STAFF</text>
+    <text x="20" y="48" fill="#a7f3d0" font-size="10.5">Research Wing &amp; Early Administrative Operations</text>
+
+    <!-- Schedule Item 1: Mon-Thu -->
+    <g transform="translate(20, 75)">
+      <rect x="0" y="0" width="395" height="70" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <text x="15" y="24" fill="#6ee7b7" font-size="13" font-weight="700">&#128197; Monday – Thursday</text>
+      <text x="15" y="44" fill="#f8fafc" font-size="14" font-weight="700">08:30 AM – 06:00 PM</text>
+      <rect x="235" y="20" width="145" height="30" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+      <text x="245" y="40" fill="#a7f3d0" font-size="11" font-weight="600">Grace: up to 8:45 AM</text>
+    </g>
+
+    <!-- Schedule Item 2: Friday -->
+    <g transform="translate(20, 160)">
+      <rect x="0" y="0" width="395" height="70" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <text x="15" y="24" fill="#6ee7b7" font-size="13" font-weight="700">&#128197; Friday</text>
+      <text x="15" y="44" fill="#f8fafc" font-size="14" font-weight="700">08:30 AM – 06:00 PM</text>
+      <rect x="235" y="20" width="145" height="30" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+      <text x="245" y="40" fill="#a7f3d0" font-size="11" font-weight="600">Jummah Break Incl.</text>
+    </g>
+
+    <!-- Schedule Item 3: Alternate Saturdays -->
+    <g transform="translate(20, 245)">
+      <rect x="0" y="0" width="395" height="85" rx="8" fill="#1e293b" stroke="#d97706" stroke-width="1.2" />
+      <text x="15" y="24" fill="#fbbf24" font-size="13" font-weight="700">&#128197; Alternate Saturdays</text>
+      <text x="15" y="44" fill="#f8fafc" font-size="14" font-weight="700">08:30 AM – 06:00 PM</text>
+      <text x="15" y="65" fill="#fde68a" font-size="11">&#8226; Alternate Working Saturdays (Research operations)</text>
+      <text x="15" y="78" fill="#fde68a" font-size="11">&#8226; Alternate Saturdays scheduled as official OFF days</text>
+    </g>
+
+    <!-- Daily Hours -->
+    <g transform="translate(20, 345)">
+      <rect x="0" y="0" width="395" height="95" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1" />
+      <text x="15" y="25" fill="#34d399" font-size="12" font-weight="700">WORKING HOURS BREAKDOWN</text>
+      <text x="15" y="46" fill="#cbd5e1" font-size="11">&#8226; Gross Duration: 9 hours 30 mins / day</text>
+      <text x="15" y="64" fill="#cbd5e1" font-size="11">&#8226; Standard 1-Hour Lunch &amp; Prayer Break</text>
+      <text x="15" y="82" fill="#cbd5e1" font-size="11">&#8226; Net Productive Working Hours: 8.5 hours / day</text>
+    </g>
+  </g>
+
+  <!-- Bottom Dynamic Settings Notice -->
+  <g transform="translate(45, 595)">
+    <rect x="0" y="0" width="910" height="135" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="25" y="28" fill="#38bdf8" font-size="13" font-weight="700">&#9881; DYNAMIC HRMS PORTAL CONFIGURATION</text>
+    <text x="25" y="52" fill="#f8fafc" font-size="12">This policy timing engine is fully editable through the HRMS Portal at: <strong style="fill:#38bdf8">/attendance-policy-settings</strong></text>
+
+    <!-- 3 feature pills -->
+    <rect x="25" y="70" width="270" height="45" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1" />
+    <text x="40" y="90" fill="#a5b4fc" font-size="11" font-weight="700">Custom Department Shifts</text>
+    <text x="40" y="105" fill="#94a3b8" font-size="10">Add or edit start/end times per wing</text>
+
+    <rect x="315" y="70" width="270" height="45" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1" />
+    <text x="330" y="90" fill="#34d399" font-size="11" font-weight="700">Custom Grace Periods</text>
+    <text x="330" y="105" fill="#94a3b8" font-size="10">Tune grace minutes (default: 15 min)</text>
+
+    <rect x="605" y="70" width="270" height="45" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1" />
+    <text x="620" y="90" fill="#fbbf24" font-size="11" font-weight="700">Alternate Saturday Toggle</text>
+    <text x="620" y="105" fill="#94a3b8" font-size="10">Enable/disable Saturday schedules</text>
+  </g>
+
+  <!-- Footer note -->
+  <text x="50" y="750" fill="#64748b" font-size="11">&#169; Iris Communications HRMS | Department Shift Timings stored in department_shift_timings table</text>
+</svg>
