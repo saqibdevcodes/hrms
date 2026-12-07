@@ -1,374 +1,89 @@
-# Hostinger VPS Deployment Setup Guide
+# Frontend deployment to Hostinger / Webuzo
 
-Complete guide to deploy your Vue.js frontend to Hostinger VPS with Webuzo using GitHub Actions.
+This repository builds a static Vue/Vite website. GitHub Actions runs `npm run
+build`, archives the CONTENTS of `dist/`, uploads that archive over SSH, and
+extracts those contents directly into the frontend domain's document root.
+There is no extra `dist/` or `current/` directory beneath the document root.
+Passenger and a Node.js service are not required for this frontend.
 
----
+## GitHub setup
 
-## 🔐 Required GitHub Secrets
+Configure the **hrms frontend repository**, separately from api-hrms:
+Settings > Environments > create **production**.
 
-You need to add these secrets to your GitHub repository. Here's what each one means with examples:
+| Type | Name | Value |
+| --- | --- | --- |
+| Secret | VPS_HOST | Same VPS IP/hostname as the API |
+| Secret | VPS_USER | saqib, the website owner |
+| Secret | VPS_PORT | Same SSH port as the API, normally 22 |
+| Secret | VPS_SSH_KEY | Same working deployment private key as the API |
+| Secret | VPS_KNOWN_HOSTS | Same verified SSH host-key record as the API |
+| Secret or variable | VPS_APP_PATH | FRONTEND domain document root from Webuzo |
+| Variable | SITE_URL | https://hr.iriscommunications.cloud (default) |
 
-### 1. VPS_HOST
-**What it is:** Your Hostinger VPS IP address or domain name
+VPS_APP_PATH accepts either a secret or a variable; the secret takes precedence.
+Use the frontend folder, for example
+`/home/saqib/public_html/hr.iriscommunications.cloud` ONLY if Webuzo shows that
+exact document root. Do not copy the API application's path into this setting.
+The folder must already exist and be writable by saqib. The workflow does not
+use sudo, root login, passwords, or recursive ownership changes.
 
-**Example values:**
-```
-123.456.789.012
-vps.yourdomain.com
-server.hostinger.com
-```
+The SSH key already authorized for saqib on this VPS can be reused. Add its
+private key as a secret in the frontend repository too; GitHub secrets configured
+in the separate API repository are not automatically available here.
 
-**How to find it:**
-- Login to your Hostinger panel
-- Go to VPS section
-- Your IP address is displayed there
-- Or use the hostname if you have one configured
+## Public build configuration
 
----
+The workflow provides these production URLs by default:
 
-### 2. VPS_USERNAME
-**What it is:** Your SSH username for the VPS
-
-**Common examples:**
-```
-root
-admin
-your-webuzo-username
-ubuntu
-```
-
-**How to find it:**
-- Usually it's `root` for Hostinger VPS
-- Or the username you created in Webuzo
-- Check your Hostinger welcome email
-
----
-
-### 3. VPS_PASSWORD
-**What it is:** Your SSH password
-
-**Example:** (Your actual password)
-```
-YourStrongPassword123!
+```dotenv
+VITE_API_URL=https://api-hr.iriscommunications.cloud/api/v1
+VITE_API_BASE_URL=https://api-hr.iriscommunications.cloud
 ```
 
-**⚠️ Security Note:**
-- This is your actual SSH password
-- Never share it or commit it to code
-- Consider using SSH keys instead (see alternative setup below)
-
-**How to find it:**
-- It's the password you set when creating the VPS
-- Or reset it from Hostinger control panel if forgotten
-
----
-
-### 4. VPS_PORT
-**What it is:** SSH port number
-
-**Common values:**
-```
-22          (default SSH port)
-2222        (some providers use this)
-```
-
-**Default for Hostinger:** Usually `22`
-
-**How to verify:**
-1. Try connecting via SSH:
-   ```bash
-   ssh username@your-vps-ip
-   ```
-2. If it works, you're using port 22
-3. Or check your Hostinger documentation
-
----
-
-### 5. WEB_DIRECTORY
-**What it is:** The full path where your website files should go
-
-**For Webuzo, common paths:**
-```
-/home/username/public_html
-/home/username/public_html/subdomain
-/var/www/html
-/usr/local/apache/htdocs
-```
-
-**How to find it for Webuzo:**
-
-1. **Via Webuzo Panel:**
-   - Login to Webuzo
-   - Go to "Domain Manager" or "Website"
-   - Check your document root path
-
-2. **Via SSH:**
-   ```bash
-   ssh username@your-vps-ip
-   pwd  # Shows current directory
-   cd ~/public_html
-   pwd  # This is likely your web directory
-   ```
-
-3. **Most common for Webuzo:**
-   ```
-   /home/your-webuzo-username/public_html
-   ```
-
-**Real Example:**
-If your Webuzo username is `johnsmith` and you want to deploy to the main domain:
-```
-/home/johnsmith/public_html
-```
-
-For a subdomain or subfolder:
-```
-/home/johnsmith/public_html/app
-/home/johnsmith/public_html/hrms
-```
-
----
-
-## 📝 How to Add Secrets to GitHub
-
-1. **Go to your GitHub repository**
-2. Click **Settings** (top menu)
-3. Click **Secrets and variables** → **Actions** (left sidebar)
-4. Click **New repository secret** button
-5. Add each secret one by one:
-
-### Example: Adding VPS_HOST
-
-```
-Name: VPS_HOST
-Secret: 123.456.789.012
-```
-Click "Add secret"
-
-### Example: Adding VPS_USERNAME
-
-```
-Name: VPS_USERNAME
-Secret: root
-```
-Click "Add secret"
-
-### Example: Adding VPS_PASSWORD
-
-```
-Name: VPS_PASSWORD
-Secret: YourActualPassword123!
-```
-Click "Add secret"
-
-### Example: Adding VPS_PORT
-
-```
-Name: VPS_PORT
-Secret: 22
-```
-Click "Add secret"
-
-### Example: Adding WEB_DIRECTORY
-
-```
-Name: WEB_DIRECTORY
-Secret: /home/johnsmith/public_html
-```
-Click "Add secret"
-
----
-
-## 🧪 Testing Your Setup
-
-### Step 1: Test SSH Connection Manually
-
-Before using GitHub Actions, test if you can connect:
-
-```bash
-# Test SSH connection
-ssh username@your-vps-ip
-
-# If it works, test the directory
-cd /home/your-username/public_html
-ls -la
-```
-
-If this works, your secrets should work too!
-
-### Step 2: Find Your Web Directory
-
-While connected via SSH:
-
-```bash
-# For Webuzo
-cd ~
-find . -name "public_html" -type d
-
-# Check if Apache is serving from there
-cat /etc/httpd/conf/httpd.conf | grep DocumentRoot
-```
-
-### Step 3: Test Deployment Manually
-
-```bash
-# Create a test file
-echo "<h1>Test</h1>" > ~/public_html/test.html
-
-# Visit in browser
-http://your-domain.com/test.html
-```
-
-If you see "Test", that's your correct web directory!
-
----
-
-## 🔄 Complete Example Setup
-
-Let's say:
-- Your Hostinger IP: `185.128.42.100`
-- Your Webuzo username: `myapp`
-- Your password: `SecurePass2024!`
-- SSH port: `22`
-- Your domain points to: `/home/myapp/public_html`
-
-Your GitHub Secrets would be:
-
-| Secret Name | Value |
-|------------|-------|
-| VPS_HOST | `185.128.42.100` |
-| VPS_USERNAME | `myapp` |
-| VPS_PASSWORD | `SecurePass2024!` |
-| VPS_PORT | `22` |
-| WEB_DIRECTORY | `/home/myapp/public_html` |
-
----
-
-## 🚀 Deploy Your Frontend
-
-Once all secrets are added:
-
-```bash
-# Commit and push your code
-git add .
-git commit -m "Setup deployment"
-git push origin main
-```
-
-**Monitor deployment:**
-1. Go to GitHub repository
-2. Click "Actions" tab
-3. Watch your workflow run
-4. Check logs if there are any errors
-
----
-
-## 🔧 Alternative: Using SSH Key Instead of Password
-
-More secure option:
-
-### 1. Generate SSH Key on Your Computer
-
-```bash
-ssh-keygen -t ed25519 -C "github-actions" -f ~/.ssh/hostinger_deploy
-```
-
-### 2. Copy Public Key to VPS
-
-```bash
-ssh-copy-id -i ~/.ssh/hostinger_deploy.pub username@your-vps-ip
-```
-
-### 3. Get Private Key Content
-
-```bash
-cat ~/.ssh/hostinger_deploy
-```
-
-Copy the entire output (including BEGIN and END lines)
-
-### 4. Update GitHub Secrets
-
-Replace `VPS_PASSWORD` with `VPS_SSH_KEY` and use the private key content
-
-### 5. Update Workflow File
-
-Change this line in `.github/workflows/frontend-deploy.yml`:
-```yaml
-password: ${{ secrets.VPS_PASSWORD }}
-```
-
-To:
-```yaml
-key: ${{ secrets.VPS_SSH_KEY }}
-```
-
----
-
-## 🐛 Troubleshooting
-
-### Error: Permission denied
-
-**Solution:** Check your username and password are correct
-
-```bash
-# Test manually
-ssh username@your-vps-ip
-```
-
-### Error: Connection timeout
-
-**Solution:** Check your VPS IP and port
-
-```bash
-# Test connection
-ping your-vps-ip
-telnet your-vps-ip 22
-```
-
-### Error: Directory not found
-
-**Solution:** Verify your web directory path
-
-```bash
-ssh username@your-vps-ip
-ls -la /home/your-username/public_html
-```
-
-### Deployment successful but site not working
-
-**Solution:** Check file permissions and .htaccess
-
-```bash
-ssh username@your-vps-ip
-cd /home/your-username/public_html/current
-ls -la
-cat .htaccess
-```
-
----
-
-## 📞 Need Help?
-
-1. **Check Actions logs** - Go to GitHub → Actions → Select failed workflow → Read logs
-2. **Test SSH manually** - Try connecting with the same credentials
-3. **Check Webuzo logs** - Login to Webuzo → Error logs
-4. **Verify domain configuration** - Ensure domain points to correct directory
-
----
-
-## ✅ Checklist
-
-Before pushing:
-
-- [ ] All 5 secrets added to GitHub
-- [ ] SSH connection tested manually
-- [ ] Web directory verified
-- [ ] Domain/subdomain configured in Webuzo
-- [ ] .htaccess exists or will be created by workflow
-- [ ] Committed `.github/workflows/frontend-deploy.yml` to repository root
-
----
-
-**Happy Deploying! 🎉**
-
+VITE_API_URL is the REST API prefix; VITE_API_BASE_URL is the origin used for
+Socket.IO. To override them, add **repository variables** under Settings > Secrets
+and variables > Actions > Variables. These are read by the build job before the
+production deployment environment is entered. Vite embeds them in the browser
+bundle, so they must never contain passwords or private credentials.
+
+The build job removes local .env files from its checkout before building. It
+never uploads .env files, source code, node_modules, or the private SSH key.
+This repo already tracks .env: use `git rm --cached .env` and commit that removal
+to keep your local file while removing it from future checkouts.
+
+## Deploy
+
+Push to main, or open Actions > Build and deploy frontend > Run workflow on main.
+Pull requests run the build checks without deploying. A type-check or build
+failure stops deployment. Node.js 22 runs on the GitHub runner; Node.js is not
+needed on the VPS to serve the built frontend.
+
+The server needs Bash, tar, curl, flock, and install (normally provided by the
+Linux distribution). Uploads and extracted staging files are stored privately
+under `~/.hrms-frontend-deploy/`, outside the website folder.
+
+Assets and public files are copied first, then index.html is published with a
+rename. Existing unrelated server files, .well-known, and old hashed assets are
+retained. Files supplied by the new build replace files with the same names.
+Old hashed assets remain so already-open browser sessions can finish loading.
+Monitor disk usage and clean obsolete releases/assets manually when appropriate.
+
+A public HTTPS check verifies that the new index.html contains the deployed Git
+commit. If that check fails, the previous index.html is restored when available.
+This does not undo replacements of non-hashed public files or a newly installed
+.htaccess. A first deployment has no previous index.html to restore.
+
+## Vue routes and existing .htaccess
+
+Vite copies public/.htaccess into dist/.htaccess. This provides Vue Router's
+HTML5 history fallback and a no-cache header for index.html on Apache-compatible
+servers. The deploy script installs it only if the server has no .htaccess.
+Existing Webuzo redirects, HTTPS rules, and other .htaccess settings are preserved.
+If a server .htaccess already exists, merge the SPA fallback from public/.htaccess
+into it manually if refreshing a frontend route returns 404. Nginx-only serving
+requires the equivalent `try_files $uri $uri/ /index.html` in the domain config.
+The supplied rules assume the frontend is hosted at the domain root.
+
+References: [Vite static deployment](https://vite.dev/guide/static-deploy.html),
+[Vue Router history mode](https://router.vuejs.org/guide/essentials/history-mode.html).

@@ -1,127 +1,104 @@
-name: Deploy Frontend to Hostinger VPS
+name: Build and deploy frontend
 
 on:
+  pull_request:
+    branches: [main]
   push:
-    branches:
-      - main
-      - master
-    paths:
-      - 'frontend/**'
-      - '.github/workflows/frontend-deploy.yml'
-  workflow_dispatch:  # Allows manual trigger
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    
+    timeout-minutes: 15
+    env:
+      VITE_API_URL: ${{ vars.VITE_API_URL || 'https://api-hr.iriscommunications.cloud/api/v1' }}
+      VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://api-hr.iriscommunications.cloud' }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: './frontend/package-lock.json'
-      
-      - name: Install dependencies
-        working-directory: ./frontend
-        run: npm ci
-      
-      - name: Run type check
-        working-directory: ./frontend
-        run: npm run type-check
-        continue-on-error: true
-      
-      - name: Build project
-        working-directory: ./frontend
+          cache: npm
+      - name: Install locked dependencies
+        run: |
+          rm -f .env .env.local .env.production .env.production.local
+          npm ci --ignore-scripts
+      - name: Type check and build dist
         run: npm run build
+      - name: Check static deployment script
+        run: |
+          bash -n scripts/deploy-static.sh
+          bash tests/deploy-static.test.sh
+      - name: Package dist contents
+        if: github.event_name != 'pull_request'
         env:
-          NODE_ENV: production
-      
-      - name: Create deployment package
+          COMMIT_SHA: ${{ github.sha }}
         run: |
-          cd frontend/dist
-          tar -czf ../../frontend-build.tar.gz .
-      
-      - name: Deploy to Hostinger VPS via SSH
-        uses: appleboy/ssh-action@v1.0.3
+          node --input-type=module -e 'import fs from "node:fs"; const file="dist/index.html"; const html=fs.readFileSync(file,"utf8"); if(!html.includes("</head>")) throw new Error("Missing HTML head"); fs.writeFileSync(file,html.replace("</head>", `<meta name="deployment-commit" content="${process.env.COMMIT_SHA}"></head>`));'
+          test -f dist/.htaccess
+          tar -czf frontend-build.tar.gz -C dist .
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USERNAME }}
-          password: ${{ secrets.VPS_PASSWORD }}
-          port: ${{ secrets.VPS_PORT }}
-          script: |
-            # Navigate to your web directory
-            cd ${{ secrets.WEB_DIRECTORY }}
-            
-            # Create backup of current deployment
-            if [ -d "current" ]; then
-              timestamp=$(date +%Y%m%d_%H%M%S)
-              mv current "backup_$timestamp"
-              echo "Backup created: backup_$timestamp"
-            fi
-            
-            # Create new directory for deployment
-            mkdir -p current
-            cd current
-            
-            echo "Deployment directory ready"
-      
-      - name: Transfer build files to VPS
-        uses: appleboy/scp-action@v0.1.7
+          name: frontend-dist
+          path: frontend-build.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    concurrency:
+      group: hrms-frontend-production
+      cancel-in-progress: false
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+      VPS_APP_PATH: ${{ secrets.VPS_APP_PATH || vars.VPS_APP_PATH }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://hr.iriscommunications.cloud' }}
+      RELEASE_ID: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
         with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USERNAME }}
-          password: ${{ secrets.VPS_PASSWORD }}
-          port: ${{ secrets.VPS_PORT }}
-          source: "frontend-build.tar.gz"
-          target: "${{ secrets.WEB_DIRECTORY }}/temp/"
-      
-      - name: Extract and finalize deployment
-        uses: appleboy/ssh-action@v1.0.3
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
         with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USERNAME }}
-          password: ${{ secrets.VPS_PASSWORD }}
-          port: ${{ secrets.VPS_PORT }}
-          script: |
-            # Extract files
-            cd ${{ secrets.WEB_DIRECTORY }}/current
-            tar -xzf ../temp/frontend-build.tar.gz
-            
-            # Clean up
-            rm -rf ../temp/frontend-build.tar.gz
-            
-            # Set proper permissions
-            find . -type f -exec chmod 644 {} \;
-            find . -type d -exec chmod 755 {} \;
-            
-            # Create/update .htaccess for Vue Router (if not exists)
-            if [ ! -f .htaccess ]; then
-              cat > .htaccess << 'EOF'
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
-</IfModule>
-EOF
-            fi
-            
-            echo "✅ Deployment completed successfully!"
-            echo "Deployed at: $(date)"
-      
-      - name: Deployment notification
-        if: success()
+          name: frontend-dist
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
         run: |
-          echo "🚀 Frontend deployed successfully to Hostinger VPS!"
-          echo "Deployment time: $(date)"
-      
-      - name: Deployment failed notification
-        if: failure()
+          set -euo pipefail
+          [[ "$VPS_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]] || { echo 'Set VPS_HOST'; exit 1; }
+          [[ "$VPS_USER" =~ ^[a-zA-Z_][a-zA-Z0-9_-]*$ ]] || { echo 'Set VPS_USER to the Webuzo website owner'; exit 1; }
+          [[ "$VPS_PORT" =~ ^[0-9]+$ ]] || exit 1
+          [[ "$VPS_APP_PATH" =~ ^/home/[a-zA-Z0-9._/-]+$ ]] || { echo 'Set VPS_APP_PATH as a production secret or variable to the FRONTEND document root'; exit 1; }
+          [[ "$SITE_URL" =~ ^https://[a-zA-Z0-9.-]+/?$ ]] || { echo 'Set SITE_URL to the frontend HTTPS origin'; exit 1; }
+          [[ -n "$SSH_KEY" && -n "$KNOWN_HOSTS" ]] || { echo 'Set VPS_SSH_KEY and VPS_KNOWN_HOSTS'; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+      - name: Upload dist archive and extract into the website folder
         run: |
-          echo "❌ Deployment failed. Check the logs above for details."
+          set -euo pipefail
+          ssh_options=(-i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=6)
+          incoming=".hrms-frontend-deploy/incoming/$RELEASE_ID"
+          ssh "${ssh_options[@]}" -p "$VPS_PORT" "$VPS_USER@$VPS_HOST" "umask 077; mkdir -p '$incoming'"
+          scp "${ssh_options[@]}" -P "$VPS_PORT" frontend-build.tar.gz scripts/deploy-static.sh "$VPS_USER@$VPS_HOST:$incoming/"
+          ssh "${ssh_options[@]}" -p "$VPS_PORT" "$VPS_USER@$VPS_HOST" \
+            "bash '$incoming/deploy-static.sh' '$VPS_APP_PATH' '$RELEASE_ID' '$SITE_URL'"
+      - name: Remove runner SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
