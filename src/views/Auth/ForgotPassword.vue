@@ -36,12 +36,8 @@
               <div
                 class="relative bg-gradient-to-r from-blue-100 to-purple-100 p-4 rounded-tl-2xl rounded-tr-2xl flex items-center"
               >
-                <img
-                  class="w-32 object-cover"
-                  src="/images/logo/Iris-Logo-12.png"
-                  alt="Iris Communications HRMS"
-                />
-                <span class="ml-10 text-4xl font-bold text-gray-900 tracking-[7px]">HRMS</span>
+                <BrandLogo class="w-40" />
+                <span class="ml-4 text-sm font-bold text-gray-900 tracking-wider">HRMS</span>
               </div>
             </div>
           </div>
@@ -207,6 +203,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import BrandLogo from '@/components/common/BrandLogo.vue'
 import { MailIcon } from '@/icons'
 import api from '@/utils/axios'
 

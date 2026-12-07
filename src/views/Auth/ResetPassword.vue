@@ -11,6 +11,7 @@
       >
         <!-- Header -->
         <div class="text-center space-y-4">
+          <BrandLogo class="mx-auto w-44" />
           <h1
             class="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 bg-clip-text text-transparent"
           >
@@ -99,6 +100,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import BrandLogo from '@/components/common/BrandLogo.vue'
 import { useRoute } from 'vue-router'
 import api from '@/utils/axios'
 

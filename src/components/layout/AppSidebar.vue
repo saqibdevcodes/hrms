@@ -15,7 +15,7 @@
     <!-- Logo Section -->
     <div
       :class="[
-        'h-20 flex items-center px-6 border-b border-slate-50 dark:border-slate-800/50',
+        'h-20 flex items-center px-4 border-b border-slate-50 dark:border-slate-800/50',
         !isExpanded && !isHovered ? 'justify-center' : 'justify-between',
       ]"
     >
@@ -24,22 +24,8 @@
         class="flex items-center gap-3 focus:outline-none"
         @click="isMobileOpen = false"
       >
-        <div
-          class="flex items-center justify-center w-12 h-12 rounded-md !bg-white text-white dark:text-slate-900 shrink-0"
-        >
-          <!-- Inline Minimal Logo SVG or App Icon -->
-          <img
-            src="/images/logo/Iris-Logo-12.png"
-            alt="Iris"
-            class="w-9 h-9 object-contain inverted-dark"
-          />
-        </div>
-        <span
-          v-if="isExpanded || isHovered || isMobileOpen"
-          class="text-sm font-semibold tracking-wider text-slate-800 dark:text-slate-100 uppercase layout-title"
-        >
-          Iris HRMS
-        </span>
+        <BrandLogo :class="isExpanded || isHovered || isMobileOpen ? 'w-36' : 'w-12'" />
+        <span class="sr-only">Iris HRMS home</span>
       </router-link>
     </div>
 
@@ -248,6 +234,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import BrandLogo from '@/components/common/BrandLogo.vue'
 import { useRoute } from 'vue-router'
 import type { Component } from 'vue'
 

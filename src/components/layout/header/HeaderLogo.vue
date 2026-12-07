@@ -1,10 +1,10 @@
 <template>
   <router-link to="/" class="lg:hidden">
-    <img class="dark:hidden" src="/images/logo/iris_logo_120px.png" alt="Logo" />
-    <img class="hidden dark:block" src="/images/logo/iris_logo_120px.png" alt="Logo" />
+    <BrandLogo class="w-28" />
   </router-link>
 </template>
 
 <script setup>
 import { RouterLink } from 'vue-router'
+import BrandLogo from '@/components/common/BrandLogo.vue'
 </script>

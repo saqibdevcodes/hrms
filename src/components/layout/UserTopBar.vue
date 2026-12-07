@@ -11,16 +11,8 @@
             to="/"
             class="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg p-1"
           >
-            <div
-              class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform"
-            >
-              <img
-                src="/images/logo/Iris-Logo-12.png"
-                alt="Iris Logo"
-                class="w-full h-full object-contain filter brightness-0 invert"
-              />
-            </div>
-            <div class="flex flex-col">
+            <BrandLogo class="w-24 sm:w-28" />
+            <div class="hidden sm:flex flex-col">
               <span class="text-sm font-black tracking-wide text-slate-900 dark:text-white uppercase leading-tight">
                 Iris HRMS
               </span>
@@ -204,6 +196,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
+import BrandLogo from '@/components/common/BrandLogo.vue'
 import { useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore'
 import ThemeToggler from '../common/ThemeToggler.vue'

@@ -30,10 +30,10 @@ export const COMPANY_CONFIG = {
 
   // Logo Paths
   logos: {
-    main: '/images/logo/logo.svg',
-    dark: '/images/logo/logo-dark.svg',
-    icon: '/images/logo/logo-icon.svg',
-    auth: '/images/logo/auth-logo.svg',
+    main: '/images/logo/iris-brand.png',
+    dark: '/images/logo/iris-brand.png',
+    icon: '/images/logo/iris-brand.png',
+    auth: '/images/logo/iris-brand.png',
   },
 
   // Contact Information

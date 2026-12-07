@@ -27,8 +27,8 @@
           <div
             class="inline-flex items-center gap-3 bg-slate-50 dark:bg-gray-800/60 border border-slate-100 dark:border-gray-700/50 px-4 py-2 rounded-xl"
           >
-            <img class="h-7 w-auto object-contain" src="/images/logo/Iris-Logo-12.png" alt="Iris" />
-            <div class="w-px h-4 bg-slate-200 dark:bg-gray-700"></div>
+            <BrandLogo class="w-40" />
+            <div class="w-px h-8 bg-slate-200 dark:bg-gray-700"></div>
             <span class="text-sm font-bold text-slate-900 dark:text-white tracking-wider"
               >HRMS</span
             >
@@ -247,6 +247,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import BrandLogo from '@/components/common/BrandLogo.vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore'
 import { MailIcon } from '@/icons'
