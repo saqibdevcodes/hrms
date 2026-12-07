@@ -191,19 +191,9 @@ export interface BulkPdrData {
   phaseDeadlines?: PdrPhaseDeadlines
 }
 
-export interface BulkClosePdrEmployeePortalData {
-  pdrIds: number[]
-  closeMode: 'NOW' | 'SCHEDULED'
-  closesAt?: string
-}
-
-export interface BulkClosePdrEmployeePortalResult {
-  updated: PdrRecord[]
-  updatedCount: number
-  skippedIds: number[]
-  emailQueuedCount: number
-  closesAt: string
-  closeMode: 'NOW' | 'SCHEDULED'
+export interface UpdatePdrAssignmentsData {
+  linemanagerId?: string | null
+  directorId?: string | null
 }
 
 export interface PdrCycle {

@@ -6,8 +6,7 @@ import type {
   BulkPdrData,
   PdrCycle,
   CreatePdrCycleData,
-  BulkClosePdrEmployeePortalData,
-  BulkClosePdrEmployeePortalResult,
+  UpdatePdrAssignmentsData,
   PdrExportFilters,
   PdrExportPreview,
 } from '../types/pdrTypes'
@@ -30,6 +29,20 @@ export interface PdrStatistics {
   pendingAtDirector: number
   pendingAtHR: number
   completionRate: string
+}
+
+export interface AssignableReviewer {
+  id: string
+  firstName: string
+  lastName: string
+  officialEmail?: string
+  role?: string
+  userRank?: string
+}
+
+export interface AssignableReviewersResponse {
+  lineManagers: AssignableReviewer[]
+  managingPartners: AssignableReviewer[]
 }
 
 export class PdrService {
@@ -115,17 +128,27 @@ export class PdrService {
     }
   }
 
-  static async bulkCloseEmployeePortal(
-    data: BulkClosePdrEmployeePortalData,
-  ): Promise<ApiResponse<BulkClosePdrEmployeePortalResult>> {
+  static async getAssignableReviewers(): Promise<ApiResponse<AssignableReviewersResponse>> {
     try {
-      const response = await api.patch<ApiResponse<BulkClosePdrEmployeePortalResult>>(
-        '/pdr/bulk/employee-portal-close',
-        data,
+      const response = await api.get<ApiResponse<AssignableReviewersResponse>>(
+        '/pdr/assignable-reviewers',
       )
       return response.data
     } catch (error) {
-      console.error('Error closing employee PDR access:', error)
+      console.error('Error fetching assignable PDR reviewers:', error)
+      throw error
+    }
+  }
+
+  static async updatePdrAssignments(
+    pdrId: number,
+    data: UpdatePdrAssignmentsData,
+  ): Promise<ApiResponse<PdrRecord>> {
+    try {
+      const response = await api.patch<ApiResponse<PdrRecord>>(`/pdr/${pdrId}/assignments`, data)
+      return response.data
+    } catch (error) {
+      console.error('Error updating PDR assignments:', error)
       throw error
     }
   }
@@ -295,6 +318,7 @@ export class PdrService {
       }
       directorOverallComment?: string
       pdr_timeline?: string
+      expectedLastModifiedAt?: string
     },
   ): Promise<ApiResponse<any>> {
     try {

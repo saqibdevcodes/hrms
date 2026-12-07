@@ -460,7 +460,10 @@ async function loadOptions() {
     ])
 
     if (cyclesResult.status === 'fulfilled') {
-      cycles.value = cyclesResult.value.data || []
+      cycles.value = (cyclesResult.value.data || []).filter((c) => c.id > 0)
+      if (!selectedCycleIds.value.length && cycles.value.length > 0) {
+        selectedCycleIds.value = [cycles.value[0].id]
+      }
     }
 
     const response = await api.get('/employees/has-system-access', {

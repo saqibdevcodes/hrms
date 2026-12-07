@@ -1,5 +1,5 @@
 <template>
-  <component :is="authStore.isHR || authStore.isAdmin ? AdminLayout : UserLayout">
+  <component :is="isHROrAdmin ? AdminLayout : UserLayout">
     <div class="space-y-4">
 
       <!-- ── Page Header ── -->
@@ -26,7 +26,7 @@
               </svg>
               Export PDR Data
             </button>
-            <button v-if="authStore.isHR" @click="navigateToCreatePDR"
+            <button v-if="isHROrAdmin" @click="navigateToCreatePDR"
               class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors shadow-sm">
               <PlusIcon class="w-4 h-4" />
               Create PDRs
@@ -76,7 +76,7 @@
       </div>
 
       <!-- ── HR Section Tabs ── -->
-      <div v-if="authStore.isHR" class="flex justify-center">
+      <div v-if="isHR" class="flex justify-center">
         <div class="inline-flex bg-gray-100 dark:bg-gray-800 rounded-xl p-1 gap-1">
           <button @click="activeSection = 'mine'; fetchSectionPdrs('mine')"
             :class="['px-5 py-2 text-sm font-medium rounded-lg transition-all duration-200',
@@ -121,7 +121,7 @@
           </div>
 
           <!-- Cycle -->
-          <select v-model="selectedCycle"
+          <select v-model="selectedCycle" @change="onCycleSelectChange"
             class="px-3 py-1.5 text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white min-w-[120px] transition-all font-medium"
             :class="selectedCycle
               ? 'bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-300 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300'
@@ -175,33 +175,6 @@
         </div>
       </div>
 
-      <!-- Employee portal closing countdowns -->
-      <div v-if="employeePortalNotices.length" class="space-y-2">
-        <div
-          v-for="notice in employeePortalNotices"
-          :key="notice.id"
-          class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-xl border px-4 py-3"
-          :class="isEmployeePortalClosed(notice)
-            ? 'border-red-200 bg-red-50 dark:border-red-900/50 dark:bg-red-950/20'
-            : 'border-amber-200 bg-amber-50 dark:border-amber-900/50 dark:bg-amber-950/20'"
-        >
-          <div>
-            <p class="text-sm font-semibold text-gray-900 dark:text-white">
-              {{ notice.pdr_cycle || 'PDR' }} employee access
-            </p>
-            <p class="text-xs text-gray-600 dark:text-gray-300">
-              {{ isEmployeePortalClosed(notice) ? 'Closed by HR — this PDR is read-only.' : `Scheduled to close ${formatDate(notice.employeePortalClosesAt || '')}` }}
-            </p>
-          </div>
-          <span
-            class="font-mono text-sm font-bold"
-            :class="isEmployeePortalClosed(notice) ? 'text-red-700 dark:text-red-300' : 'text-amber-700 dark:text-amber-300'"
-          >
-            {{ formatPortalCountdown(notice) }}
-          </span>
-        </div>
-      </div>
-
       <!-- ── Content ── -->
       <div>
 
@@ -223,28 +196,9 @@
           </button>
         </div>
 
-        <!-- ── HR TABLE ── -->
-        <template v-else-if="isHR">
+        <!-- ── HR / ADMIN / SUPERADMIN TABLE ── -->
+        <template v-else-if="isHROrAdmin">
           <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-            <div
-              v-if="filteredPdrs.length"
-              class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 dark:border-gray-800 px-4 py-3"
-            >
-              <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
-                <span class="inline-flex min-w-6 h-6 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 px-2 font-semibold">
-                  {{ selectedPdrIds.length }}
-                </span>
-                selected for employee access closing
-              </div>
-              <button
-                type="button"
-                :disabled="selectedPdrIds.length === 0"
-                @click="openEmployeePortalCloseModal"
-                class="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Close employee access
-              </button>
-            </div>
             <div v-if="filteredPdrs.length === 0" class="py-14 text-center">
               <UserGroupIcon class="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto mb-3" />
               <p class="text-sm text-gray-400">{{ pdrs.length === 0 ? 'No PDRs found' : 'No PDRs match your filters' }}</p>
@@ -253,20 +207,10 @@
               <table class="min-w-full">
                 <thead>
                   <tr class="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-100 dark:border-gray-800">
-                    <th class="w-10 px-4 py-2.5 text-left">
-                      <input
-                        type="checkbox"
-                        :checked="allVisiblePdrsSelected"
-                        :indeterminate="someVisiblePdrsSelected"
-                        aria-label="Select all visible PDRs"
-                        class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
-                        @change="toggleAllVisiblePdrs"
-                      />
-                    </th>
                     <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Cycle</th>
-                    <th v-if="activeSection !== 'mine'" class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Employee</th>
+                    <th v-if="!isHR || activeSection !== 'mine'" class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Employee</th>
                     <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Department</th>
-                    <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Line Manager</th>
+                    <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Line Manager / Managing Partner</th>
                     <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Status</th>
                     <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Progress</th>
                     <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Created</th>
@@ -275,21 +219,14 @@
                 </thead>
                 <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
                   <tr v-for="pdr in filteredPdrs" :key="pdr.id" class="hover:bg-indigo-50/30 dark:hover:bg-gray-800/40 transition-colors">
-                    <td class="px-4 py-2.5">
-                      <input
-                        v-model="selectedPdrIds"
-                        type="checkbox"
-                        :value="pdr.id"
-                        :disabled="pdr.isCompleted"
-                        :aria-label="`Select PDR for ${pdr.user?.firstName || 'employee'}`"
-                        class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-40"
-                      />
-                    </td>
                     <td class="px-4 py-2.5 whitespace-nowrap">
-                      <span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ pdr.pdr_cycle || 'N/A' }}</span>
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ pdr.pdr_cycle || 'N/A' }}</span>
+                        <span class="text-[10px] font-mono text-gray-400">#{{ pdr.id }}</span>
+                      </div>
                       <p class="text-[10px] font-medium text-indigo-500">{{ pdr.company?.name || '—' }}</p>
                     </td>
-                    <td v-if="activeSection !== 'mine'" class="px-4 py-2.5">
+                    <td v-if="!isHR || activeSection !== 'mine'" class="px-4 py-2.5">
                       <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
                           :style="{ backgroundColor: avatarColor(pdr.user?.firstName, pdr.user?.lastName) }">
@@ -305,13 +242,11 @@
                       <span class="text-sm text-gray-600 dark:text-gray-400">{{ pdr.user?.department || '—' }}</span>
                     </td>
                     <td class="px-4 py-2.5 whitespace-nowrap">
-                      <span class="text-sm text-gray-600 dark:text-gray-400">{{ pdr.linemanager ? `${pdr.linemanager.firstName} ${pdr.linemanager.lastName}` : '—' }}</span>
+                      <p class="text-sm text-gray-700 dark:text-gray-300">{{ pdr.linemanager ? `${pdr.linemanager.firstName} ${pdr.linemanager.lastName}` : '—' }}</p>
+                      <p class="text-[11px] text-gray-400">MP: {{ pdr.director ? `${pdr.director.firstName} ${pdr.director.lastName}` : '—' }}</p>
                     </td>
                     <td class="px-4 py-2.5 whitespace-nowrap">
                       <span :class="getStatusBadgeClass(pdr.overallStatus as PdrOverallStatus)">{{ getStatusLabel(pdr.overallStatus as PdrOverallStatus, true) }}</span>
-                      <p v-if="pdr.employeePortalClosesAt" class="mt-1 text-[10px] font-semibold" :class="isEmployeePortalClosed(pdr) ? 'text-red-600' : 'text-amber-600'">
-                        {{ formatPortalAccessStatus(pdr) }}
-                      </p>
                     </td>
                     <td class="px-4 py-2.5 whitespace-nowrap">
                       <div class="flex items-center gap-2">
@@ -340,81 +275,17 @@
                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                           {{ activeSection === 'team' ? 'Fill' : 'Edit' }}
                         </button>
-                        <button v-if="authStore.isHR && !pdr.isCompleted" @click="openDeadlineModal(pdr)"
-                          title="Edit Deadlines"
+                        <button v-if="isHROrAdmin && !pdr.isCompleted" @click="openDeadlineModal(pdr)"
+                          title="Edit Phase Deadlines"
                           class="inline-flex items-center justify-center w-6 h-6 text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 hover:bg-amber-100 dark:hover:bg-amber-900/40 rounded-md transition-colors">
                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </button>
+                        <button v-if="isHROrAdmin && !pdr.isCompleted" @click="openAssignmentModal(pdr)"
+                          title="Change Line Manager / Managing Partner"
+                          class="inline-flex items-center justify-center w-6 h-6 text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-900/20 hover:bg-violet-100 dark:hover:bg-violet-900/40 rounded-md transition-colors">
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </button>
                       </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </template>
-
-        <!-- ── ADMIN TABLE ── -->
-        <template v-else-if="isAdmin">
-          <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-            <div v-if="filteredPdrs.length === 0" class="py-14 text-center">
-              <UserGroupIcon class="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto mb-3" />
-              <p class="text-sm text-gray-400">{{ pdrs.length === 0 ? 'No PDRs found' : 'No PDRs match your filters' }}</p>
-            </div>
-            <div v-else class="overflow-x-auto">
-              <table class="min-w-full">
-                <thead>
-                  <tr class="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-100 dark:border-gray-800">
-                    <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Cycle</th>
-                    <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Employee</th>
-                    <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Line Manager</th>
-                    <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Status</th>
-                    <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Progress</th>
-                    <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Created</th>
-                    <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider whitespace-nowrap">Action</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
-                  <tr v-for="pdr in filteredPdrs" :key="pdr.id" class="hover:bg-indigo-50/30 dark:hover:bg-gray-800/40 transition-colors">
-                    <td class="px-4 py-2.5 whitespace-nowrap">
-                      <span class="text-sm font-semibold text-gray-800 dark:text-gray-200">{{ pdr.pdr_cycle || 'N/A' }}</span>
-                      <p class="text-[10px] font-medium text-indigo-500">{{ pdr.company?.name || '—' }}</p>
-                    </td>
-                    <td class="px-4 py-2.5">
-                      <div class="flex items-center gap-2.5">
-                        <div class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
-                          :style="{ backgroundColor: avatarColor(pdr.user?.firstName, pdr.user?.lastName) }">
-                          {{ (pdr.user?.firstName?.[0] ?? '').toUpperCase() }}{{ (pdr.user?.lastName?.[0] ?? '').toUpperCase() }}
-                        </div>
-                        <div class="min-w-0">
-                          <p class="text-sm font-medium text-gray-900 dark:text-gray-100 whitespace-nowrap">{{ pdr.user?.firstName }} {{ pdr.user?.lastName }}</p>
-                          <p class="text-xs text-gray-400 truncate max-w-[140px]">{{ pdr.user?.officialEmail }}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="px-4 py-2.5 whitespace-nowrap">
-                      <span class="text-sm text-gray-600 dark:text-gray-400">{{ pdr.linemanager ? `${pdr.linemanager.firstName} ${pdr.linemanager.lastName}` : '—' }}</span>
-                    </td>
-                    <td class="px-4 py-2.5 whitespace-nowrap">
-                      <span :class="getStatusBadgeClass(pdr.overallStatus as PdrOverallStatus)">{{ getStatusLabel(pdr.overallStatus as PdrOverallStatus, true) }}</span>
-                    </td>
-                    <td class="px-4 py-2.5 whitespace-nowrap">
-                      <div class="flex items-center gap-2">
-                        <div class="w-16 h-1.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-                          <div class="h-full rounded-full" :class="progressColor(getPdrProgress(pdr.overallStatus as PdrOverallStatus))" :style="{ width: `${getPdrProgress(pdr.overallStatus as PdrOverallStatus)}%` }"></div>
-                        </div>
-                        <span class="text-xs text-gray-500 w-8">{{ getPdrProgress(pdr.overallStatus as PdrOverallStatus) }}%</span>
-                      </div>
-                    </td>
-                    <td class="px-4 py-2.5 whitespace-nowrap">
-                      <span class="text-xs text-gray-500 dark:text-gray-400">{{ formatDate(pdr.creation_date) }}</span>
-                    </td>
-                    <td class="px-4 py-2.5 whitespace-nowrap">
-                      <button @click="viewPdr(pdr)" title="View"
-                        class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20 hover:bg-indigo-100 rounded-md transition-colors">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                        View
-                      </button>
                     </td>
                   </tr>
                 </tbody>
@@ -1000,68 +871,101 @@
     </Teleport>
 
 
-    <!-- ── Bulk employee portal closing modal ── -->
+    <!-- ── Change Line Manager / Managing Partner Modal ── -->
     <div
-      v-if="employeePortalCloseModalOpen"
+      v-if="assignmentModal.open"
       class="fixed inset-0 z-[10000] flex items-center justify-center p-4"
-      @click.self="employeePortalCloseModalOpen = false"
+      @click.self="assignmentModal.open = false"
     >
-      <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="employeePortalCloseModalOpen = false"></div>
+      <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="assignmentModal.open = false"></div>
       <div class="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-gray-900">
-        <div class="border-b border-gray-100 px-6 py-4 dark:border-gray-800">
-          <h2 class="text-base font-bold text-gray-900 dark:text-white">Close employee PDR access</h2>
-          <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-            {{ selectedPdrIds.length }} PDR(s) selected. Every affected employee will receive an email and portal notification.
-          </p>
+        <div class="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-gray-800">
+          <div>
+            <h2 class="text-base font-bold text-gray-900 dark:text-white">Change Line Manager / Managing Partner</h2>
+            <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+              PDR #{{ assignmentModal.pdr?.id }} · {{ assignmentModal.pdr?.user?.firstName }} {{ assignmentModal.pdr?.user?.lastName }} — {{ assignmentModal.pdr?.pdr_cycle }} ({{ assignmentModal.pdr?.company?.name || '—' }})
+            </p>
+          </div>
+          <button @click="assignmentModal.open = false" class="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-600 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+            </svg>
+          </button>
         </div>
 
         <div class="space-y-4 p-6">
-          <label
-            class="flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors"
-            :class="employeePortalCloseMode === 'NOW' ? 'border-red-400 bg-red-50 dark:border-red-700 dark:bg-red-950/20' : 'border-gray-200 dark:border-gray-700'"
-          >
-            <input v-model="employeePortalCloseMode" type="radio" value="NOW" class="mt-0.5 text-red-600 focus:ring-red-500" />
-            <span>
-              <span class="block text-sm font-semibold text-gray-900 dark:text-white">Close now</span>
-              <span class="block text-xs text-gray-500 dark:text-gray-400">Employee editing and submission are disabled immediately.</span>
-            </span>
-          </label>
+          <!-- Current PDR Assignments Summary -->
+          <div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 p-3.5 text-xs space-y-1.5">
+            <p class="font-semibold uppercase tracking-wider text-[10px] text-gray-500 dark:text-gray-400">Current PDR Assignments</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-gray-500 dark:text-gray-400">Current Line Manager:</span>
+              <span class="font-semibold text-gray-900 dark:text-white">
+                {{ assignmentModal.pdr?.linemanager ? `${assignmentModal.pdr.linemanager.firstName} ${assignmentModal.pdr.linemanager.lastName}` : 'Not assigned' }}
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-gray-500 dark:text-gray-400">Current Managing Partner:</span>
+              <span class="font-semibold text-gray-900 dark:text-white">
+                {{ assignmentModal.pdr?.director ? `${assignmentModal.pdr.director.firstName} ${assignmentModal.pdr.director.lastName}` : 'Not assigned' }}
+              </span>
+            </div>
+          </div>
 
-          <label
-            class="flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors"
-            :class="employeePortalCloseMode === 'SCHEDULED' ? 'border-indigo-400 bg-indigo-50 dark:border-indigo-700 dark:bg-indigo-950/20' : 'border-gray-200 dark:border-gray-700'"
-          >
-            <input v-model="employeePortalCloseMode" type="radio" value="SCHEDULED" class="mt-0.5 text-indigo-600 focus:ring-indigo-500" />
-            <span class="min-w-0 flex-1">
-              <span class="block text-sm font-semibold text-gray-900 dark:text-white">Schedule closing time</span>
-              <span class="mb-3 block text-xs text-gray-500 dark:text-gray-400">Employees see a live countdown until access becomes read-only.</span>
-              <input
-                v-if="employeePortalCloseMode === 'SCHEDULED'"
-                v-model="employeePortalScheduledAt"
-                type="datetime-local"
-                :min="minimumScheduledCloseTime"
-                class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
-              />
-            </span>
-          </label>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5">
+              Line Manager
+            </label>
+            <select
+              v-model="assignmentForm.linemanagerId"
+              class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+            >
+              <option value="">— None —</option>
+              <option
+                v-for="emp in assignableLineManagers"
+                :key="emp.id"
+                :value="emp.id"
+              >
+                {{ emp.firstName }} {{ emp.lastName }}{{ emp.officialEmail ? ` (${emp.officialEmail})` : '' }}
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1.5">
+              Managing Partner
+            </label>
+            <select
+              v-model="assignmentForm.directorId"
+              class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+            >
+              <option value="">— None —</option>
+              <option
+                v-for="emp in assignableManagingPartners"
+                :key="emp.id"
+                :value="emp.id"
+              >
+                {{ emp.firstName }} {{ emp.lastName }}{{ emp.officialEmail ? ` (${emp.officialEmail})` : '' }}
+              </option>
+            </select>
+          </div>
         </div>
 
         <div class="flex justify-end gap-2 border-t border-gray-100 px-6 py-4 dark:border-gray-800">
           <button
             type="button"
-            :disabled="employeePortalCloseSubmitting"
-            @click="employeePortalCloseModalOpen = false"
+            :disabled="assignmentSaving"
+            @click="assignmentModal.open = false"
             class="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 disabled:opacity-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
           >
             Cancel
           </button>
           <button
             type="button"
-            :disabled="!canSubmitEmployeePortalClose || employeePortalCloseSubmitting"
-            @click="submitEmployeePortalClose"
-            class="rounded-lg bg-red-600 px-5 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+            :disabled="assignmentSaving"
+            @click="saveAssignments"
+            class="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {{ employeePortalCloseSubmitting ? 'Applying…' : employeePortalCloseMode === 'NOW' ? 'Close now' : 'Schedule closing' }}
+            {{ assignmentSaving ? 'Saving…' : 'Save Assignments' }}
           </button>
         </div>
       </div>
@@ -1188,7 +1092,14 @@ import {
   PDR_STATUS_GROUP_OPTIONS,
   resolveStatusFilter,
 } from '../../utils/pdrStatusEngine'
-import { isAssignedDirector as pdrIsAssignedDirector, resolvePdrListLayout } from '../../utils/pdrRole'
+import {
+  isAssignedDirector as pdrIsAssignedDirector,
+  resolvePdrListLayout,
+  isPdrHR,
+  isPdrAdmin,
+  isPdrHRorAdmin,
+} from '../../utils/pdrRole'
+import { PdrService, type AssignableReviewer } from '../../services/pdrService'
 import type { PdrRecord } from '../../types/pdrTypes'
 import Swal from 'sweetalert2'
 import { useDepartmentManagementStore } from '@/stores/departmentManagment.ts'
@@ -1211,13 +1122,108 @@ const selectedDepartment = ref('')
 const selectedCompany = ref('')
 const activeSection = ref<'mine' | 'team' | 'all'>('mine') // Active section for HR users
 const statusFilterOptions = PDR_STATUS_GROUP_OPTIONS
-const selectedPdrIds = ref<number[]>([])
-const employeePortalCloseModalOpen = ref(false)
-const employeePortalCloseMode = ref<'NOW' | 'SCHEDULED'>('NOW')
-const employeePortalScheduledAt = ref('')
-const employeePortalCloseSubmitting = ref(false)
-const portalClock = ref(Date.now())
-let portalClockTimer: ReturnType<typeof setInterval> | undefined
+
+// Assignment editor modal state (HR / Admin / SuperAdmin)
+const assignmentModal = ref<{ open: boolean; pdr: PdrRecord | null }>({ open: false, pdr: null })
+const assignmentForm = ref<{ linemanagerId: string; directorId: string }>({
+  linemanagerId: '',
+  directorId: '',
+})
+const assignmentSaving = ref(false)
+const assignableReviewerPool = ref<{
+  lineManagers: AssignableReviewer[]
+  managingPartners: AssignableReviewer[]
+}>({ lineManagers: [], managingPartners: [] })
+const assignableReviewersLoaded = ref(false)
+
+const assignableLineManagers = computed<AssignableReviewer[]>(() => {
+  const pdr = assignmentModal.value.pdr
+  const targetUserId = pdr?.userId
+  const list = assignableReviewerPool.value.lineManagers.filter((u) => u.id !== targetUserId)
+  if (pdr?.linemanager_id && !list.some((u) => u.id === pdr.linemanager_id)) {
+    return [
+      {
+        id: pdr.linemanager_id,
+        firstName: pdr.linemanager?.firstName || 'Current',
+        lastName: pdr.linemanager?.lastName || 'Line Manager',
+        officialEmail: pdr.linemanager?.officialEmail,
+      },
+      ...list,
+    ]
+  }
+  return list
+})
+
+const assignableManagingPartners = computed<AssignableReviewer[]>(() => {
+  const pdr = assignmentModal.value.pdr
+  const targetUserId = pdr?.userId
+  const list = assignableReviewerPool.value.managingPartners.filter((u) => u.id !== targetUserId)
+  if (pdr?.director_id && !list.some((u) => u.id === pdr.director_id)) {
+    return [
+      {
+        id: pdr.director_id,
+        firstName: pdr.director?.firstName || 'Current',
+        lastName: pdr.director?.lastName || 'Managing Partner',
+        officialEmail: pdr.director?.officialEmail,
+      },
+      ...list,
+    ]
+  }
+  return list
+})
+
+async function ensureAssignableUsersLoaded() {
+  if (assignableReviewersLoaded.value) return
+  try {
+    const res = await PdrService.getAssignableReviewers()
+    if (res?.success && res.data) {
+      assignableReviewerPool.value = {
+        lineManagers: res.data.lineManagers || [],
+        managingPartners: res.data.managingPartners || [],
+      }
+      assignableReviewersLoaded.value = true
+    }
+  } catch (err) {
+    console.error('Failed to load assignable reviewers:', err)
+  }
+}
+
+async function openAssignmentModal(pdr: PdrRecord) {
+  assignmentModal.value = { open: true, pdr }
+  assignmentForm.value = {
+    linemanagerId: pdr.linemanager_id || '',
+    directorId: pdr.director_id || '',
+  }
+  await ensureAssignableUsersLoaded()
+}
+
+async function saveAssignments() {
+  if (!assignmentModal.value.pdr) return
+  assignmentSaving.value = true
+  try {
+    await pdrStore.updatePdrAssignments(assignmentModal.value.pdr.id, {
+      linemanagerId: assignmentForm.value.linemanagerId || null,
+      directorId: assignmentForm.value.directorId || null,
+    })
+    assignmentModal.value.open = false
+    await Swal.fire({
+      icon: 'success',
+      title: 'Saved',
+      text: 'Line Manager / Managing Partner updated for this PDR.',
+      timer: 2000,
+      confirmButtonColor: '#4F46E5',
+    })
+  } catch (err: any) {
+    await Swal.fire({
+      icon: 'error',
+      title: 'Error',
+      text: err?.response?.data?.message || err?.message || 'Failed to update assignments.',
+      confirmButtonColor: '#4F46E5',
+    })
+  } finally {
+    assignmentSaving.value = false
+  }
+}
 
 const pdrs = computed(() => pdrStore.records)
 const isLoading = computed(() => pdrStore.loading)
@@ -1225,11 +1231,12 @@ const error = computed(() => pdrStore.error)
 const pagination = computed(() => pdrStore.pagination)
 
 const isLineManager = computed(() => authStore.currentUser?.userRank === 'LINE_MANAGER')
+const isHR = computed(() => isPdrHR(authStore.currentUser))
+const isAdmin = computed(() => isPdrAdmin(authStore.currentUser))
+const isHROrAdmin = computed(() => isPdrHRorAdmin(authStore.currentUser))
 const isHRLineManager = computed(
-  () => authStore.isHR && authStore.currentUser?.userRank === 'LINE_MANAGER',
+  () => isHR.value && authStore.currentUser?.userRank === 'LINE_MANAGER',
 )
-const isHR = computed(() => authStore.isHR) // HR role only (not ADMIN)
-const isAdmin = computed(() => authStore.isAdmin) // ADMIN role
 const isDirector = computed(() => authStore.currentUser?.userRank === 'DIRECTOR')
 
 /**
@@ -1253,9 +1260,7 @@ const listLayout = computed(() =>
 )
 const showLineManagerLayout = computed(() => listLayout.value === 'lineManager')
 const showDirectorLayout = computed(() => listLayout.value === 'director')
-const canUsePdrManagementFilters = computed(
-  () => authStore.isHR || authStore.isAdmin || authStore.isSuperAdmin,
-)
+const canUsePdrManagementFilters = computed(() => isHROrAdmin.value)
 
 
 // activeSection.value correctly becomes 'all' (or whatever was saved)
@@ -1273,16 +1278,23 @@ const pdrBlockedUsers: Record<string, boolean> = {
 // Uses sessionStorage (auto-cleared on tab close). Scoped to userId so a
 // different user logging in on the same tab never sees stale filters.
 const FILTER_KEY = 'pdr-filter-state'
+const cycleExplicit = ref(false)
+
+function onCycleSelectChange() {
+  cycleExplicit.value = true
+  saveFilters()
+}
 
 function saveFilters() {
   sessionStorage.setItem(FILTER_KEY, JSON.stringify({
-    uid:        authStore.currentUser?.id,
-    search:     searchQuery.value,
-    cycle:      selectedCycle.value,
-    status:     selectedStatus.value,
-    department: selectedDepartment.value,
-    company: selectedCompany.value,
-    section:    activeSection.value,
+    uid:           authStore.currentUser?.id,
+    search:        searchQuery.value,
+    cycle:         selectedCycle.value,
+    cycleExplicit: cycleExplicit.value,
+    status:        selectedStatus.value,
+    department:    selectedDepartment.value,
+    company:       selectedCompany.value,
+    section:       activeSection.value,
   }))
 }
 
@@ -1291,7 +1303,7 @@ function restoreFilters() {
   if (!raw) return
   try {
     const stored = JSON.parse(raw) as {
-      uid?: string; search?: string; cycle?: string
+      uid?: string; search?: string; cycle?: string; cycleExplicit?: boolean
       status?: string; department?: string; company?: string; section?: string
     }
     if (stored.uid !== authStore.currentUser?.id) {
@@ -1299,7 +1311,10 @@ function restoreFilters() {
       return
     }
     searchQuery.value     = stored.search     ?? ''
-    selectedCycle.value   = stored.cycle      ?? ''
+    if (stored.cycleExplicit === true) {
+      selectedCycle.value = stored.cycle ?? ''
+      cycleExplicit.value = true
+    }
     selectedStatus.value  = stored.status     ?? ''
     selectedDepartment.value = stored.department ?? ''
     selectedCompany.value = stored.company ?? ''
@@ -1311,18 +1326,26 @@ function restoreFilters() {
 
 function clearFilters() {
   searchQuery.value        = ''
-  selectedCycle.value      = ''
+  selectedCycle.value      = cycles.value[0] || ''
+  cycleExplicit.value      = false
   selectedStatus.value     = ''
   selectedDepartment.value = ''
-  selectedCompany.value = ''
+  selectedCompany.value    = ''
   saveFilters()
   refetchWithFilters(1)
 }
 
-const activeFilterCount = computed(() =>
-  [searchQuery.value, selectedCycle.value, selectedStatus.value, selectedDepartment.value, selectedCompany.value]
-    .filter(Boolean).length
-)
+const activeFilterCount = computed(() => {
+  const defaultCycle = cycles.value[0] || ''
+  const hasNonDefaultCycle = defaultCycle ? selectedCycle.value !== defaultCycle : Boolean(selectedCycle.value)
+  return [
+    searchQuery.value,
+    hasNonDefaultCycle ? 'cycle' : '',
+    selectedStatus.value,
+    selectedDepartment.value,
+    selectedCompany.value,
+  ].filter(Boolean).length
+})
 
 // Auto-save whenever anything changes
 watch([searchQuery, selectedCycle, selectedStatus, selectedDepartment, selectedCompany, activeSection], saveFilters)
@@ -1351,7 +1374,7 @@ const pageTitle = computed(() => {
 
 const pageSubtitle = computed(() => {
   if (isAdmin.value) {
-    return 'View all employee performance reviews (read-only)'
+    return 'Manage and review all employee performance reviews'
   }
   if (isHR.value) {
     if (activeSection.value === 'mine') return '(My PDRs)'
@@ -1363,9 +1386,7 @@ const pageSubtitle = computed(() => {
   return 'Performance Development Review - Track your progress'
 })
 
-const showOverallSummary = computed(
-  () => authStore.isHR || authStore.isAdmin || authStore.isSuperAdmin,
-)
+const showOverallSummary = computed(() => isHROrAdmin.value)
 
 const summary = computed(() => pdrStore.summary)
 const totalPdrs = computed(() => summary.value?.total ?? 0)
@@ -1374,8 +1395,23 @@ const pendingPdrs = computed(() => summary.value?.pending ?? 0)
 const inProgressPdrs = computed(() => summary.value?.inProgress ?? 0)
 
 const cycles = computed(() => {
-  const uniqueCycles = [...new Set(pdrs.value.map((pdr) => pdr.pdr_cycle).filter(Boolean))]
-  return uniqueCycles as string[]
+  const ordered: string[] = []
+  const seen = new Set<string>()
+  // Primary source: backend PDR cycles (already ordered latest/active first)
+  for (const c of pdrStore.cycles) {
+    if (c.name && !seen.has(c.name)) {
+      seen.add(c.name)
+      ordered.push(c.name)
+    }
+  }
+  // Fallback: any legacy cycle names present on loaded PDRs
+  for (const pdr of pdrs.value) {
+    if (pdr.pdr_cycle && !seen.has(pdr.pdr_cycle)) {
+      seen.add(pdr.pdr_cycle)
+      ordered.push(pdr.pdr_cycle)
+    }
+  }
+  return ordered
 })
 
 const companyDepartments = computed(() =>
@@ -1428,119 +1464,8 @@ const filteredPdrs = computed(() => {
   })
 })
 
-const selectableVisiblePdrIds = computed(() =>
-  filteredPdrs.value.filter((pdr) => !pdr.isCompleted).map((pdr) => pdr.id),
-)
-const allVisiblePdrsSelected = computed(
-  () =>
-    selectableVisiblePdrIds.value.length > 0 &&
-    selectableVisiblePdrIds.value.every((id) => selectedPdrIds.value.includes(id)),
-)
-const someVisiblePdrsSelected = computed(
-  () =>
-    !allVisiblePdrsSelected.value &&
-    selectableVisiblePdrIds.value.some((id) => selectedPdrIds.value.includes(id)),
-)
-const employeePortalNotices = computed(() =>
-  pdrs.value.filter(
-    (pdr) =>
-      pdr.userId === authStore.currentUser?.id && Boolean(pdr.employeePortalClosesAt),
-  ),
-)
-const minimumScheduledCloseTime = computed(
-  () => toLocalDatetimeInput(new Date(portalClock.value + 60_000).toISOString()) || '',
-)
-const canSubmitEmployeePortalClose = computed(() => {
-  if (selectedPdrIds.value.length === 0) return false
-  if (employeePortalCloseMode.value === 'NOW') return true
-  if (!employeePortalScheduledAt.value) return false
-  return new Date(employeePortalScheduledAt.value).getTime() > portalClock.value
-})
-
-function toggleAllVisiblePdrs(event: Event) {
-  const checked = (event.target as HTMLInputElement).checked
-  const visibleIds = new Set(selectableVisiblePdrIds.value)
-  const idsOutsideView = selectedPdrIds.value.filter((id) => !visibleIds.has(id))
-  selectedPdrIds.value = checked
-    ? [...idsOutsideView, ...selectableVisiblePdrIds.value]
-    : idsOutsideView
-}
-
-function openEmployeePortalCloseModal() {
-  if (selectedPdrIds.value.length === 0) return
-  employeePortalCloseMode.value = 'NOW'
-  employeePortalScheduledAt.value =
-    toLocalDatetimeInput(new Date(Date.now() + 60 * 60 * 1000).toISOString()) || ''
-  employeePortalCloseModalOpen.value = true
-}
-
-async function submitEmployeePortalClose() {
-  if (!canSubmitEmployeePortalClose.value) return
-  employeePortalCloseSubmitting.value = true
-  try {
-    const result = await pdrStore.bulkCloseEmployeePortal({
-      pdrIds: selectedPdrIds.value,
-      closeMode: employeePortalCloseMode.value,
-      ...(employeePortalCloseMode.value === 'SCHEDULED' && {
-        closesAt: new Date(employeePortalScheduledAt.value).toISOString(),
-      }),
-    })
-
-    employeePortalCloseModalOpen.value = false
-    selectedPdrIds.value = []
-    await refetchWithFilters(pagination.value.currentPage)
-    await Swal.fire({
-      icon: 'success',
-      title: employeePortalCloseMode.value === 'NOW' ? 'Employee access closed' : 'Closing scheduled',
-      text: `${result.updatedCount} PDR(s) updated and ${result.emailQueuedCount} employee email(s) queued.${result.skippedIds.length ? ` ${result.skippedIds.length} completed or missing PDR(s) were skipped.` : ''}`,
-      confirmButtonColor: '#4F46E5',
-    })
-  } catch (err: any) {
-    await Swal.fire({
-      icon: 'error',
-      title: 'Unable to close PDR access',
-      text: err.response?.data?.message || err.message || 'Please try again.',
-      confirmButtonColor: '#4F46E5',
-    })
-  } finally {
-    employeePortalCloseSubmitting.value = false
-  }
-}
-
-function isEmployeePortalClosed(pdr: PdrRecord): boolean {
-  if (!pdr.employeePortalClosesAt) return false
-  const closesAt = new Date(pdr.employeePortalClosesAt).getTime()
-  return !Number.isNaN(closesAt) && portalClock.value >= closesAt
-}
-
-function formatPortalCountdown(pdr: PdrRecord): string {
-  if (!pdr.employeePortalClosesAt) return ''
-  let seconds = Math.max(
-    0,
-    Math.floor((new Date(pdr.employeePortalClosesAt).getTime() - portalClock.value) / 1000),
-  )
-  if (seconds <= 0) return 'CLOSED'
-
-  const days = Math.floor(seconds / 86_400)
-  seconds %= 86_400
-  const hours = Math.floor(seconds / 3_600)
-  seconds %= 3_600
-  const minutes = Math.floor(seconds / 60)
-  const remainingSeconds = seconds % 60
-  return [days ? `${days}d` : '', `${String(hours).padStart(2, '0')}h`, `${String(minutes).padStart(2, '0')}m`, `${String(remainingSeconds).padStart(2, '0')}s`]
-    .filter(Boolean)
-    .join(' ')
-}
-
-function formatPortalAccessStatus(pdr: PdrRecord): string {
-  return isEmployeePortalClosed(pdr)
-    ? 'Employee access closed'
-    : `Closes in ${formatPortalCountdown(pdr)}`
-}
-
-// Apply filters to separated PDR lists for LINE_MANAGER
+// Apply filters to separated PDR lists for Line Manager / multi-responsibility layout
 const filteredOwnPdrs = computed(() => {
-  if (!isLineManager.value) return []
   return ownPdrs.value.filter((pdr) => {
     const matchesSearch =
       !searchQuery.value ||
@@ -1552,14 +1477,13 @@ const filteredOwnPdrs = computed(() => {
     const matchesCycle = !selectedCycle.value || pdr.pdr_cycle === selectedCycle.value
 
     const statusGroup = resolveStatusFilter(selectedStatus.value)
-const matchesStatus = !statusGroup || statusGroup.includes(pdr.overallStatus as PdrOverallStatus)
+    const matchesStatus = !statusGroup || statusGroup.includes(pdr.overallStatus as PdrOverallStatus)
 
     return matchesSearch && matchesCycle && matchesStatus
   })
 })
 
 const filteredSubordinatePdrs = computed(() => {
-  if (!isLineManager.value) return []
   return subordinatePdrs.value.filter((pdr) => {
     const matchesSearch =
       !searchQuery.value ||
@@ -1571,7 +1495,8 @@ const filteredSubordinatePdrs = computed(() => {
         .includes(searchQuery.value.toLowerCase())
 
     const matchesCycle = !selectedCycle.value || pdr.pdr_cycle === selectedCycle.value
-    const matchesStatus = !selectedStatus.value || pdr.overallStatus === selectedStatus.value
+    const statusGroup = resolveStatusFilter(selectedStatus.value)
+    const matchesStatus = !statusGroup || statusGroup.includes(pdr.overallStatus as PdrOverallStatus)
 
     return matchesSearch && matchesCycle && matchesStatus
   })
@@ -1795,7 +1720,8 @@ const getCurrentUserPhase = (pdr: PdrRecord): PdrPhaseKey | null => {
   const isAssignedManager = pdr.linemanager_id === user.id
   // Assignment-scoped (shared rule with the backend — utils/pdrRole.ts)
   const isAssignedDirector = pdrIsAssignedDirector(pdr, user.id)
-  const isHR = authStore.isHR
+  const userIsHROrAdmin = isHROrAdmin.value
+  const userIsAdmin = isAdmin.value
 
   if (
     isOwner &&
@@ -1804,7 +1730,7 @@ const getCurrentUserPhase = (pdr: PdrRecord): PdrPhaseKey | null => {
     return 'employeeAccess'
   }
 
-  if (isHR && ['EMPLOYEE_SUBMITTED_TO_HR', 'HR_REVIEWING_EMPLOYEE'].includes(status)) {
+  if (userIsHROrAdmin && ['EMPLOYEE_SUBMITTED_TO_HR', 'HR_REVIEWING_EMPLOYEE'].includes(status)) {
     return 'hrEmployeeApproval'
   }
 
@@ -1821,17 +1747,23 @@ const getCurrentUserPhase = (pdr: PdrRecord): PdrPhaseKey | null => {
     return 'managerAccess'
   }
 
-  if (isHR && ['MANAGER_SUBMITTED_TO_HR', 'HR_REVIEWING_MANAGER'].includes(status)) {
+  if (
+    userIsHROrAdmin &&
+    ['MANAGER_SUBMITTED_TO_HR', 'HR_REVIEWING_MANAGER', 'EMPLOYEE_DISAGREED'].includes(status)
+  ) {
     return 'hrManagerApproval'
   }
 
-  if (isAssignedDirector && ['HR_APPROVED_MANAGER', 'DIRECTOR_REVIEWING'].includes(status)) {
+  if (
+    (isAssignedDirector || userIsAdmin) &&
+    ['HR_APPROVED_MANAGER', 'EMPLOYEE_ACKNOWLEDGED', 'DIRECTOR_REVIEWING'].includes(status)
+  ) {
     return 'directorReview'
   }
 
   if (
     isOwner &&
-    ['DIRECTOR_REVIEWED', 'EMPLOYEE_ACKNOWLEDGING', 'EMPLOYEE_ACKNOWLEDGED'].includes(status)
+    ['DIRECTOR_REVIEWED', 'EMPLOYEE_ACKNOWLEDGING'].includes(status)
   ) {
     return 'employeeAcknowledgement'
   }
@@ -1897,17 +1829,6 @@ const showRestrictionModal = async (
 }
 
 const openPdrIfAllowed = async (pdr: PdrRecord) => {
-  const isOwner = pdr.userId === authStore.currentUser?.id
-  if (isOwner && isEmployeePortalClosed(pdr)) {
-    await Swal.fire({
-      icon: 'info',
-      title: 'Employee PDR access is closed',
-      text: `HR closed your employee access on ${formatDate(pdr.employeePortalClosesAt || '')}. The PDR remains available as read-only from a direct link.`,
-      confirmButtonColor: '#4F46E5',
-    })
-    return
-  }
-
   const restriction = getRestrictionInfo(pdr)
   if (restriction) {
     await showRestrictionModal(pdr, restriction)
@@ -1926,9 +1847,6 @@ const editPdr = async (pdr: PdrRecord) => {
 }
 
 const canEdit = (pdr: PdrRecord) => {
-  if (pdr.userId === authStore.currentUser?.id && isEmployeePortalClosed(pdr)) {
-    return false
-  }
   const permissions = getPdrPermissions(
     pdr.overallStatus as PdrOverallStatus,
     authStore.currentUser?.role || 'EMPLOYEE',
@@ -2053,8 +1971,11 @@ const fetchSectionPdrs = async (section: 'mine' | 'team' | 'all') => {
   await refetchWithFilters(1)
 }
 
+const isInitialMountLoading = ref(true)
+
 // Watch for filter changes and refetch from page 1
 watch([selectedCycle, selectedStatus, selectedDepartment, selectedCompany], () => {
+  if (isInitialMountLoading.value) return
   refetchWithFilters(1)
 })
 watch(selectedCompany, () => {
@@ -2176,28 +2097,32 @@ const filters = {
 
 
 onMounted(async () => {
-  portalClockTimer = setInterval(() => {
-    portalClock.value = Date.now()
-  }, 1000)
+  try {
+    // Load all PDR cycles for every role so the Cycle dropdown stays complete
+    // and defaults to the latest cycle when the user hasn't picked one yet.
+    const loaders: Promise<unknown>[] = [pdrStore.fetchPdrCycles().catch(() => [])]
+    if (canUsePdrManagementFilters.value) {
+      loaders.push(
+        departmentStore.fetchDepartments(filters),
+        companyStore.fetchCompanies({ limit: -1, isActive: 'true' }),
+      )
+    }
+    await Promise.all(loaders)
 
-  // Company management endpoints are HR/Admin-only. Employee, line-manager,
-  // and director portals must not call them while loading their own PDR view.
-  if (canUsePdrManagementFilters.value) {
-    await Promise.all([
-      departmentStore.fetchDepartments(filters),
-      companyStore.fetchCompanies({ limit: -1, isActive: 'true' }),
-    ])
+    if (!cycleExplicit.value && cycles.value.length > 0) {
+      selectedCycle.value = cycles.value[0]
+    }
+  } finally {
+    isInitialMountLoading.value = false
   }
+
   if (isHR.value) {
     fetchSectionPdrs(activeSection.value)
-  } else if (isAdmin.value || authStore.isSuperAdmin) {
-    refetchWithFilters(1)
   } else {
-    pdrStore.fetchPdrs()
+    refetchWithFilters(1)
   }
 })
 
 onUnmounted(() => {
-  if (portalClockTimer) clearInterval(portalClockTimer)
 })
 </script>
