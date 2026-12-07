@@ -29,8 +29,6 @@ coverage
 *.tsbuildinfo
 .vercel
 config.bat
-.env
-.env.*
 !.env.example
 .tmp/
 frontend-build.tar.gz

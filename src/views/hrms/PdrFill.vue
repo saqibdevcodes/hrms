@@ -1,5 +1,5 @@
 <template>
-  <component :is="authStore.isHR || authStore.isAdmin ? AdminLayout : UserLayout">
+  <component :is="isHROrAdmin ? AdminLayout : UserLayout">
     <div class="mx-auto px-4 py-4 space-y-4 animate-fade-in">
       <!-- Header Section -->
       <div
@@ -105,28 +105,6 @@
 
       <!-- Main Content -->
       <template v-else-if="pdr">
-        <div
-          v-if="employeePortalClosureNotice"
-          class="rounded-sm border p-4 shadow-sm"
-          :class="employeePortalClosed
-            ? 'border-red-200 bg-red-50 dark:border-red-900/50 dark:bg-red-950/20'
-            : 'border-amber-200 bg-amber-50 dark:border-amber-900/50 dark:bg-amber-950/20'"
-        >
-          <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h3 class="text-sm font-bold" :class="employeePortalClosed ? 'text-red-900 dark:text-red-300' : 'text-amber-900 dark:text-amber-300'">
-                {{ employeePortalClosureNotice.title }}
-              </h3>
-              <p class="mt-0.5 text-xs font-medium text-gray-700 dark:text-gray-300">
-                {{ employeePortalClosureNotice.message }}
-              </p>
-            </div>
-            <span class="font-mono text-sm font-bold" :class="employeePortalClosed ? 'text-red-700 dark:text-red-300' : 'text-amber-700 dark:text-amber-300'">
-              {{ employeePortalClosureNotice.countdown }}
-            </span>
-          </div>
-        </div>
-
         <div
           v-if="phaseRestrictionNotice || autoTransitionWarning"
           class="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/50 rounded-sm p-4 shadow-sm"
@@ -471,36 +449,53 @@
               </div>
               <div>
                 <h3 class="text-sm font-bold text-gray-900 dark:text-white">
-                  Director Evaluation Complete — Acknowledgment Required
+                  {{
+                    pdr.overallStatus === 'DIRECTOR_REVIEWED'
+                      ? 'Director Evaluation Complete — Acknowledgment Required'
+                      : 'Manager Assessment Ready — Acknowledgment Required'
+                  }}
                 </h3>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-                  The executive stage has concluded. Please review totals and provide digital
-                  acknowledgment to finalize this tracking cycle.
+                  {{
+                    pdr.overallStatus === 'DIRECTOR_REVIEWED'
+                      ? 'The executive stage has concluded. Please review totals and provide digital acknowledgment to finalize this tracking cycle.'
+                      : 'Please review the manager assessment. You may acknowledge it or formally disagree to return it through HR for manager revision.'
+                  }}
                 </p>
               </div>
             </div>
-            <button
-              @click="handleAcknowledgementAction"
-              :disabled="acknowledging || employeePortalClosed || isPhaseRestricted('employeeAcknowledgement')"
-              class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold text-xs rounded-sm shadow-sm transition-all disabled:opacity-50 flex-shrink-0"
-            >
-              <svg
-                v-if="acknowledging"
-                class="w-3.5 h-3.5 animate-spin"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="3"
-                viewBox="0 0 24 24"
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <button
+                v-if="canDisagreeAsEmployee"
+                @click="handleDisagreeAction"
+                :disabled="acknowledging || isPhaseRestricted('employeeAcknowledgement')"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-semibold text-xs rounded-sm shadow-sm transition-all disabled:opacity-50"
               >
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"></circle>
-                <path
-                  class="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                ></path>
-              </svg>
-              <span>{{ acknowledging ? 'Processing...' : 'Sign Acknowledgment' }}</span>
-            </button>
+                <span>Disagree & Request Revision</span>
+              </button>
+              <button
+                @click="handleAcknowledgementAction"
+                :disabled="acknowledging || isPhaseRestricted('employeeAcknowledgement')"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold text-xs rounded-sm shadow-sm transition-all disabled:opacity-50"
+              >
+                <svg
+                  v-if="acknowledging"
+                  class="w-3.5 h-3.5 animate-spin"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  viewBox="0 0 24 24"
+                >
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"></circle>
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                  ></path>
+                </svg>
+                <span>{{ acknowledging ? 'Processing...' : 'Sign Acknowledgment' }}</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -733,7 +728,13 @@ import PDRSummaryCard from '../../components/pdr/PDRSummaryCard.vue'
 import ManagerRecommendations from '../../components/pdr/ManagerRecommendations.vue'
 import DirectorOverallComment from '../../components/pdr/DirectorOverallComment.vue'
 import Swal from 'sweetalert2'
-import { isAssignedLineManager, isAssignedDirector } from '../../utils/pdrRole'
+import {
+  isAssignedLineManager,
+  isAssignedDirector,
+  isPdrHR,
+  isPdrAdmin,
+  isPdrHRorAdmin,
+} from '../../utils/pdrRole'
 
 const router = useRouter()
 const route = useRoute()
@@ -786,8 +787,6 @@ const pdr = computed(() => pdrStore.selected)
 const loading = computed(() => pdrStore.loading)
 const error = computed(() => pdrStore.error)
 const autoTransitionWarning = ref('')
-const employeePortalClock = ref(Date.now())
-let employeePortalClockTimer: ReturnType<typeof setInterval> | undefined
 
 type PdrPhaseKey =
   | 'employeeAccess'
@@ -847,10 +846,10 @@ const statusPhaseMap: Partial<Record<string, PdrPhaseKey>> = {
   MANAGER_SUBMITTED_TO_HR: 'hrManagerApproval',
   HR_REVIEWING_MANAGER: 'hrManagerApproval',
   HR_APPROVED_MANAGER: 'directorReview',
+  EMPLOYEE_ACKNOWLEDGED: 'directorReview',
   DIRECTOR_REVIEWING: 'directorReview',
   DIRECTOR_REVIEWED: 'employeeAcknowledgement',
   EMPLOYEE_ACKNOWLEDGING: 'employeeAcknowledgement',
-  EMPLOYEE_ACKNOWLEDGED: 'employeeAcknowledgement',
 }
 
 const phaseForCurrentStatus = computed(() => {
@@ -887,7 +886,7 @@ const currentUserRestrictedPhase = computed<PdrPhaseKey | null>(() => {
   }
 
   if (
-    isHR.value &&
+    isHROrAdmin.value &&
     ['EMPLOYEE_SUBMITTED_TO_HR', 'HR_REVIEWING_EMPLOYEE'].includes(status)
   ) {
     return 'hrEmployeeApproval'
@@ -906,17 +905,23 @@ const currentUserRestrictedPhase = computed<PdrPhaseKey | null>(() => {
     return 'managerAccess'
   }
 
-  if (isHR.value && ['MANAGER_SUBMITTED_TO_HR', 'HR_REVIEWING_MANAGER'].includes(status)) {
+  if (
+    isHROrAdmin.value &&
+    ['MANAGER_SUBMITTED_TO_HR', 'HR_REVIEWING_MANAGER', 'EMPLOYEE_DISAGREED'].includes(status)
+  ) {
     return 'hrManagerApproval'
   }
 
-  if (isDirector.value && ['HR_APPROVED_MANAGER', 'DIRECTOR_REVIEWING'].includes(status)) {
+  if (
+    (isDirector.value || isAdmin.value) &&
+    ['HR_APPROVED_MANAGER', 'EMPLOYEE_ACKNOWLEDGED', 'DIRECTOR_REVIEWING'].includes(status)
+  ) {
     return 'directorReview'
   }
 
   if (
     isEmployee.value &&
-    ['DIRECTOR_REVIEWED', 'EMPLOYEE_ACKNOWLEDGING', 'EMPLOYEE_ACKNOWLEDGED'].includes(status)
+    ['DIRECTOR_REVIEWED', 'EMPLOYEE_ACKNOWLEDGING'].includes(status)
   ) {
     return 'employeeAcknowledgement'
   }
@@ -957,52 +962,8 @@ const isEmployee = computed(() => {
   return pdr.value && authStore.currentUser && pdr.value.userId === authStore.currentUser.id
 })
 
-const employeePortalClosed = computed(() => {
-  if (!pdr.value?.employeePortalClosesAt || !isEmployee.value) return false
-  const closesAt = new Date(pdr.value.employeePortalClosesAt).getTime()
-  return !Number.isNaN(closesAt) && employeePortalClock.value >= closesAt
-})
-
-function formatEmployeePortalCountdown(closesAtValue: string): string {
-  let seconds = Math.max(
-    0,
-    Math.floor((new Date(closesAtValue).getTime() - employeePortalClock.value) / 1000),
-  )
-  if (seconds <= 0) return 'CLOSED'
-
-  const days = Math.floor(seconds / 86_400)
-  seconds %= 86_400
-  const hours = Math.floor(seconds / 3_600)
-  seconds %= 3_600
-  const minutes = Math.floor(seconds / 60)
-  const remainingSeconds = seconds % 60
-  return [days ? `${days}d` : '', `${String(hours).padStart(2, '0')}h`, `${String(minutes).padStart(2, '0')}m`, `${String(remainingSeconds).padStart(2, '0')}s`]
-    .filter(Boolean)
-    .join(' ')
-}
-
-const employeePortalClosureNotice = computed(() => {
-  const closesAtValue = pdr.value?.employeePortalClosesAt
-  if (!closesAtValue || !isEmployee.value) return null
-
-  if (employeePortalClosed.value) {
-    return {
-      title: 'Employee PDR access closed',
-      message: `HR closed employee changes and submissions on ${formatDate(closesAtValue)}. You can still view this PDR as read-only.`,
-      countdown: 'CLOSED',
-    }
-  }
-
-  return {
-    title: 'Employee PDR access closing soon',
-    message: `Complete and submit your employee actions before ${formatDate(closesAtValue)}.`,
-    countdown: formatEmployeePortalCountdown(closesAtValue),
-  }
-})
-
 // PDR-assignment-scoped responsibilities (shared rule with the backend and
-// the listing page — see utils/pdrRole.ts). A global DIRECTOR rank must NOT
-// activate director controls on a PDR that is not assigned to this user.
+// the listing page — see utils/pdrRole.ts).
 const isLineManager = computed(() => {
   return isAssignedLineManager(pdr.value, authStore.currentUser?.id)
 })
@@ -1011,43 +972,46 @@ const isDirector = computed(() => {
   return isAssignedDirector(pdr.value, authStore.currentUser?.id)
 })
 
-/**
- * The director role the user is ACTING in right now. When the same person
- * holds both assignments on one PDR (linemanager_id === director_id), the
- * state machine makes the phases disjoint — while a manager phase is this
- * user's active edit phase, director actions stay suppressed so exactly one
- * role's UI/actions are live at a time (employee → line manager → director).
- */
-const isActingAsDirector = computed(() => {
-  return isDirector.value && !(isLineManager.value && canEditAsManager.value)
-})
+const isHR = computed(() => isPdrHR(authStore.currentUser))
+const isAdmin = computed(() => isPdrAdmin(authStore.currentUser))
+const isHROrAdmin = computed(() => isPdrHRorAdmin(authStore.currentUser))
 
-const isHROrAdmin = computed(() => authStore.isHR || authStore.isAdmin)
-const isHR = computed(() => authStore.isHR) // HR role only (not ADMIN)
-const isAdmin = computed(() => authStore.isAdmin) // ADMIN role
-const isDirectorLevelAdmin = computed(
-  () => isAdmin.value && authStore.currentUser?.userRank === 'DIRECTOR',
+const isDirectorStage = computed(() =>
+  ['HR_APPROVED_MANAGER', 'EMPLOYEE_ACKNOWLEDGED', 'DIRECTOR_REVIEWING'].includes(
+    pdr.value?.overallStatus || '',
+  ),
 )
 
-const canEditAsEmployee = computed(() => {
-  if (!pdr.value || isAdmin.value) return false // ADMIN cannot edit
-  if (!isEmployee.value) return false
-  if (employeePortalClosed.value) return false
+/**
+ * Active director role: true only during director review stages for the assigned
+ * Director/Managing Partner (or Admin/SuperAdmin override). Never overlaps with
+ * the manager phase when one person holds both assignments on the same PDR.
+ */
+const isActingAsDirector = computed(() => {
+  return (
+    (isDirector.value || isAdmin.value) &&
+    isDirectorStage.value &&
+    !(isLineManager.value && canEditAsManager.value)
+  )
+})
 
-  // HR viewing their own PDR can edit as employee, regular employees can edit as employee
+const canEditAsEmployee = computed(() => {
+  if (!pdr.value) return false
+  if (!isEmployee.value) return false
+
   const editableStatuses = ['CREATED_BY_HR', 'EMPLOYEE_PENDING', 'HR_REVERTED_TO_EMPLOYEE']
   return editableStatuses.includes(pdr.value.overallStatus) && !isPhaseRestricted('employeeAccess')
 })
 
 const canEditAsManager = computed(() => {
-  if (!pdr.value || isAdmin.value) return false // ADMIN cannot edit
+  if (!pdr.value) return false
   if (!isLineManager.value) return false
 
-  // HR with LINE_MANAGER rank viewing subordinate PDR can edit as manager, regular managers can edit as manager
   const editableStatuses = [
     'HR_APPROVED_EMPLOYEE',
     'MANAGER_PENDING',
     'HR_REVERTED_TO_MANAGER',
+    'EMPLOYEE_REVERT_TO_MANAGER',
     'MANAGER_REVISING',
   ]
   return editableStatuses.includes(pdr.value.overallStatus) && !isPhaseRestricted('managerAccess')
@@ -1055,8 +1019,7 @@ const canEditAsManager = computed(() => {
 
 const canEditAsDirector = computed(() => {
   if (!pdr.value) return false
-  if (isAdmin.value && !isDirectorLevelAdmin.value) return false // Only director-level admins can edit
-  if (!isDirector.value) return false
+  if (!isDirector.value && !isAdmin.value) return false
 
   const editableStatuses = ['DIRECTOR_REVIEWING']
   return editableStatuses.includes(pdr.value.overallStatus) && !isPhaseRestricted('directorReview')
@@ -1297,9 +1260,15 @@ const canShowAcknowledgementCard = computed(() => {
   return acknowledgementStatuses.includes(pdr.value.overallStatus)
 })
 
-// HR Action Permissions (HR only, not ADMIN)
+// D7: Employee can ONLY disagree after manager's filling (EMPLOYEE_ACKNOWLEDGING),
+// never after Director review (DIRECTOR_REVIEWED).
+const canDisagreeAsEmployee = computed(() => {
+  return Boolean(pdr.value && isEmployee.value && pdr.value.overallStatus === 'EMPLOYEE_ACKNOWLEDGING')
+})
+
+// HR / Admin / SuperAdmin Action Permissions (D2, D3, D4, D7)
 const canHRApprove = computed(() => {
-  if (!pdr.value || !isHR.value) return false // Only HR can approve (not ADMIN)
+  if (!pdr.value || !isHROrAdmin.value) return false
 
   const approvableStatuses = [
     'EMPLOYEE_SUBMITTED_TO_HR',
@@ -1318,13 +1287,14 @@ const canHRApprove = computed(() => {
 })
 
 const canHRRevert = computed(() => {
-  if (!pdr.value || !isHR.value) return false // Only HR can revert (not ADMIN)
+  if (!pdr.value || !isHROrAdmin.value) return false
 
   const revertableStatuses = [
     'EMPLOYEE_SUBMITTED_TO_HR',
     'HR_REVIEWING_EMPLOYEE',
     'MANAGER_SUBMITTED_TO_HR',
     'HR_REVIEWING_MANAGER',
+    'EMPLOYEE_DISAGREED',
   ]
 
   if (!revertableStatuses.includes(pdr.value.overallStatus)) return false
@@ -1338,21 +1308,20 @@ const canHRRevert = computed(() => {
 
 // Methods
 const getRoleBasedTitle = () => {
-  // ADMIN without director-level rank can only view (read-only)
-  if (isAdmin.value && !isDirectorLevelAdmin.value) return 'View PDR Details (Read-only)'
-
-  // HR viewing someone else's PDR (not their own, not as line manager)
-  if (isHR.value && !isEmployee.value && !isLineManager.value) return 'View PDR Details (HR Review)'
-
-  // Manager filling PDR (including HR with LINE_MANAGER rank filling subordinate PDR)
-  if (isLineManager.value && !isEmployee.value) return 'Complete Manager Assessment'
-
-  // Director reviewing (acting role — suppressed while the manager phase is
-  // active for a user who holds both assignments on this PDR)
+  // Active director review stage (takes priority over manager title when same
+  // person holds both assignments on one PDR)
   if (isActingAsDirector.value) return 'Complete Director Review'
 
+  // Manager filling PDR
+  if (isLineManager.value && !isEmployee.value) return 'Complete Manager Assessment'
+
+  // HR / Admin viewing someone else's PDR (not their own, not as line manager)
+  if (isHROrAdmin.value && !isEmployee.value && !isLineManager.value) {
+    return isAdmin.value ? 'View PDR Details (Admin Review)' : 'View PDR Details (HR Review)'
+  }
+
   // Director assigned but not in their phase yet
-  if (isDirector.value) return 'Complete Director Review'
+  if (isDirector.value && !isEmployee.value) return 'Complete Director Review'
 
   // Employee viewing - dynamic based on PDR stage (including HR viewing their own PDR)
   if (isEmployee.value && pdr.value) {
@@ -1396,24 +1365,15 @@ const loadPdr = async () => {
       await pdrStore.fetchPdrById(pdrId)
 
       // Auto-transition to appropriate filling status
-      // Admins with director-level rank are allowed to perform director actions
-      if (pdr.value && (!isAdmin.value || isDirectorLevelAdmin.value)) {
+      if (pdr.value) {
         try {
           // Employee starting to fill (new PDR)
-          if (
-            pdr.value.overallStatus === 'CREATED_BY_HR' &&
-            isEmployee.value &&
-            !employeePortalClosed.value
-          ) {
+          if (pdr.value.overallStatus === 'CREATED_BY_HR' && isEmployee.value) {
             await pdrStore.startFilling(pdrId)
             await pdrStore.fetchPdrById(pdrId)
           }
           // Employee revising after HR revert
-          else if (
-            pdr.value.overallStatus === 'HR_REVERTED_TO_EMPLOYEE' &&
-            isEmployee.value &&
-            !employeePortalClosed.value
-          ) {
+          else if (pdr.value.overallStatus === 'HR_REVERTED_TO_EMPLOYEE' && isEmployee.value) {
             await pdrStore.startFilling(pdrId)
             await pdrStore.fetchPdrById(pdrId)
           }
@@ -1432,8 +1392,11 @@ const loadPdr = async () => {
             await pdrStore.startFilling(pdrId)
             await pdrStore.fetchPdrById(pdrId)
           }
-          // Director starting review after HR approval
-          else if (pdr.value.overallStatus === 'HR_APPROVED_MANAGER' && isDirector.value) {
+          // Director (or Admin/SuperAdmin override) starting review from BOTH merged statuses
+          else if (
+            ['HR_APPROVED_MANAGER', 'EMPLOYEE_ACKNOWLEDGED'].includes(pdr.value.overallStatus) &&
+            (isDirector.value || isAdmin.value)
+          ) {
             await pdrStore.directorReview(pdrId, 'Director reviewing PDR')
             await pdrStore.fetchPdrById(pdrId)
           }
@@ -1619,38 +1582,41 @@ const handleSaveDraft = async () => {
         linemanager_rating: Number(goal.managerRating) || 0,
       }))
 
-    // Prepare save data
-    const saveData: any = {
-      employeeType,
-      part1: {
-        ratings,
-        employeeRemarks: part1EmployeeRemarks.value,
-        managerRemarks: part1ManagerRemarks.value,
-      },
-      part2: {
-        goals,
-        employeeRemarks: part2EmployeeRemarks.value,
-        managerRemarks: part2ManagerRemarks.value,
-      },
-      pdr_timeline: isEmployee.value ? selectedTimeline.value : null,
-    }
+    // Prepare save data — strictly scoped to the active role
+    let saveData: any
+    if (employeeType === 'DIRECTOR') {
+      saveData = {
+        employeeType: 'DIRECTOR',
+        directorOverallComment: directorOverallComment.value,
+      }
+    } else {
+      saveData = {
+        employeeType,
+        part1: {
+          ratings,
+          employeeRemarks: part1EmployeeRemarks.value,
+          managerRemarks: part1ManagerRemarks.value,
+        },
+        part2: {
+          goals,
+          employeeRemarks: part2EmployeeRemarks.value,
+          managerRemarks: part2ManagerRemarks.value,
+        },
+        pdr_timeline: employeeType === 'EMPLOYEE' ? selectedTimeline.value : undefined,
+      }
 
-    // Add manager recommendations if manager is filling
-    if (isLineManager.value && !isEmployee.value) {
-      saveData.managerRecommendations = {
-        trainingRequired: trainingRequired.value,
-        trainingDescription: trainingDescription.value,
-        promotionRecommended: promotionRecommended.value,
-        promotionDescription: promotionDescription.value,
+      if (employeeType === 'MANAGER') {
+        saveData.managerRecommendations = {
+          trainingRequired: trainingRequired.value,
+          trainingDescription: trainingDescription.value,
+          promotionRecommended: promotionRecommended.value,
+          promotionDescription: promotionDescription.value,
+        }
       }
     }
 
-    // Add director's overall comment if director is reviewing
-    if (isActingAsDirector.value) {
-      saveData.directorOverallComment = directorOverallComment.value
-    }
-
-    // Save form data
+    // Save form data (include lastModifiedAt for stale-tab conflict protection)
+    saveData.expectedLastModifiedAt = pdr.value.lastModifiedAt || undefined
     await pdrStore.savePdrFormData(pdr.value.id, saveData)
 
     await Swal.fire({
@@ -1664,8 +1630,8 @@ const handleSaveDraft = async () => {
     console.error('Error saving draft:', err)
     await Swal.fire({
       icon: 'error',
-      title: 'Error',
-      text: err?.message || 'Failed to save draft. Please try again.',
+      title: err?.response?.status === 409 ? 'Outdated Page' : 'Error',
+      text: err?.response?.data?.message || err?.message || 'Failed to save draft. Please try again.',
       confirmButtonColor: '#4F46E5',
     })
   } finally {
@@ -1759,38 +1725,41 @@ const handleSubmit = async () => {
         linemanager_rating: Number(goal.managerRating) || 0,
       }))
 
-    // Prepare save data
-    const saveData: any = {
-      employeeType,
-      part1: {
-        ratings,
-        employeeRemarks: part1EmployeeRemarks.value,
-        managerRemarks: part1ManagerRemarks.value,
-      },
-      part2: {
-        goals,
-        employeeRemarks: part2EmployeeRemarks.value,
-        managerRemarks: part2ManagerRemarks.value,
-      },
-      pdr_timeline: isEmployee.value ? selectedTimeline.value : null,
-    }
+    // Prepare save data — strictly scoped to the active role
+    let saveData: any
+    if (employeeType === 'DIRECTOR') {
+      saveData = {
+        employeeType: 'DIRECTOR',
+        directorOverallComment: directorOverallComment.value,
+      }
+    } else {
+      saveData = {
+        employeeType,
+        part1: {
+          ratings,
+          employeeRemarks: part1EmployeeRemarks.value,
+          managerRemarks: part1ManagerRemarks.value,
+        },
+        part2: {
+          goals,
+          employeeRemarks: part2EmployeeRemarks.value,
+          managerRemarks: part2ManagerRemarks.value,
+        },
+        pdr_timeline: employeeType === 'EMPLOYEE' ? selectedTimeline.value : undefined,
+      }
 
-    // Add manager recommendations if manager is filling
-    if (isLineManager.value && !isEmployee.value) {
-      saveData.managerRecommendations = {
-        trainingRequired: trainingRequired.value,
-        trainingDescription: trainingDescription.value,
-        promotionRecommended: promotionRecommended.value,
-        promotionDescription: promotionDescription.value,
+      if (employeeType === 'MANAGER') {
+        saveData.managerRecommendations = {
+          trainingRequired: trainingRequired.value,
+          trainingDescription: trainingDescription.value,
+          promotionRecommended: promotionRecommended.value,
+          promotionDescription: promotionDescription.value,
+        }
       }
     }
 
-    // Add director's overall comment if director is reviewing
-    if (isActingAsDirector.value) {
-      saveData.directorOverallComment = directorOverallComment.value
-    }
-
-    // Save form data first
+    // Save form data first (include lastModifiedAt for stale-tab conflict protection)
+    saveData.expectedLastModifiedAt = pdr.value.lastModifiedAt || undefined
     await pdrStore.savePdrFormData(pdr.value.id, saveData)
 
     // Mark unresolved revert comments as resolved before submitting
@@ -1884,6 +1853,58 @@ const handleAcknowledgementAction = async () => {
   }
 }
 
+const handleDisagreeAction = async () => {
+  if (!pdr.value || !canDisagreeAsEmployee.value) return
+  if (isPhaseRestricted('employeeAcknowledgement')) return
+
+  const result = await Swal.fire({
+    icon: 'warning',
+    title: 'Disagree with Manager Assessment',
+    input: 'textarea',
+    inputLabel: 'Reason for disagreement',
+    inputPlaceholder: 'Explain what you would like HR and your manager to review...',
+    showCancelButton: true,
+    confirmButtonColor: '#D97706',
+    cancelButtonColor: '#6B7280',
+    confirmButtonText: 'Submit Disagreement',
+    cancelButtonText: 'Cancel',
+    inputValidator: (value) => {
+      if (!value || value.trim().length < 5) {
+        return 'Please provide a brief reason (at least 5 characters).'
+      }
+      return null
+    },
+  })
+
+  if (!result.isConfirmed) return
+
+  acknowledging.value = true
+  try {
+    const currentPdrId = pdr.value.id
+    await pdrStore.acknowledgePdr(currentPdrId, true, String(result.value).trim())
+    await Swal.fire({
+      icon: 'success',
+      title: 'Disagreement Recorded',
+      text: 'HR has been notified and will send this PDR back to your manager for revision.',
+      confirmButtonColor: '#4F46E5',
+    })
+    await pdrStore.fetchPdrById(currentPdrId)
+  } catch (err: any) {
+    console.error('Error recording disagreement:', err)
+    await Swal.fire({
+      icon: 'error',
+      title: 'Error',
+      text:
+        err.response?.data?.message ||
+        err?.message ||
+        'Failed to record disagreement. Please try again.',
+      confirmButtonColor: '#4F46E5',
+    })
+  } finally {
+    acknowledging.value = false
+  }
+}
+
 const formatDate = (dateString: string) => {
   if (!dateString) return 'N/A'
   const date = new Date(dateString)
@@ -1906,7 +1927,7 @@ const getRevertLabel = (msg: any) => {
   return 'Revision Needed'
 }
 
-// HR Action Handlers
+// HR / Admin Action Handlers
 const getHRActionMessage = () => {
   if (!pdr.value) return ''
 
@@ -1914,7 +1935,9 @@ const getHRActionMessage = () => {
   if (status === 'EMPLOYEE_SUBMITTED_TO_HR' || status === 'HR_REVIEWING_EMPLOYEE') {
     return 'Review this employee self-assessment. Approve to send to manager, or revert if changes are needed.'
   } else if (status === 'MANAGER_SUBMITTED_TO_HR' || status === 'HR_REVIEWING_MANAGER') {
-    return 'Review this manager assessment. Approve to proceed to director review or completion.'
+    return 'Review this manager assessment. Approve to send to Director/Managing Partner review, or revert to manager.'
+  } else if (status === 'EMPLOYEE_DISAGREED') {
+    return 'The employee disagreed with the manager assessment. Send this PDR back to the line manager for revision.'
   }
   return 'Review and approve or revert this PDR.'
 }
@@ -1926,7 +1949,7 @@ const getHRApproveButtonText = () => {
   if (status === 'EMPLOYEE_SUBMITTED_TO_HR' || status === 'HR_REVIEWING_EMPLOYEE') {
     return 'Approve & Send to Manager'
   } else if (status === 'MANAGER_SUBMITTED_TO_HR' || status === 'HR_REVIEWING_MANAGER') {
-    return 'Approve & Complete'
+    return 'Approve & Send to Director'
   }
   return 'Approve'
 }
@@ -1943,7 +1966,7 @@ const handleHRApprove = async () => {
 
   const confirmMessage = pdr.value.overallStatus.includes('EMPLOYEE')
     ? 'Approve this employee self-assessment and send to their manager?'
-    : 'Approve this manager assessment and complete the PDR review?'
+    : 'Approve this manager assessment and send to Director/Managing Partner review?'
 
   const result = await Swal.fire({
     icon: 'question',
@@ -2017,14 +2040,10 @@ const handleHRRevert = async () => {
 }
 
 onMounted(async () => {
-  employeePortalClockTimer = setInterval(() => {
-    employeePortalClock.value = Date.now()
-  }, 1000)
   await pdrStore.fetchPdrs()
   loadPdr()
 })
 
 onUnmounted(() => {
-  if (employeePortalClockTimer) clearInterval(employeePortalClockTimer)
 })
 </script>

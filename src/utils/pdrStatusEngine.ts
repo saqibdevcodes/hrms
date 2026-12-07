@@ -229,17 +229,17 @@ export function getPdrPermissions(
   pdrLineManagerId?: string,
   pdrDirectorId?: string,
 ): PdrActionPermission {
-  const isHR = userRole === 'HR' // HR role only (ADMIN excluded for actions)
-  const isAdmin = userRole === 'ADMIN' // ADMIN role
+  const normalizedRole = (userRole || '').toUpperCase()
+  const isHR = normalizedRole === 'HR'
+  const isAdmin =
+    normalizedRole === 'ADMIN' ||
+    normalizedRole === 'SUPERADMIN' ||
+    normalizedRole === 'SUPER_ADMIN'
+  const isHROrAdmin = isHR || isAdmin
   const isEmployee = pdrUserId === currentUserId
-  // isLineManager is only true when user is actually the line manager of this specific PDR
-  // This allows HR with LINE_MANAGER rank to fill manager sections for subordinate PDRs
   const isLineManager = pdrLineManagerId === currentUserId
-  // PDR-assignment-scoped: a global DIRECTOR rank must NOT grant director
-  // permissions on a PDR assigned to someone else (same rule as the backend
-  // phase guard and utils/pdrRole.ts). HR keeps its explicit isHR branches.
   const isDirector = pdrDirectorId === currentUserId
-  void userRank // retained in the signature for API compatibility
+  void userRank
 
   const permissions: PdrActionPermission = {
     canView: false,
@@ -253,19 +253,15 @@ export function getPdrPermissions(
     canDelete: false,
   }
 
-  // View permissions - ADMIN can view all, HR can view all, employees/managers/directors can view their own
-  permissions.canView = isHR || isAdmin || isEmployee || isLineManager || isDirector
+  // View permissions: HR, Admin, SuperAdmin, or assigned Employee/LineManager/Director
+  permissions.canView = isHROrAdmin || isEmployee || isLineManager || isDirector
 
-  // Delete permissions (HR only, not completed - ADMIN cannot delete)
-  permissions.canDelete = isHR && status !== PdrOverallStatus.COMPLETED
+  // Delete permissions: HR, Admin, SuperAdmin on non-completed PDRs
+  permissions.canDelete = isHROrAdmin && status !== PdrOverallStatus.COMPLETED
 
-  // Status-specific permissions
-  // Note: ADMIN has no action permissions (view only)
-  // For HR with LINE_MANAGER rank viewing their own PDR: prioritize employee permissions over manager permissions
   switch (status) {
     case PdrOverallStatus.CREATED_BY_HR:
       if (isEmployee) {
-        // HR with LINE_MANAGER rank can fill their own PDR as employee
         permissions.canEdit = true
         permissions.nextAction = 'start-filling'
         permissions.actionLabel = 'Start Filling'
@@ -274,7 +270,6 @@ export function getPdrPermissions(
 
     case PdrOverallStatus.EMPLOYEE_PENDING:
       if (isEmployee) {
-        // HR with LINE_MANAGER rank can fill their own PDR as employee
         permissions.canEdit = true
         permissions.canSubmit = true
         permissions.nextAction = 'submit'
@@ -284,7 +279,6 @@ export function getPdrPermissions(
 
     case PdrOverallStatus.HR_REVERTED_TO_EMPLOYEE:
       if (isEmployee) {
-        // HR with LINE_MANAGER rank can fill their own PDR as employee
         permissions.canEdit = true
         permissions.canSubmit = true
         permissions.nextAction = 'submit'
@@ -294,8 +288,7 @@ export function getPdrPermissions(
 
     case PdrOverallStatus.EMPLOYEE_SUBMITTED_TO_HR:
     case PdrOverallStatus.HR_REVIEWING_EMPLOYEE:
-      if (isHR) {
-        // Only HR can approve/revert (not ADMIN)
+      if (isHROrAdmin) {
         permissions.canApprove = true
         permissions.canRevert = true
         permissions.actionLabel = 'Approve or Revert'
@@ -304,7 +297,6 @@ export function getPdrPermissions(
 
     case PdrOverallStatus.HR_APPROVED_EMPLOYEE:
       if (isLineManager) {
-        // Manager can fill manager section (including HR with LINE_MANAGER rank for subordinate PDRs)
         permissions.canEdit = true
         permissions.nextAction = 'start-filling'
         permissions.actionLabel = 'Start Filling'
@@ -314,28 +306,31 @@ export function getPdrPermissions(
     case PdrOverallStatus.MANAGER_PENDING:
     case PdrOverallStatus.MANAGER_REVISING:
       if (isLineManager) {
-        // Manager can fill manager section (including HR with LINE_MANAGER rank for subordinate PDRs)
         permissions.canEdit = true
         permissions.canSubmit = true
         permissions.nextAction = 'submit'
-        permissions.actionLabel = 'Submit to HR'
+        permissions.actionLabel =
+          status === PdrOverallStatus.MANAGER_REVISING ? 'Submit Revision' : 'Submit to HR'
       }
       break
 
     case PdrOverallStatus.HR_REVERTED_TO_MANAGER:
+    case PdrOverallStatus.EMPLOYEE_REVERT_TO_MANAGER:
       if (isLineManager) {
-        // Manager can fill manager section (including HR with LINE_MANAGER rank for subordinate PDRs)
         permissions.canEdit = true
         permissions.canSubmit = true
-        permissions.nextAction = 'submit'
-        permissions.actionLabel = 'Resubmit to HR'
+        permissions.nextAction =
+          status === PdrOverallStatus.EMPLOYEE_REVERT_TO_MANAGER ? 'start-filling' : 'submit'
+        permissions.actionLabel =
+          status === PdrOverallStatus.EMPLOYEE_REVERT_TO_MANAGER
+            ? 'Revise Assessment'
+            : 'Resubmit to HR'
       }
       break
 
     case PdrOverallStatus.MANAGER_SUBMITTED_TO_HR:
     case PdrOverallStatus.HR_REVIEWING_MANAGER:
-      if (isHR) {
-        // Only HR can approve/revert (not ADMIN)
+      if (isHROrAdmin) {
         permissions.canApprove = true
         permissions.canRevert = true
         permissions.actionLabel = 'Approve or Revert'
@@ -343,7 +338,11 @@ export function getPdrPermissions(
       break
 
     case PdrOverallStatus.HR_APPROVED_MANAGER:
-      if (isDirector || isHR) {
+    case PdrOverallStatus.EMPLOYEE_ACKNOWLEDGED:
+      // D5: Director review is restricted to assigned Director/Managing Partner,
+      // with Admin/SuperAdmin override only (NOT regular HR).
+      if (isDirector || isAdmin) {
+        permissions.canEdit = true
         permissions.canReview = true
         permissions.nextAction = 'director-review'
         permissions.actionLabel = 'Start Director Review'
@@ -351,6 +350,7 @@ export function getPdrPermissions(
       break
 
     case PdrOverallStatus.EMPLOYEE_ACKNOWLEDGING:
+      // D7: Employee can acknowledge OR disagree after manager's filling
       if (isEmployee) {
         permissions.canAcknowledge = true
         permissions.canDisagree = true
@@ -359,23 +359,15 @@ export function getPdrPermissions(
       break
 
     case PdrOverallStatus.EMPLOYEE_DISAGREED:
-      if (isHR) {
-        // Only HR can handle disagreements (not ADMIN)
+      if (isHROrAdmin) {
+        permissions.canRevert = true
         permissions.nextAction = 'revert-to-manager'
-        permissions.actionLabel = 'Send to Manager'
-      }
-      break
-
-    case PdrOverallStatus.EMPLOYEE_ACKNOWLEDGED:
-      if (isHR) {
-        permissions.canApprove = true
-        permissions.nextAction = 'approve'
-        permissions.actionLabel = 'Mark as Completed'
+        permissions.actionLabel = 'Send Back to Manager'
       }
       break
 
     case PdrOverallStatus.DIRECTOR_REVIEWING:
-      if (isDirector) {
+      if (isDirector || isAdmin) {
         permissions.canEdit = true
         permissions.canSubmit = true
         permissions.nextAction = 'director-review'
@@ -384,14 +376,11 @@ export function getPdrPermissions(
       break
 
     case PdrOverallStatus.DIRECTOR_REVIEWED:
+      // D6 & D7: Only the employee can acknowledge & complete after Director review.
+      // No disagreement after Director; HR cannot mark as completed.
       if (isEmployee) {
         permissions.canAcknowledge = true
         permissions.actionLabel = 'Acknowledge & Complete'
-      } else if (isHR) {
-        // HR can still mark as completed when employee is unavailable
-        permissions.canApprove = true
-        permissions.nextAction = 'approve'
-        permissions.actionLabel = 'Mark as Completed'
       }
       break
 

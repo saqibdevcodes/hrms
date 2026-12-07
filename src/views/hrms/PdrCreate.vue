@@ -496,13 +496,13 @@ const deadlineStages: { key: DeadlineKey; title: string; description: string }[]
   },
   {
     key: 'directorReview',
-    title: 'Director review',
-    description: 'Assigned director can add final director review.',
+    title: 'Managing Partner review',
+    description: 'Assigned managing partner can add final review.',
   },
   {
     key: 'employeeAcknowledgement',
     title: 'Employee acknowledgement',
-    description: 'Employee can acknowledge or disagree after director review.',
+    description: 'Employee acknowledges after manager or managing partner review.',
   },
 ]
 
@@ -515,7 +515,7 @@ const phaseDeadlines = reactive<PdrPhaseDeadlines>({
   employeeAcknowledgement: { noRestriction: true, deadline: '' },
 })
 
-const cycles = computed(() => pdrStore.cycles)
+const cycles = computed(() => pdrStore.cycles.filter((cycle) => cycle.id > 0))
 const selectedCycle = computed(() => cycles.value.find((cycle) => cycle.id === selectedCycleId.value))
 const companyDepartments = computed(() =>
   departments.value.filter((department) =>
@@ -794,6 +794,9 @@ async function handleSubmit() {
 
 onMounted(async () => {
   await Promise.all([pdrStore.fetchPdrCycles(), fetchEmployees(), fetchDepartments(), fetchCompanies()])
+  if (!selectedCycleId.value && cycles.value.length > 0) {
+    selectedCycleId.value = cycles.value[0].id
+  }
 })
 
 watch(selectedCompanyId, () => {
