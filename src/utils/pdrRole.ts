@@ -24,7 +24,26 @@ export interface PdrAssignmentLike {
 
 export interface PdrActorLike {
   id: string
+  role?: string | null
   userRank?: string | null
+}
+
+/**
+ * Strict PDR-scoped role helpers (never rely on department/designation text).
+ * D1: HR is strictly role === 'HR'.
+ * D2 & D3: ADMIN and SUPERADMIN both have full PDR administrative access.
+ */
+export function isPdrHR(user: { role?: string | null } | null | undefined): boolean {
+  return (user?.role || '').toUpperCase() === 'HR'
+}
+
+export function isPdrAdmin(user: { role?: string | null } | null | undefined): boolean {
+  const role = (user?.role || '').toUpperCase()
+  return role === 'ADMIN' || role === 'SUPERADMIN' || role === 'SUPER_ADMIN'
+}
+
+export function isPdrHRorAdmin(user: { role?: string | null } | null | undefined): boolean {
+  return isPdrHR(user) || isPdrAdmin(user)
 }
 
 export type PdrResponsibility = 'employee' | 'lineManager' | 'director'

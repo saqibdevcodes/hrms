@@ -8,7 +8,7 @@ import type {
   PdrOverallSummary,
   CreatePdrData,
   BulkPdrData,
-  BulkClosePdrEmployeePortalData,
+  UpdatePdrAssignmentsData,
   PdrHierarchyRecord,
   PdrCycle,
   CreatePdrCycleData,
@@ -162,17 +162,23 @@ export const usePdrStore = defineStore('pdr', () => {
     }
   }
 
-  async function bulkCloseEmployeePortal(data: BulkClosePdrEmployeePortalData) {
+  async function updatePdrAssignments(pdrId: number, data: UpdatePdrAssignmentsData) {
     loading.value = true
     error.value = null
     try {
-      const res = await PdrService.bulkCloseEmployeePortal(data)
-      const updatedById = new Map(res.data.updated.map((pdr) => [pdr.id, pdr]))
-      records.value = records.value.map((pdr) => updatedById.get(pdr.id) ?? pdr)
-      return res.data
+      const res = await PdrService.updatePdrAssignments(pdrId, data)
+      if (res.data) {
+        const idx = records.value.findIndex((r) => r.id === pdrId)
+        if (idx !== -1) {
+          records.value[idx] = { ...records.value[idx], ...res.data }
+        }
+        if (selected.value?.id === pdrId) {
+          selected.value = { ...selected.value, ...res.data }
+        }
+      }
+      return res
     } catch (err: any) {
-      error.value =
-        err.response?.data?.message || err.message || 'Failed to close employee PDR access'
+      error.value = err.response?.data?.message || err.message || 'Failed to update assignments'
       throw err
     } finally {
       loading.value = false
@@ -437,7 +443,7 @@ export const usePdrStore = defineStore('pdr', () => {
     fetchPdrById,
     createPdr,
     createBulkPdrs,
-    bulkCloseEmployeePortal,
+    updatePdrAssignments,
     startFilling,
     submitPdr,
     approvePdr,
